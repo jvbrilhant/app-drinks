@@ -3,7 +3,7 @@
 Guia do zero, sem pressupor nada. Reserve uns 30 minutos na primeira vez.
 
 > **Já feito em 16/11/2026.** O Supabase está ligado e o site está no ar em
-> https://jvbrilhant.github.io/nossos-drinks/. Este guia fica para recriar tudo
+> https://jvbrilhant.github.io/app-drinks/ (publicado a partir do `main` deste repositório). Este guia fica para recriar tudo
 > do zero, se um dia for preciso. Desde dezembro de 2026 o app tem vários
 > arquivos: as chaves ficam em `js/config.js`, e é preciso subir **todos** os
 > arquivos (`index.html` e as pastas `css/`, `js/` e `img/`), não só o
@@ -146,7 +146,7 @@ Repositório é só o nome que o GitHub dá para uma pasta de projeto.
 No topo vai aparecer o seu endereço:
 
 ```
-https://SEUUSUARIO.github.io/nossos-drinks/
+https://SEUUSUARIO.github.io/NOME-DO-REPOSITORIO/
 ```
 
 Esse é o link para mandar pro LG e pro Rene.

@@ -14,8 +14,10 @@ conversa de 16/11/2026, depois que a pasta original no Mac se perdeu.
 
 **Feito:**
 - Supabase criado e ligado (tabela `entries`, RLS com as três políticas).
-- Publicado no GitHub Pages: https://jvbrilhant.github.io/nossos-drinks/
-  (repositório `jvbrilhant/nossos-drinks`, que ainda serve o arquivo único).
+- Publicado no GitHub Pages: https://jvbrilhant.github.io/app-drinks/
+  (branch `main` deste repositório, pasta raiz). O endereço antigo,
+  https://jvbrilhant.github.io/nossos-drinks/, virou só um redirecionamento
+  para o novo; o código antigo fica no histórico de `jvbrilhant/nossos-drinks`.
 - Stories com escolha de modelo: "Postar no Instagram" → escolher entre
   Comanda (padrão), Elegante, Animado e Tipográfico → compartilhamento nativo.
   Sem "nossos drinks" nas imagens.
@@ -41,8 +43,8 @@ conversa de 16/11/2026, depois que a pasta original no Mac se perdeu.
 3. As reações (🔥 😍 👏 🤤 😬) continuam emoji. Falta dizer se viram ilustração.
 4. Confirmar no iPhone que o Instagram aparece no compartilhamento dos Stories.
 
-**Publicação deste repositório:** o site no ar ainda sai do `nossos-drinks`.
-Falta decidir se o Pages passa a sair daqui.
+**Publicação:** o site sai do `main` deste repositório desde dezembro de
+2026. Mudança no `main` vai ao ar em 1 a 2 minutos.
 
 ---
 
@@ -433,7 +435,8 @@ Regras que valem para todos:
 ## 13. Publicação
 
 - Feito em 16/11/2026: Supabase ligado e site no ar em
-  https://jvbrilhant.github.io/nossos-drinks/. Guia em `docs/como-publicar.md`.
+  https://jvbrilhant.github.io/nossos-drinks/. Em dezembro de 2026 passou para
+  https://jvbrilhant.github.io/app-drinks/ (este repositório). Guia em `docs/como-publicar.md`.
 - Opcional: SQL para renomear autores legados de "João" para "Brilhante".
 - Opcional: autenticação de verdade, caso o link vaze.
 

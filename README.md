@@ -8,7 +8,8 @@ O plano é virar um portal com quatro áreas: **Avaliações** (já existe),
 **Catálogo**, **Geladeira** e **Aleatório**. Detalhes em
 [`docs/HANDOFF.md`](docs/HANDOFF.md).
 
-No ar: https://jvbrilhant.github.io/nossos-drinks/
+No ar: https://jvbrilhant.github.io/app-drinks/
+(o endereço antigo, `…/nossos-drinks/`, redireciona para cá)
 
 ## Como rodar
 
