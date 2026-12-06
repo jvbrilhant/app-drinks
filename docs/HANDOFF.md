@@ -1,0 +1,464 @@
+# Nossos Drinks — handoff para o Claude Code
+
+Documento de transferência. Leia isto primeiro, depois as duas skills em
+`.claude/skills/`.
+Última atualização: dezembro de 2026.
+
+---
+
+## 0. Estado atual (dezembro de 2026)
+
+O projeto foi **reconstruído neste repositório** (`jvbrilhant/app-drinks`) a
+partir do que estava publicado em `jvbrilhant/nossos-drinks` e do histórico da
+conversa de 16/11/2026, depois que a pasta original no Mac se perdeu.
+
+**Feito:**
+- Supabase criado e ligado (tabela `entries`, RLS com as três políticas).
+- Publicado no GitHub Pages: https://jvbrilhant.github.io/nossos-drinks/
+  (repositório `jvbrilhant/nossos-drinks`, que ainda serve o arquivo único).
+- Stories com escolha de modelo: "Postar no Instagram" → escolher entre
+  Comanda (padrão), Elegante, Animado e Tipográfico → compartilhamento nativo.
+  Sem "nossos drinks" nas imagens.
+- Quadro de foto tracejado no cadastro; emojis decorativos trocados pela
+  ilustração do João.
+- Escalas de classificação definidas (seção 8 e skill de domínio).
+- `index.html` dividido em HTML, CSS, JS e imagem (seção 3). Conferido: o app
+  renderiza idêntico, pixel a pixel, à versão de arquivo único.
+- Catálogo, lote 1: 20 drinks da IBA em `catalogo/`, com página de revisão.
+
+**Esperando o João:**
+1. **Revisar o lote 1** (`catalogo/revisao-lote-01.html`, também publicado como
+   artefato "Catálogo · Lote 1"): cinco decisões que valem para o catálogo
+   inteiro e doze drinks com dúvida marcada. As correções viram a régua para
+   os outros 82.
+2. **Design system:** existem duas versões. A que o app e a skill de design
+   seguem (Raleway + DM Sans, `coral`, `base` cinza, tema claro único) e uma
+   proposta de 03/12/2026 (artefato "Nossos Drinks" mais novo e arquivo no
+   Figma) com tokens `negroni`/`margarita`/`butter`, só DM Sans e tema escuro.
+   A proposta foi montada a partir das regras, não do código, e contraria a
+   regra 1 da skill (tema claro travado por causa do navegador do Instagram).
+   **Até o João decidir, vale a skill de design.**
+3. As reações (🔥 😍 👏 🤤 😬) continuam emoji. Falta dizer se viram ilustração.
+4. Confirmar no iPhone que o Instagram aparece no compartilhamento dos Stories.
+
+**Publicação deste repositório:** o site no ar ainda sai do `nossos-drinks`.
+Falta decidir se o Pages passa a sair daqui.
+
+---
+
+## 1. O que é hoje
+
+App web estático (HTML, CSS e JS puro, sem build) onde três amigos
+— **Brilhante** (João), **LG** e **Rene** —
+registram e avaliam os drinks que bebem. Nasceu de uma noite de bar walk em
+Lisboa (Jobim, Foxtrot, Cinco Lounge).
+
+Toda a interface é em **português brasileiro**.
+
+## 2. Para onde vai
+
+Deixa de ser um app de avaliação e passa a ser um **portal de drinks** com
+quatro áreas:
+
+1. **Avaliações** — o que já existe hoje.
+2. **Catálogo** — acervo de drinks com filtros.
+3. **Geladeira** — a pessoa marca o que tem em casa, o app sugere o que dá para fazer.
+4. **Aleatório** — sorteia um drink para a pessoa preparar.
+
+A peça que amarra tudo: **o nome do drink deixa de ser texto livre e passa a
+apontar para o catálogo**. Com isso cada drink do acervo acumula a nota do
+grupo, a Geladeira passa a priorizar o que o grupo aprovou, e o Aleatório pode
+sortear só entre os que ninguém provou. É isso que faz virar portal em vez de
+três apps colados.
+
+---
+
+## 3. Arquivos
+
+| Arquivo | O que é |
+|---|---|
+| `index.html` | Marcação do app. Nome obrigatório para o GitHub Pages. |
+| `css/app.css` | Todo o estilo. |
+| `js/config.js` | `SUPABASE_URL` e `SUPABASE_KEY` (chave pública, feita para ficar no site). |
+| `js/app.js` | Toda a lógica: cadastro, feed, notas, Stories em canvas, retrospectiva em PDF. Script clássico, funções globais (os `onclick` do HTML dependem disso). |
+| `img/negroni-margarita.webp` | A ilustração do João (home e tela "Anotado"). |
+| `catalogo/ingredientes.json` | Lista controlada de ingredientes, com apelidos e teor alcoólico. |
+| `catalogo/drinks-lote-01.json` | Lote 1: 20 drinks da IBA, traduzidos e classificados. |
+| `catalogo/alcool.py` | Cálculo do teor alcoólico e da faixa. `python3 catalogo/alcool.py catalogo/drinks-lote-01.json` |
+| `catalogo/revisao-lote-01.html` | Página de revisão do lote 1. |
+| `docs/como-publicar.md` | Guia de publicação (Supabase + GitHub Pages), escrito para leigo. |
+| `.claude/skills/nossos-drinks-design/SKILL.md` | Design system em formato de skill. Leia antes de mexer em interface. |
+| `.claude/skills/nossos-drinks-dominio/SKILL.md` | Regras de domínio: catálogo, escalas, ingredientes, fontes, tradução. |
+
+Perdidos com a pasta do Mac (não estão em lugar nenhum): os mockups PNG dos
+Stories e das referências, e o script `gerar-modelos-stories.py`. Os modelos
+já estão implementados em `js/app.js`, então nada disso bloqueia.
+
+---|---|
+| `index.html` | O app atual: HTML + CSS + JS + imagem base64. ~270 KB. Nome obrigatório para o GitHub Pages. |
+| `como-publicar.md` | Guia de publicação (Supabase + GitHub Pages), escrito para leigo. |
+| `gerar-modelos-stories.py` | Script que gerou os mockups dos modelos de Stories. Só protótipo visual; a implementação real é em canvas, dentro do app. |
+| `modelo-elegante.png`, `modelo-animado.png`, `modelo-tipografico.png`, `modelo-digitado.png` | Mockups aprovados, 1080×1920. |
+| `modelos-stories.png` | Os quatro lado a lado. |
+| `skills/nossos-drinks-design/SKILL.md` | Design system em formato de skill. Leia antes de mexer em interface. |
+| `skills/nossos-drinks-dominio/SKILL.md` | Regras de domínio: catálogo, ingredientes, fontes, tradução. |
+| `nossos-drinks.html`, `bar-walk.html` | Versões antigas, superadas. Descartar. |
+
+---
+
+## 4. Stack
+
+- Zero build, zero framework, JS puro, em poucos arquivos (seção 3).
+- **Supabase** como banco. Config em `js/config.js`: `SUPABASE_URL` e
+  `SUPABASE_KEY` (chave *publishable*; nunca a `service_role`/`secret`).
+- No plano gratuito o Supabase pausa o projeto após 7 dias sem uso; basta
+  entrar no painel e clicar em *Restore*.
+- Identidade em `localStorage`, chave `nossosdrinks-user`.
+- Busca de bares via **OpenStreetMap / Nominatim** (debounce de 600 ms a partir
+  de 3 caracteres). Escolhido em vez do Google Places porque o Google exige
+  cartão cadastrado e a chave ficaria exposta no arquivo publicado. Ao escolher
+  um resultado, o link é preenchido com uma URL de busca do Google Maps.
+- Fotos redimensionadas no cliente para 900 px, JPEG q0.72, em base64.
+- PDF da retrospectiva com jsPDF.
+
+### Tabela `entries` (atual)
+
+```sql
+create table entries (
+  id text primary key,
+  venue_name text not null,
+  venue_link text,
+  venue_address text,
+  venue_photo text,
+  drink_name text not null,
+  drink_photo text,
+  author text not null,
+  ratings jsonb,
+  notes text,
+  reactions jsonb,
+  comments jsonb,
+  ts bigint not null
+);
+```
+
+RLS ligada com três políticas permissivas (select / insert / update, todas
+`true`). Sem login. A anon key é pública: quem tiver o link pode editar.
+Aceitável para um grupo de amigos; não é segurança de verdade.
+
+Migração, se a tabela for anterior à coluna de endereço:
+`alter table entries add column venue_address text;`
+
+---
+
+## 5. Design system
+
+**Há um design system completo e navegável**, publicado como artefato, e duas
+skills (`skills/nossos-drinks-design` e `skills/nossos-drinks-dominio`) que são a
+versão que agentes leem. **Leia a skill de design antes de tocar em qualquer
+interface** — o resumo abaixo é só orientação.
+
+**Dois registros, uma identidade.** Diário (avaliações, retrospectiva, Stories)
+é pessoal e lido devagar; Biblioteca (catálogo, geladeira, aleatório) é consulta
+densa. Compartilham paleta, tipografia e raios; mudam superfície, elevação e
+densidade.
+
+- Fundo `base` **#E6E6E6**, cinza neutro. Cards brancos. `surface` #FAF8FE.
+  `peach`, `mint` e `sky` só em seções pontuais do Diário.
+- `coral` #FF4D6D é **reservado à nota do grupo**. Botão primário do Diário usa
+  `coral-profundo` #C9304F (5,2:1); na Biblioteca o botão é `ink` #2A2140.
+- **Sabor não tem cor.** A família de seis matizes foi removida por poluir a
+  lista. Sabor é texto, no chip e na linha de metadado.
+- Fontes: **Raleway** no display, **DM Sans** no texto.
+- **Tudo é múltiplo de 4** — espaçamento, raio e altura de linha. Só o tamanho
+  da fonte é livre. Raios: 8 em chip e campo, 12 em botão, 16 em card, 24 na
+  folha inferior.
+- **Não existe sombra sólida.** Foi removida: o botão parecia de duas cores.
+  Restam `shadow-card`, leve e só no Diário, e `shadow-folha`. Na Biblioteca a
+  separação é a borda `hairline` #E6E1F2, nunca sombra.
+- Complexidade tem peso visual menor que sabor: seletor segmentado, não chip.
+
+## 6. Armadilhas já resolvidas (não repetir)
+
+- Compartilhamento usa `navigator.share()`, com fallback `https://wa.me/?text=`
+  e, por último, cópia para a área de transferência. **Nunca** colocar `prompt()`
+  ou `await` antes do `window.open()`: quebra a cadeia de gesto do usuário e o
+  navegador bloqueia o popup silenciosamente.
+- A ilustração da home é o PNG de referência do próprio João, recortado,
+  redimensionado para 760 px e convertido em WebP base64. Duas tentativas de
+  recriar aquilo em SVG foram rejeitadas — não tentar de novo.
+
+---
+
+## 7. Pendente: participantes expansíveis
+
+Decidido, não implementado.
+
+- Tirar os nomes do código e guardar a lista de pessoas no Supabase.
+- Começa com Brilhante, LG e Rene marcados como **fundadores**.
+- Teto prático: 10 a 15 pessoas.
+- **PIN de 4 dígitos**, o mesmo para os três fundadores, pedido ao entrar com
+  um desses perfis. O valor não fica neste repositório público; o João sabe. Convidados entram só tocando no nome, sem PIN.
+  João está ciente de que o PIN fica legível no código e aceita isso.
+- Fundador pode: convidar gente nova e arquivar drink do catálogo.
+- Convidado pode tudo o mais, inclusive **adicionar drinks ao catálogo sem
+  aprovação**.
+
+---
+
+## 8. Pendente: o catálogo
+
+É a peça central. As três telas novas são três interfaces para a mesma base:
+Catálogo é navegar nela, Geladeira é filtrar por ingrediente, Aleatório é
+sortear dentro dela.
+
+### Campos do drink
+
+- nome
+- ingredientes (**lista controlada**, ver abaixo) com quantidades
+- preparo em texto
+- sabor: cítrico | amargo | doce | herbal | frutado | cremoso
+- complexidade técnica (3 ou 5 níveis — escala ainda a definir)
+- doçura (escala própria, separada do sabor)
+- nível alcoólico em faixas; **sem álcool é um valor desse campo**, não um
+  filtro à parte
+- destilado base: gin, vodka, rum, whisky, tequila, cachaça…
+- técnica: batido, mexido, montado no copo
+- tempo de preparo
+- foto
+- origem: importado ou criado no app
+- autor e data, se criado no app
+- vínculo opcional de variação (ex.: Negroni com mezcal → variação de Negroni)
+- categoria IBA, quando houver: The Unforgettables, Contemporary Classics,
+  New Era Drinks
+
+**Complexidade é só técnica.** Dificuldade de conseguir ingrediente foi
+descartada de propósito: as pessoas moram em países diferentes, então isso é
+propriedade da pessoa, não do drink. Quem resolve esse eixo é a Geladeira.
+
+As escalas de complexidade, doçura e álcool precisam ser definidas **antes** da
+importação, senão a classificação é feita duas vezes.
+**Definidas em 16/11/2026** — critérios e exemplos em
+`.claude/skills/nossos-drinks-dominio/SKILL.md`. Também decidido: sabor
+principal + secundário opcional; técnica aceita mais de uma e ganhou
+"macerado"; álcool é calculado a partir dos ingredientes.
+
+**Descoberta sobre a fonte:** o `ahcombs/iba-cocktails` é de 2023 e tem 90
+drinks. A lista oficial da IBA tem 102 hoje: entraram 15 (entre eles o
+**Rabo de Galo**) e saíram 3 (Yellow Bird, Golden Dream, Barracuda). Por isso
+as quantidades do lote 1 vêm do site atual da IBA, e a Wikipédia serviu só de
+apoio para o preparo, que é reescrito de qualquer forma.
+
+### Ingredientes: o ponto onde a funcionalidade morre se for mal feito
+
+O campo de ingrediente **nunca** aceita texto solto. Ele busca na lista de
+ingredientes existentes e só oferece o que está lá. Quando o ingrediente
+realmente não existe, a pessoa pode criar, mas isso é um gesto deliberado
+("não achei, quer criar um ingrediente novo?"), não o caminho padrão.
+
+Cada ingrediente tem **apelidos**, para que "limão" e "suco de limão" apontem
+para o mesmo registro. Sem isso a Geladeira não acha nada.
+
+### Regras de cadastro e edição
+
+- Classificação nos eixos é **obrigatória**. Drink sem classificação some de
+  todos os filtros, o que equivale a não existir.
+- **Preparo em texto é obrigatório** para qualquer drink criado dentro do app,
+  por qualquer pessoa. Os importados já vêm com preparo.
+- Foto é opcional; pode ser completada depois.
+- O cadastro **começa pela busca**: a pessoa digita o nome, o app mostra o que
+  já existe e pergunta se é um desses antes de abrir o formulário.
+- Edição aberta a todos, inclusive dos importados (a tradução vai errar e quem
+  souber corrigir deve poder). Registrar quem alterou por último.
+- **Não existe excluir.** Existe arquivar, que tira da lista e dos sorteios mas
+  mantém o histórico, e é restrito a fundadores. Drink já avaliado não pode
+  sumir, senão as avaliações ficam órfãs.
+- Drink criado pelo grupo ganha selo, com quem criou e quando.
+
+### Exportação
+
+Com catálogo editável, o acervo deixa de ser reimportável. Um botão de exportar
+tudo deixa de ser capricho e vira necessidade.
+
+---
+
+## 9. Pendente: fontes de dados
+
+### O que usar
+
+**IBA (International Bartenders Association) — espinha dorsal.**
+Lista oficial com 102 coquetéis em três categorias. Dado estruturado, livre,
+e do tamanho certo para o acervo inicial. Dois repositórios servem:
+
+- `github.com/ahcombs/iba-cocktails` — CSV e JSON, com duas versões: a do site
+  oficial da IBA e a da Wikipédia. **Usar a da Wikipédia como padrão**: as
+  receitas são mais fáceis de seguir.
+- `github.com/teijo/iba-cocktails` — mais antigo, 77 drinks, pensado para ser
+  embarcado em aplicações.
+
+**TheCocktailDB — complemento.**
+Entra para o que a IBA não tem: imagem em três tamanhos (200, 350, 500 px, com
+licença de uso), categoria, tipo de copo e marcação de alcoólico. Cruzar pelo
+nome do drink. O que não casar fica sem foto — a foto chega quando alguém
+avaliar o drink.
+
+A chave de teste é `1`. **Não é preciso pagar.** A limitação de 100 itens vale
+para os endpoints de listagem e filtro; a busca por primeira letra é gratuita e
+devolve o drink completo, então percorrer de A a Z baixa o banco inteiro. O que
+a chave paga compra de útil é o filtro por vários ingredientes, que não será
+usado — a Geladeira roda sobre o catálogo no Supabase, não sobre a API deles.
+
+**Decisão: começar só com os 102 da IBA.** Fora dos clássicos a qualidade da
+TheCocktailDB cai bastante. Catálogo menor e confiável, crescendo com o uso, é
+melhor que acervo inchado e não revisado.
+
+### O que NÃO usar
+
+**Difford's Guide e Liquor.com: autorização pedida e negada.**
+Não raspar, não importar, não usar texto dessas fontes. Servem apenas como
+**consulta durante a classificação** — olhar para decidir sabor e doçura é
+pesquisa, não cópia.
+
+Observação sobre o limite: lista de ingredientes com quantidades é informação
+funcional e não é protegida. O que é protegido é o texto em volta — descrição,
+história, notas de degustação, modo de preparo redigido.
+
+Datasets do Kaggle: a maioria é reupload da TheCocktailDB ou raspagem da
+Difford's, sem procedência declarada. Evitar.
+
+### Tradução e localização
+
+**Tradução localizada para o português brasileiro, não tradução literal.**
+
+- O texto de preparo deve ser **reescrito**, não traduzido ao pé da letra.
+  Receita traduzida palavra a palavra do inglês fica travada, e o preparo é o
+  campo que define se o app serve para fazer o drink em casa.
+- Usar o vocabulário de bar brasileiro: dose, medida, bater na coqueteleira,
+  mexer no mixing glass, completar com, raspa de limão, açúcar demerara.
+- Nomes próprios de drinks clássicos **não se traduzem**: Old Fashioned é Old
+  Fashioned, não "Moda Antiga". Traduzir o nome de um clássico é pior que
+  deixar em inglês.
+- Ingredientes vão para o nome brasileiro usual, com o original como apelido:
+  "simple syrup" vira xarope simples, "lime" vira limão, "lemon" vira limão
+  siciliano (essa distinção importa e é um erro comum).
+- Medidas em ml, que é o padrão brasileiro. A IBA já usa ml.
+
+**Revisão obrigatória por João**, que foi bartender. Processar em lotes e
+revisar os **primeiros 20 com calma antes de soltar o resto** — as correções
+dele viram o critério para o restante. Nome mal traduzido num app de drinks é
+pior que nome em inglês.
+
+---
+
+## 10. Pendente: Geladeira
+
+Ordem de construção: **seleção manual primeiro, foto depois.**
+
+### Seleção manual
+
+A pessoa marca os ingredientes que tem. O app compara com a lista de cada drink
+e ordena por quantos combinam. Duas listas, não uma:
+
+- "você consegue fazer N drinks agora"
+- "faltando só um ingrediente, mais N" ← esta é a parte mais viciante
+
+### Armário da pessoa
+
+Se a Geladeira guardar o que cada um costuma ter em casa, isso vira o armário
+daquela pessoa. Aí o app pode marcar "esse você faz hoje" na própria lista do
+catálogo, sem precisar entrar na Geladeira. Como cada um tem o seu, o mesmo
+drink aparece disponível para o LG e indisponível para o Rene — que é a
+resposta correta.
+
+### Foto: porta aberta, não implementar agora
+
+Reconhecer ingredientes em foto exige modelo de visão, que exige chave de API.
+A chave não pode ficar no arquivo publicado, então obriga a criar uma Edge
+Function no Supabase que guarda a chave e intermedeia a chamada. É a única peça
+de infraestrutura nova que o projeto inteiro precisaria.
+
+**Custo de desenho, não de código:** a tela de selecionar ingredientes precisa
+**nascer preparada para receber uma lista pré-marcada vinda de fora**, em vez
+de só caixas vazias. Se nascer assim, acrescentar a foto depois é encaixar uma
+peça; se nascer sem, vira retrabalho.
+
+Quando for implementada: a foto **não decide nada**, só pré-marca. O app mostra
+"achei gin, limão, açúcar, vermute" com as caixas marcadas e a pessoa confirma
+ou corrige antes de ver qualquer sugestão. Isso transforma erro de
+reconhecimento em um clique, não em receita errada. Foto de geladeira é cenário
+difícil (garrafa de lado, rótulo cortado, coisa atrás de coisa) e vai errar.
+
+---
+
+## 11. Pendente: Aleatório
+
+A mais barata das três, desde que o catálogo exista. A pessoa pode restringir
+por ingrediente e por sabor, mas o resultado é sorteado.
+
+O que faz valer a pena é o que vem junto: não repetir o que já saiu, e emendar
+com o resto do app. Sorteou, fez, e o botão seguinte é "avaliar esse drink",
+que cai direto no fluxo que já existe.
+
+---
+
+## 12. Feito: imagem de Stories com escolha de modelo
+
+Implementado em canvas em `js/app.js` (16/11/2026). O botão se chama
+**"Postar no Instagram"**. Ao tocar em compartilhar no Instagram,
+mostrar os modelos em miniatura, deixar escolher, pré-visualizar e gerar.
+
+Conteúdo de todos: foto do drink, nome do drink e **as cinco notas** (geral +
+aparência, aroma, sabor, equilíbrio). Notas de ambiente ficam de fora de
+propósito.
+
+**Modelo padrão: a comanda (`modelo-digitado.png`).**
+
+- **Digitado / comanda** — papel, fonte mono, foto **colorida**, notas em
+  asteriscos, total em vermelho. É o padrão.
+- **Elegante** — fundo escuro em ameixa, foto em card claro, nome em serifa
+  itálica, estrelas coral, sem linha sob o nome.
+- **Animado** — pastel, formas coloridas, foto em polaroid inclinada, nome e
+  nota geral em pílulas de mesma altura, notas em linhas brancas.
+- **Tipográfico** — nome gigante quebrado em duas linhas, foto abaixo, notas
+  como números grandes.
+
+Regras que valem para todos:
+
+- A foto do drink **nunca** em preto e branco — a apresentação faz parte do drink.
+- Estrelas vazias **não** podem ser transparentes nem contorno: estrela cheia na
+  cor escura do texto, com opacidade baixa (~20%).
+- Espaçamento confortável; rodapé longe do último bloco de texto.
+
+---
+
+## 13. Publicação
+
+- Feito em 16/11/2026: Supabase ligado e site no ar em
+  https://jvbrilhant.github.io/nossos-drinks/. Guia em `docs/como-publicar.md`.
+- Opcional: SQL para renomear autores legados de "João" para "Brilhante".
+- Opcional: autenticação de verdade, caso o link vaze.
+
+---
+
+## 14. Ordem de construção recomendada
+
+Antes de qualquer passo: ler as duas skills.
+
+1. Catálogo e Lista com filtros — sustenta tudo.
+2. Ligação do catálogo com as avaliações — barata e muda o valor do app.
+3. Participantes expansíveis com PIN.
+4. Geladeira manual (com a tela preparada para receber lista pré-marcada).
+5. Aleatório — a essa altura é quase só uma tela.
+6. Modelos de Stories.
+7. Foto da geladeira — última, porque é a única com infraestrutura nova e pode
+   ser cortada sem perda.
+
+---
+
+## 15. Como trabalhar no arquivo
+
+O app já está dividido em arquivos. Antes de considerar uma mudança pronta:
+`node --check js/app.js`, abrir o app num servidor local
+(`python3 -m http.server`) e conferir no navegador sem erros no console.
+
+Depois de qualquer mudança, testar no celular — é onde o app vai ser usado.
+

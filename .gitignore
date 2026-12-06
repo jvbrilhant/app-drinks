@@ -1,0 +1,8 @@
+# Sistema
+.DS_Store
+
+# Fontes brutas baixadas para montar o catálogo (regeneráveis)
+catalogo/fontes/
+
+# Configuração local do Claude Code (as skills em .claude/skills/ são versionadas)
+.claude/settings.local.json

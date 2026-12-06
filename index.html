@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light only">
+<meta name="supported-color-schemes" content="light">
+<meta name="theme-color" content="#F1ECFB">
+<title>Nossos Drinks</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:wght@400;500;700&family=Courier+Prime:wght@400;700&family=Playfair+Display:ital,wght@0,400;1,500&family=Raleway:wght@800;900&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.0/dist/umd/supabase.min.js"></script>
+<script src="js/config.js"></script>
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+
+<!-- NAME GATE -->
+<div class="gate" id="gate">
+  <div class="box">
+    <h2>Quem está aí?</h2>
+    <p>Toque no seu nome.</p>
+    <div class="who" id="gate-who"></div>
+  </div>
+</div>
+
+<!-- HOME -->
+<div class="screen active" id="s-home">
+  <div class="home">
+    <div class="glasses">
+      <img class="hero-art" alt="Um negroni e uma margarita" src="img/negroni-margarita.webp">
+    </div>
+
+    <div id="setup-warning" class="setup-warn">
+      Falta conectar o banco de dados. Abra o arquivo num editor de texto e cole as duas chaves do Supabase no topo.
+    </div>
+    <div class="greet">Oi, <b id="hi-name">—</b></div>
+    <h1>Nossos drinks</h1>
+    <p class="lead">Cada copo que a gente toma vira nota, foto e história. Adicione o seu.</p>
+
+    <div class="home-actions">
+      <button class="btn btn-coral btn-block" onclick="openWizard()">Adicionar drink</button>
+      <button class="btn btn-soft btn-block" onclick="go('feed')">Ver os avaliados</button>
+      <button class="btn btn-ghost btn-block" onclick="go('retro')">Retrospectiva do ano</button>
+    </div>
+
+    <div class="home-foot">Não é você? <button onclick="openGate()">Trocar de pessoa</button></div>
+  </div>
+</div>
+
+<!-- FEED -->
+<div class="screen" id="s-feed">
+  <div class="wrap">
+    <div class="topbar">
+      <button class="back" onclick="go('home')" aria-label="Voltar">←</button>
+      <h2>Os avaliados</h2>
+      <button class="btn btn-coral btn-sm" onclick="refreshFeed()">Atualizar</button>
+    </div>
+    <div id="feed"></div>
+    <button class="fab" onclick="openWizard()" aria-label="Adicionar drink">+</button>
+  </div>
+</div>
+
+<!-- RETRO -->
+<div class="screen" id="s-retro">
+  <div class="wrap">
+    <div class="topbar">
+      <button class="back" onclick="go('home')" aria-label="Voltar">←</button>
+      <h2 id="retro-title">Retrospectiva</h2>
+      <span style="width:40px"></span>
+    </div>
+    <div class="stats" id="retro-stats"></div>
+    <div class="rank" id="retro-rank"></div>
+    <div class="retro-actions">
+      <button class="btn btn-turq btn-block" onclick="sendWhatsApp()">Mandar resumo no WhatsApp</button>
+      <button class="btn btn-soft btn-block" onclick="generatePDF()">Baixar PDF do ano</button>
+    </div>
+    <p class="note">O WhatsApp abre com o texto já escrito — você confere e toca em enviar. As fotos não vão no texto; elas ficam no PDF.</p>
+  </div>
+</div>
+
+<!-- WIZARD -->
+<div class="overlay" id="ov-wizard">
+  <div class="sheet">
+    <div class="sheet-head">
+      <h2 id="wz-title">Onde foi?</h2>
+      <button class="x" onclick="closeWizard()" aria-label="Fechar">✕</button>
+    </div>
+    <div class="track"><span id="t1"></span><span id="t2"></span><span id="t3"></span></div>
+
+    <div class="step active" id="st-1">
+      <div class="field">
+        <label for="f-venue">Nome do lugar</label>
+        <input type="text" id="f-venue" placeholder="Foxtrot" autocomplete="off" oninput="searchVenue()">
+        <div class="hint" id="venue-hint">Digite e espere um instante — eu procuro o endereço.</div>
+        <div class="suggests" id="venue-suggests"></div>
+      </div>
+      <div class="field">
+        <label for="f-link">Link do lugar</label>
+        <input type="url" id="f-link" placeholder="https://">
+        <div class="hint">Preenchido sozinho se você escolher um endereço acima.</div>
+      </div>
+      <div class="field">
+        <label for="f-vphoto">Foto do lugar</label>
+        <label class="photo-drop" id="pd-vphoto">
+          <input type="file" accept="image/*" id="f-vphoto" onchange="previewPhoto(this)">
+          <span class="ph-empty"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Toque para adicionar uma foto</span>
+          <img alt=""><span class="swap">Trocar foto</span>
+        </label>
+      </div>
+    </div>
+
+    <div class="step" id="st-2">
+      <div class="field">
+        <label for="f-drink">Qual drink?</label>
+        <input type="text" id="f-drink" list="dsug" placeholder="Negroni">
+        <datalist id="dsug">
+          <option value="Negroni"><option value="Margarita"><option value="Old Fashioned">
+          <option value="Martini"><option value="Negroni Sbagliato"><option value="Boulevardier">
+          <option value="Manhattan"><option value="Daiquiri"><option value="Espresso Martini">
+        </datalist>
+      </div>
+      <div class="field">
+        <label for="f-dphoto">Foto do drink</label>
+        <label class="photo-drop" id="pd-dphoto">
+          <input type="file" accept="image/*" id="f-dphoto" onchange="previewPhoto(this)">
+          <span class="ph-empty"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Toque para adicionar uma foto</span>
+          <img alt=""><span class="swap">Trocar foto</span>
+        </label>
+      </div>
+    </div>
+
+    <div class="step" id="st-3">
+      <div class="rate-group">
+        <h4>O drink</h4>
+        <div class="rate" data-cat="aparencia"><span class="lbl">Aparência</span><span class="stars"></span></div>
+        <div class="rate" data-cat="aroma"><span class="lbl">Aroma</span><span class="stars"></span></div>
+        <div class="rate" data-cat="sabor"><span class="lbl">Sabor</span><span class="stars"></span></div>
+        <div class="rate" data-cat="equilibrio"><span class="lbl">Equilíbrio</span><span class="stars"></span></div>
+        <div class="rate big" data-cat="drinkGeral"><span class="lbl">Nota do drink</span><span class="stars"></span></div>
+      </div>
+      <div class="rate-group amb">
+        <h4>O lugar</h4>
+        <div class="rate" data-cat="atmosfera"><span class="lbl">Atmosfera</span><span class="stars"></span></div>
+        <div class="rate" data-cat="servico"><span class="lbl">Serviço</span><span class="stars"></span></div>
+        <div class="rate big" data-cat="ambienteGeral"><span class="lbl">Nota do lugar</span><span class="stars"></span></div>
+      </div>
+      <div class="field">
+        <label for="f-notes">Comentário</label>
+        <textarea id="f-notes" placeholder="Como estava?"></textarea>
+      </div>
+    </div>
+
+    <div class="sheet-actions">
+      <button class="btn btn-ghost" id="wz-back" onclick="wzBack()">Cancelar</button>
+      <button class="btn btn-coral btn-block" id="wz-next" onclick="wzNext()">Continuar</button>
+    </div>
+  </div>
+</div>
+
+<!-- SAVED -->
+<div class="overlay" id="ov-saved">
+  <div class="sheet" style="text-align:center;">
+    <img class="saved-art" id="saved-art" alt="">
+    <h2 style="margin-bottom:6px;">Anotado</h2>
+    <p id="saved-line" style="color:var(--ink-soft);font-size:14.5px;margin:0 0 20px;"></p>
+    <div style="display:flex;flex-direction:column;gap:10px;">
+      <button class="btn btn-turq btn-block" id="saved-share">Mandar pros amigos no WhatsApp</button>
+      <button class="btn btn-story btn-block" id="saved-story">Postar no Instagram</button>
+      <button class="btn btn-soft btn-block" onclick="closeSaved()">Agora não</button>
+    </div>
+  </div>
+</div>
+
+<!-- STORIES: escolha do modelo -->
+<div class="overlay" id="ov-story">
+  <div class="sheet">
+    <div class="sheet-head"><h2>Escolha o modelo</h2><button class="x" onclick="closeStoryPicker()" aria-label="Fechar">✕</button></div>
+    <p class="models-hint">Toque num modelo para compartilhar a imagem.</p>
+    <div class="models" id="models"></div>
+  </div>
+</div>
+
+<!-- DETAIL -->
+<div class="overlay" id="ov-detail"><div class="sheet" id="detail"></div></div>
+
+<div class="toast" id="toast"></div>
+
+<script src="js/app.js"></script>
+</body>
+</html>
