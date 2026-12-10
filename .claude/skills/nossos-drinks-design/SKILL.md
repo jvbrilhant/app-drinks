@@ -117,9 +117,11 @@ desliga a flutuação.
   `radius-md`, altura 48. Secundário: transparente, texto `ink`, borda `line`.
   Pressionado = escala 0,98 em 160 ms.
 - **Card de avaliação** — `surface`, borda `line`, `radius-lg`, padding 12.
-  Quatro linhas: drink com a nota dele (pílula `negroni-soft`), lugar com a
-  nota dele (pílula `margarita-soft`), autor, reações e comentários. Foto de 96
-  em `radius-md`, com o mesmo respiro de 12 à esquerda, em cima e embaixo.
+  Quatro linhas: drink com a nota dele, lugar com a nota dele, autor, e por
+  último as reações de fato (cada emoji com o número) e o balão de comentário
+  com o número. Nota sem fundo: estrela de 12 em `ink-muted`, número em `ink`.
+  Foto de 96 em `radius-md`, com o mesmo respiro de 12 à esquerda, em cima e
+  embaixo.
 - **Estrelas** — cheia em `negroni`; **vazia é estrela cheia em `ink` a 20%**,
   nunca contorno nem transparência.
 - **Folha inferior** — sobe de baixo, `surface`, `radius-xl` no topo, sem sombra.

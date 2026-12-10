@@ -108,6 +108,9 @@ async function refreshFeed(){
   await loadEntries();
   renderFeed();
 }
+// Ícones do card: estrela da nota e balão de comentário (desenhados aqui, traço único).
+const STAR='<svg class="i-star" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 1.2l2.03 4.3 4.67.6-3.43 3.24.87 4.66L8 11.7 3.86 14l.87-4.66L1.3 6.1l4.67-.6z"/></svg>';
+const BUBBLE='<svg class="i-bubble" viewBox="0 0 16 16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" d="M2.75 3.5h10.5a.75.75 0 0 1 .75.75v6.5a.75.75 0 0 1-.75.75H7l-3 2.5v-2.5H2.75a.75.75 0 0 1-.75-.75v-6.5a.75.75 0 0 1 .75-.75z"/></svg>';
 function renderFeed(){
   const box=document.getElementById('feed');
   if(!entries.length){
@@ -126,18 +129,20 @@ function renderFeed(){
     list.forEach(e=>{
       const c=document.createElement('div'); c.className='card'; c.onclick=()=>openDetail(e.id);
       // Quatro linhas: drink e a nota dele, lugar e a nota dele, quem avaliou, reações e comentários.
-      const nR=countReactions(e), nC=(e.comments||[]).length;
+      const nC=(e.comments||[]).length, re=e.reactions||{};
+      // as reações de fato, cada emoji com quantas pessoas reagiram, na ordem da barra de reações
+      const reacts=EMOJIS.filter(em=>(re[em]||[]).length).map(em=>
+        '<span class="soc" aria-label="'+re[em].length+' '+(re[em].length===1?'reação':'reações')+' '+em+'">'+em+'<b>'+re[em].length+'</b></span>').join('');
       const dN=e.ratings.drinkGeral||0, aN=e.ratings.ambienteGeral||0;
       c.innerHTML=(e.drinkPhoto?'<img class="thumb" src="'+e.drinkPhoto+'" alt="">':'<div class="thumb ph" aria-hidden="true">'+esc(initialOf(e.drinkName))+'</div>')+
         '<div class="card-body">'+
         '<div class="card-row"><span class="card-drink">'+esc(e.drinkName)+'</span>'+
-          '<span class="score drink" aria-label="Nota do drink: '+dN+' de 5"><span aria-hidden="true">★</span> '+dN+'</span></div>'+
+          '<span class="score" aria-label="Nota do drink: '+dN+' de 5">'+STAR+dN+'</span></div>'+
         '<div class="card-row"><span class="card-venue">'+esc(e.venueName)+'</span>'+
-          '<span class="score amb" aria-label="Nota do lugar: '+aN+' de 5"><span aria-hidden="true">★</span> '+aN+'</span></div>'+
+          '<span class="score" aria-label="Nota do lugar: '+aN+' de 5">'+STAR+aN+'</span></div>'+
         '<div class="card-by">por <b>'+esc(e.author)+'</b></div>'+
-        ((nR||nC)?'<div class="pills">'+
-          (nR?'<span class="pill soc">'+nR+(nR===1?' reação':' reações')+'</span>':'')+
-          (nC?'<span class="pill soc">'+nC+(nC===1?' comentário':' comentários')+'</span>':'')+
+        ((reacts||nC)?'<div class="social">'+reacts+
+          (nC?'<span class="soc" aria-label="'+nC+(nC===1?' comentário':' comentários')+'">'+BUBBLE+'<b>'+nC+'</b></span>':'')+
         '</div>':'')+
         '</div>';
       blk.appendChild(c);
