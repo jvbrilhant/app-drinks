@@ -1,8 +1,12 @@
 # Plano de design: Nossos Drinks
 
 Revisão de 10/12/2026, seguindo o fluxo do guia "9 Claude skills for websites"
-(Joanna Stoffregen). **Nada aqui foi aplicado ainda.** Este documento espera o
-OK do João.
+(Joanna Stoffregen).
+
+**Atualização de 10/12/2026:** o João ligou o GitHub Pages (o app está no ar em
+https://jvbrilhant.github.io/app-drinks/) e escolheu a proposta de 03/12/2026.
+Ela foi aplicada no tema Claro, e a skill `nossos-drinks-design` foi reescrita
+para descrevê-la. O resto deste documento é a revisão como foi feita.
 
 O app tem design system próprio (`.claude/skills/nossos-drinks-design`), então o
 guia entra só em parte: revisão com Impeccable e as skills de movimento do Emil

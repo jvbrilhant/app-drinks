@@ -3,9 +3,8 @@
 Antes de qualquer mudança, leia `docs/HANDOFF.md` (seção 0 tem o estado atual
 e o que está esperando decisão do João).
 
-- Interface: siga `.claude/skills/nossos-drinks-design/SKILL.md`. Existe uma
-  proposta de design system mais nova (dez/2026) que ainda **não** foi aprovada;
-  até lá vale a skill.
+- Interface: siga `.claude/skills/nossos-drinks-design/SKILL.md`. Ela descreve
+  o design system de 03/12/2026, escolhido em 10/12/2026 (só o tema Claro).
 - Catálogo, ingredientes, escalas, tradução: `.claude/skills/nossos-drinks-dominio/SKILL.md`.
 - Todo texto do app em português brasileiro.
 - Este repositório é **público**: não versionar o PIN dos fundadores, nomes

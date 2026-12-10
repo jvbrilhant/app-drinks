@@ -111,7 +111,7 @@ async function refreshFeed(){
 function renderFeed(){
   const box=document.getElementById('feed');
   if(!entries.length){
-    box.innerHTML='<div class="empty"><p>Nenhum drink por aqui ainda. Comece pelo primeiro copo.</p><button class="btn btn-coral" onclick="openWizard()">Adicionar drink</button></div>';
+    box.innerHTML='<div class="empty"><p>Nenhum drink por aqui ainda. Comece pelo primeiro copo.</p><button class="btn btn-primary" onclick="openWizard()">Adicionar drink</button></div>';
     return;
   }
   const groups={};
@@ -326,9 +326,9 @@ function openDetail(id){
     (e.notes?'<div class="quote">'+esc(e.notes)+'</div>':'')+
     reactionBar(e)+
     commentBlock(e)+
-    '<div class="sheet-actions"><button class="btn btn-turq btn-block" onclick="shareEntry(\''+e.id+'\')">Mandar no WhatsApp</button></div>'+
-    '<div class="sheet-actions"><button class="btn btn-story btn-block" onclick="openStoryPicker(\''+e.id+'\')">Postar no Instagram</button></div>'+
-    (e.author===user?'<div class="sheet-actions"><button class="btn btn-soft btn-block" onclick="editEntry(\''+e.id+'\')">Editar</button></div>':'');
+    '<div class="sheet-actions"><button class="btn btn-primary btn-block" onclick="shareEntry(\''+e.id+'\')">Mandar no WhatsApp</button></div>'+
+    '<div class="sheet-actions"><button class="btn btn-secondary btn-block" onclick="openStoryPicker(\''+e.id+'\')">Postar no Instagram</button></div>'+
+    (e.author===user?'<div class="sheet-actions"><button class="btn btn-secondary btn-block" onclick="editEntry(\''+e.id+'\')">Editar</button></div>':'');
   document.getElementById('ov-detail').classList.add('active');
 }
 function closeDetail(){document.getElementById('ov-detail').classList.remove('active');}
@@ -408,7 +408,7 @@ function commentBlock(e){
     ? list.map(c=>'<div class="cm"><span class="who">'+esc(c.author)+'</span><span class="tx">'+esc(c.text)+'</span></div>').join('')
     : '<p class="cm-empty">Ninguém comentou ainda.</p>';
   h+='<div class="cm-add"><input type="text" id="c-input" placeholder="Escreva um comentário">'+
-     '<button class="btn btn-turq btn-sm" onclick="addComment(\''+e.id+'\')">Enviar</button></div></div>';
+     '<button class="btn btn-primary btn-sm" onclick="addComment(\''+e.id+'\')">Enviar</button></div></div>';
   return h;
 }
 

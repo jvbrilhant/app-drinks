@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="light only">
 <meta name="supported-color-schemes" content="light">
-<meta name="theme-color" content="#F1ECFB">
+<meta name="theme-color" content="#FFF6EF">
 <title>Nossos Drinks</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:wght@400;500;700&family=Courier+Prime:wght@400;700&family=Playfair+Display:ital,wght@0,400;1,500&family=Raleway:wght@800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Courier+Prime:wght@400;700&family=Playfair+Display:ital,wght@0,400;1,500&family=Raleway:wght@800;900&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.0/dist/umd/supabase.min.js"></script>
 <script src="js/config.js"></script>
@@ -41,8 +41,8 @@
     <p class="lead">Cada copo que a gente toma vira nota, foto e história. Adicione o seu.</p>
 
     <div class="home-actions">
-      <button class="btn btn-coral btn-block" onclick="openWizard()">Adicionar drink</button>
-      <button class="btn btn-soft btn-block" onclick="go('feed')">Ver os avaliados</button>
+      <button class="btn btn-primary btn-block" onclick="openWizard()">Adicionar drink</button>
+      <button class="btn btn-secondary btn-block" onclick="go('feed')">Ver os avaliados</button>
       <button class="btn btn-ghost btn-block" onclick="go('retro')">Retrospectiva do ano</button>
     </div>
 
@@ -56,7 +56,7 @@
     <div class="topbar">
       <button class="back" onclick="go('home')" aria-label="Voltar">←</button>
       <h2>Os avaliados</h2>
-      <button class="btn btn-coral btn-sm" onclick="refreshFeed()">Atualizar</button>
+      <button class="btn btn-primary btn-sm" onclick="refreshFeed()">Atualizar</button>
     </div>
     <div id="feed"></div>
     <button class="fab" onclick="openWizard()" aria-label="Adicionar drink">+</button>
@@ -74,8 +74,8 @@
     <div class="stats" id="retro-stats"></div>
     <div class="rank" id="retro-rank"></div>
     <div class="retro-actions">
-      <button class="btn btn-turq btn-block" onclick="sendWhatsApp()">Mandar resumo no WhatsApp</button>
-      <button class="btn btn-soft btn-block" onclick="generatePDF()">Baixar PDF do ano</button>
+      <button class="btn btn-primary btn-block" onclick="sendWhatsApp()">Mandar resumo no WhatsApp</button>
+      <button class="btn btn-secondary btn-block" onclick="generatePDF()">Baixar PDF do ano</button>
     </div>
     <p class="note">O WhatsApp abre com o texto já escrito — você confere e toca em enviar. As fotos não vão no texto; elas ficam no PDF.</p>
   </div>
@@ -155,7 +155,7 @@
 
     <div class="sheet-actions">
       <button class="btn btn-ghost" id="wz-back" onclick="wzBack()">Cancelar</button>
-      <button class="btn btn-coral btn-block" id="wz-next" onclick="wzNext()">Continuar</button>
+      <button class="btn btn-primary btn-block" id="wz-next" onclick="wzNext()">Continuar</button>
     </div>
   </div>
 </div>
@@ -164,12 +164,12 @@
 <div class="overlay" id="ov-saved">
   <div class="sheet" style="text-align:center;">
     <img class="saved-art" id="saved-art" alt="">
-    <h2 style="margin-bottom:6px;">Anotado</h2>
-    <p id="saved-line" style="color:var(--ink-soft);font-size:14.5px;margin:0 0 20px;"></p>
-    <div style="display:flex;flex-direction:column;gap:10px;">
-      <button class="btn btn-turq btn-block" id="saved-share">Mandar pros amigos no WhatsApp</button>
-      <button class="btn btn-story btn-block" id="saved-story">Postar no Instagram</button>
-      <button class="btn btn-soft btn-block" onclick="closeSaved()">Agora não</button>
+    <h2 style="margin-bottom:8px;">Anotado</h2>
+    <p id="saved-line" style="color:var(--ink-muted);font-size:16px;line-height:24px;margin:0 0 20px;"></p>
+    <div style="display:flex;flex-direction:column;gap:12px;">
+      <button class="btn btn-primary btn-block" id="saved-share">Mandar pros amigos no WhatsApp</button>
+      <button class="btn btn-secondary btn-block" id="saved-story">Postar no Instagram</button>
+      <button class="btn btn-secondary btn-block" onclick="closeSaved()">Agora não</button>
     </div>
   </div>
 </div>

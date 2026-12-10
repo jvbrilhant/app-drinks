@@ -15,9 +15,13 @@ conversa de 16/11/2026, depois que a pasta original no Mac se perdeu.
 **Feito:**
 - Supabase criado e ligado (tabela `entries`, RLS com as três políticas).
 - Publicado no GitHub Pages: https://jvbrilhant.github.io/app-drinks/
-  (branch `main` deste repositório, pasta raiz). O endereço antigo,
-  https://jvbrilhant.github.io/nossos-drinks/, virou só um redirecionamento
-  para o novo; o código antigo fica no histórico de `jvbrilhant/nossos-drinks`.
+  (branch `main` deste repositório, pasta raiz), ligado em 10/12/2026.
+  **Pendente:** o endereço antigo, https://jvbrilhant.github.io/nossos-drinks/,
+  ainda serve o app antigo inteiro; falta trocar o `index.html` de
+  `jvbrilhant/nossos-drinks` por um redirecionamento para o novo.
+- Design system de 03/12/2026 aplicado ao app (10/12/2026): DM Sans só,
+  `negroni` como única cor de ação, sem sombra, raios 8/12/16/24. Só o tema
+  Claro; o Escuro da proposta fica fora pela regra 1 da skill de design.
 - Stories com escolha de modelo: "Postar no Instagram" → escolher entre
   Comanda (padrão), Elegante, Animado e Tipográfico → compartilhamento nativo.
   Sem "nossos drinks" nas imagens.
@@ -33,13 +37,8 @@ conversa de 16/11/2026, depois que a pasta original no Mac se perdeu.
    artefato "Catálogo · Lote 1"): cinco decisões que valem para o catálogo
    inteiro e doze drinks com dúvida marcada. As correções viram a régua para
    os outros 82.
-2. **Design system:** existem duas versões. A que o app e a skill de design
-   seguem (Raleway + DM Sans, `coral`, `base` cinza, tema claro único) e uma
-   proposta de 03/12/2026 (artefato "Nossos Drinks" mais novo e arquivo no
-   Figma) com tokens `negroni`/`margarita`/`butter`, só DM Sans e tema escuro.
-   A proposta foi montada a partir das regras, não do código, e contraria a
-   regra 1 da skill (tema claro travado por causa do navegador do Instagram).
-   **Até o João decidir, vale a skill de design.**
+2. ~~Design system~~ — decidido em 10/12/2026: vale a proposta de 03/12/2026,
+   só no tema Claro. A skill de design foi reescrita com ela.
 3. As reações (🔥 😍 👏 🤤 😬) continuam emoji. Falta dizer se viram ilustração.
 4. Confirmar no iPhone que o Instagram aparece no compartilhamento dos Stories.
 
