@@ -392,6 +392,7 @@ function openDetail(id){
       (e.author===user?'<button class="btn btn-secondary edit" onclick="editEntry(\''+e.id+'\')">Editar</button>':'')+
     '</div>';
   document.getElementById('ov-detail').classList.add('active');
+  fillVenuePhoto(e);
 }
 // Acordeão de notas: a foto fica no fundo, sob uma camada verde; sem foto, o padrão de confeitos.
 function noteAccordion(kind,title,photo,totalLabel,total,rows,r){
@@ -408,8 +409,50 @@ function noteAccordion(kind,title,photo,totalLabel,total,rows,r){
           '<b>'+v+'</b><span class="sr-only"> de 5</span></span></li>'; }).join('')+'</ul>'+
     '</div></details>';
 }
-// Foto do lugar: a que a pessoa enviou. A do Google entra aqui quando houver chave da API (ver HANDOFF).
+// Foto do lugar: a que a pessoa enviou. Sem ela, o acordeão abre com o padrão de confeitos
+// e googlePlacePhoto() tenta trocar pela foto do Google.
 function venueCover(e){ return e.venuePhoto||null; }
+
+/* ---------- foto do lugar pelo Google Places (New) ----------
+   Duas chamadas: a busca pelo nome (só o campo de fotos) e o endereço da primeira foto.
+   As regras do Google não deixam guardar a foto: o endereço fica só na memória desta visita.
+   A chave só vale com o endereço completo da página, por isso referrerPolicy. */
+const googlePhotoCache=new Map();
+async function googlePlacePhoto(e){
+  if(typeof GOOGLE_PLACES_KEY==='undefined'||!GOOGLE_PLACES_KEY) return null;
+  if(!e.venueName||/^Algum bar em /.test(e.venueName)) return null;   // sem nome de bar, nada para buscar
+  const q=[e.venueName,e.venueAddress].filter(Boolean).join(', ');
+  if(googlePhotoCache.has(q)) return googlePhotoCache.get(q);
+  const hdr={'Content-Type':'application/json','X-Goog-Api-Key':GOOGLE_PLACES_KEY};
+  let out=null;
+  try{
+    const r=await fetch('https://places.googleapis.com/v1/places:searchText',{
+      method:'POST',referrerPolicy:'no-referrer-when-downgrade',
+      headers:{...hdr,'X-Goog-FieldMask':'places.photos'},
+      body:JSON.stringify({textQuery:q,maxResultCount:1})});
+    const photo=r.ok&&((await r.json()).places||[])[0]?.photos?.[0];
+    if(photo){
+      const m=await fetch('https://places.googleapis.com/v1/'+photo.name+'/media?maxWidthPx=900&skipHttpRedirect=true',
+        {referrerPolicy:'no-referrer-when-downgrade',headers:{'X-Goog-Api-Key':GOOGLE_PLACES_KEY}});
+      const uri=m.ok&&(await m.json()).photoUri;
+      if(uri) out={uri,author:(photo.authorAttributions||[])[0]||null};
+    }
+  }catch(err){ console.warn('Foto do Google indisponível',err); }
+  googlePhotoCache.set(q,out);
+  return out;
+}
+async function fillVenuePhoto(e){
+  if(e.venuePhoto) return;
+  const ph=await googlePlacePhoto(e);
+  const acc=document.querySelector('#detail .acc.a'); if(!ph||!acc) return;
+  const sum=acc.querySelector('summary'), title=sum.querySelector('.acc-title');
+  const img=document.createElement('img'); img.className='acc-photo'; img.alt=''; img.src=ph.uri;
+  sum.insertBefore(img,title);
+  // o Google pede o crédito da foto junto dela
+  const credit=document.createElement('p'); credit.className='acc-credit';
+  credit.innerHTML='Foto: '+(ph.author?('<a href="'+esc(ph.author.uri||'#')+'" target="_blank" rel="noopener">'+esc(ph.author.displayName||'autor')+'</a> · '):'')+'Google Maps';
+  acc.querySelector('.acc-body').appendChild(credit);
+}
 function closeDetail(){document.getElementById('ov-detail').classList.remove('active');}
 function editEntry(id){
   const e=entries.find(x=>x.id===id); if(!e) return;

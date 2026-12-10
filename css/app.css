@@ -368,3 +368,5 @@ h1,h2,h3,h4{font-family:var(--font);letter-spacing:0;}
 .vish-q{margin:0 0 16px;font-size:16px;line-height:24px;font-weight:800;font-stretch:105%;color:var(--ink);}
 .vish input{background:var(--surface);}
 .link-btn[hidden],.vish[hidden]{display:none;}
+.acc-credit{margin:12px 0 0;font-size:12px;line-height:16px;color:var(--ink-muted);}
+.acc-credit a{color:inherit;}
