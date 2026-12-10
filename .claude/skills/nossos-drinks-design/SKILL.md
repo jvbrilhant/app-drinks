@@ -133,6 +133,10 @@ desliga a flutuação.
   sprite do `index.html`), em botões redondos de 56, lado a lado, ícone em
   `ink`. Cada um com `aria-label` dizendo a ação.
 - **Campo** — `surface-2`, `radius-sm`, altura 48, foco com borda `negroni`.
+- **Comentários** — sem fundo. Nome em cima, semibold (600); texto embaixo;
+  linha `line` separando um comentário do outro, 12 de respiro. O campo de
+  escrever comentário é a exceção ao campo padrão: `surface` com borda
+  `negroni`.
 
 ### Biblioteca
 

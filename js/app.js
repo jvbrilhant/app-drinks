@@ -443,7 +443,7 @@ function commentBlock(e){
   const list=e.comments||[];
   let h='<div class="comments"><h4>Comentários</h4>';
   h+= list.length
-    ? list.map(c=>'<div class="cm"><span class="who">'+esc(c.author)+'</span><span class="tx">'+esc(c.text)+'</span></div>').join('')
+    ? '<ul class="cm-list">'+list.map(c=>'<li class="cm"><span class="who">'+esc(c.author)+'</span><span class="tx">'+esc(c.text)+'</span></li>').join('')+'</ul>'
     : '<p class="cm-empty">Ninguém comentou ainda.</p>';
   h+='<div class="cm-add"><input type="text" id="c-input" placeholder="Escreva um comentário">'+
      '<button class="btn btn-primary btn-sm" onclick="addComment(\''+e.id+'\')">Enviar</button></div></div>';

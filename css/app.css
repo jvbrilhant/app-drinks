@@ -237,13 +237,17 @@ button{font-family:'DM Sans',sans-serif;}
 .react.mine{border-color:var(--negroni);background:var(--negroni-soft);}
 .comments{margin-top:16px;}
 .comments h4{font-size:16px;line-height:24px;font-weight:700;margin:0 0 8px;}
-.cm{background:var(--surface-2);border-radius:var(--radius-md);padding:8px 12px;margin-bottom:8px;font-size:14px;line-height:20px;}
-.cm .who{font-weight:700;color:var(--ink);margin-right:4px;}
+.cm-list{list-style:none;margin:0;padding:0;}
+/* cada comentário: nome em cima, texto embaixo; uma linha fina separa um do outro */
+.cm{display:flex;flex-direction:column;gap:4px;padding:12px 0;border-top:1px solid var(--line);font-size:14px;line-height:20px;}
+.cm:first-child{border-top:none;padding-top:4px;}
+.cm .who{font-weight:600;color:var(--ink);}
+.cm .tx{color:var(--ink);}
 .cm-empty{color:var(--ink-muted);font-size:14px;line-height:20px;margin:0 0 12px;}
 .cm-add{display:flex;gap:8px;margin-top:12px;}
-.cm-add input{flex:1;background:var(--surface-2);border:1px solid transparent;border-radius:var(--radius-sm);
+.cm-add input{flex:1;min-width:0;background:var(--surface);border:1px solid var(--negroni);border-radius:var(--radius-sm);
   padding:12px;font-size:16px;line-height:20px;font-family:'DM Sans',sans-serif;color:var(--ink);}
-.cm-add input:focus{border-color:var(--negroni);background:var(--surface);outline:none;}
+.cm-add input:focus{outline:1px solid var(--negroni);outline-offset:0;}
 .saved-art{width:180px;height:auto;display:block;margin:0 auto 12px;}
 
 /* escolha do modelo de Stories (as imagens têm paleta própria, aprovada à parte) */
