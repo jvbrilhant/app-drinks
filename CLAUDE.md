@@ -13,6 +13,12 @@ e o que está esperando decisão do João).
   `js/config.js` é a pública (*publishable*), feita para ficar no site.
 - `js/app.js` é script clássico com funções globais: os `onclick` do
   `index.html` dependem disso. Não transformar em módulo sem trocar os handlers.
+- Skills de terceiros em `.claude/skills/` (origem em `TERCEIROS.md`):
+  `impeccable` para revisar no fim de toda mudança visual; `mobile-native`,
+  `gestures`, `review-animations`, `break-ui` e `fix-layout-shift` para toque,
+  movimento e casos extremos. Se alguma delas contrariar
+  `nossos-drinks-design`, vale a skill do projeto. Plano em
+  `docs/plano-de-design.md`.
 - Antes de dar uma mudança por pronta: `node --check js/app.js`, abrir num
   servidor local (`python3 -m http.server`) a 390 px de largura e conferir que
   o console não tem erros. O teste final é no celular.
