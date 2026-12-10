@@ -63,7 +63,9 @@ function entryToRow(e){
   };
 }
 
+let loadFailed=false;
 async function loadEntries(){
+  loadFailed=false;
   if(!dbReady){ entries=[]; return; }
   try{
     const {data,error}=await db.from('entries').select('*').order('ts',{ascending:false});
@@ -71,7 +73,7 @@ async function loadEntries(){
     entries=(data||[]).map(rowToEntry);
   }catch(e){
     console.error(e);
-    showToast('Não consegui carregar as avaliações');
+    loadFailed=true;
   }
 }
 
@@ -92,6 +94,10 @@ async function go(s){
   ['home','feed','retro'].forEach(x=>document.getElementById('s-'+x).classList.toggle('active',x===s));
   window.scrollTo(0,0);
   if(s==='feed'||s==='retro'){
+    // enquanto carrega, a tela diz o que está acontecendo em vez de ficar em branco
+    const box=document.getElementById(s==='feed'?'feed':'retro-stats');
+    if(box) box.innerHTML='<p class="loading" role="status">Carregando as avaliações…</p>';
+    if(s==='retro') document.getElementById('retro-rank').innerHTML='';
     await loadEntries();
     if(s==='feed') renderFeed(); else renderRetro();
   }
@@ -107,12 +113,18 @@ async function refreshFeed(){
   showToast('Atualizando...');
   await loadEntries();
   renderFeed();
+  if(loadFailed) showToast('Não consegui atualizar');
 }
 // Ícones do card: estrela da nota e balão de comentário (desenhados aqui, traço único).
 const STAR='<svg class="i-star" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 1.2l2.03 4.3 4.67.6-3.43 3.24.87 4.66L8 11.7 3.86 14l.87-4.66L1.3 6.1l4.67-.6z"/></svg>';
 const BUBBLE='<svg class="i-bubble" viewBox="0 0 16 16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" d="M2.75 3.5h10.5a.75.75 0 0 1 .75.75v6.5a.75.75 0 0 1-.75.75H7l-3 2.5v-2.5H2.75a.75.75 0 0 1-.75-.75v-6.5a.75.75 0 0 1 .75-.75z"/></svg>';
+function loadErrorBox(retry){
+  return '<div class="empty" role="alert"><p>Não consegui carregar as avaliações. Confira a internet e tente de novo.</p>'+
+    '<button class="btn btn-primary" onclick="'+retry+'">Tentar de novo</button></div>';
+}
 function renderFeed(){
   const box=document.getElementById('feed');
+  if(loadFailed){ box.innerHTML=loadErrorBox("go('feed')"); return; }
   if(!entries.length){
     box.innerHTML='<div class="empty"><p>Nenhum drink por aqui ainda. Comece pelo primeiro copo.</p><button class="btn btn-primary" onclick="openWizard()">Adicionar drink</button></div>';
     return;
@@ -128,6 +140,8 @@ function renderFeed(){
       (link?'<a href="'+esc(link)+'" target="_blank" rel="noopener">abrir</a>':'')+'</div>';
     list.forEach(e=>{
       const c=document.createElement('div'); c.className='card'; c.onclick=()=>openDetail(e.id);
+      c.tabIndex=0; c.setAttribute('role','button');
+      c.onkeydown=ev=>{ if(ev.key==='Enter'||ev.key===' '){ ev.preventDefault(); openDetail(e.id); } };
       // Quatro linhas: drink e a nota dele, lugar e a nota dele, quem avaliou, reações e comentários.
       const nC=(e.comments||[]).length, re=e.reactions||{};
       // as reações de fato, cada emoji com quantas pessoas reagiram, na ordem da barra de reações
@@ -251,10 +265,11 @@ function renderStars(){
     const cat=row.dataset.cat, box=row.querySelector('.stars');
     box.innerHTML='';
     for(let i=1;i<=5;i++){
-      const s=document.createElement('span');
+      const s=document.createElement('button'); s.type='button';
       s.className='star'+(ratings[cat]>=i?' on':'');
-      s.textContent='★'; s.setAttribute('role','button');
+      s.innerHTML='<svg aria-hidden="true"><use href="#i-star"/></svg>';
       s.setAttribute('aria-label',i+' de 5');
+      s.setAttribute('aria-pressed',ratings[cat]>=i?'true':'false');
       s.onclick=()=>{ratings[cat]=(ratings[cat]===i?i-1:i);renderStars();};
       box.appendChild(s);
     }
@@ -320,7 +335,7 @@ function closeSaved(){
 function openDetail(id){
   const e=entries.find(x=>x.id===id); if(!e) return;
   document.getElementById('detail').innerHTML=
-    '<div class="sheet-head"><h2>'+esc(e.drinkName)+'</h2><button class="x" onclick="closeDetail()" aria-label="Fechar">✕</button></div>'+
+    '<div class="sheet-head"><h2>'+esc(e.drinkName)+'</h2><button class="x" onclick="closeDetail()" aria-label="Fechar"><svg aria-hidden="true"><use href="#i-close"/></svg></button></div>'+
     (e.drinkPhoto?'<img class="detail-img" src="'+e.drinkPhoto+'" alt="">':'')+
     (e.venuePhoto?'<img class="detail-img" src="'+e.venuePhoto+'" alt="">':'')+
     // As duas notas são abas: cada uma abre a lista de notas dela logo abaixo.
@@ -387,6 +402,11 @@ function editEntry(id){
 /* ---------- retro ---------- */
 function yearEntries(){const y=new Date().getFullYear();return entries.filter(e=>new Date(e.ts).getFullYear()===y);}
 function renderRetro(){
+  if(loadFailed){
+    document.getElementById('retro-stats').innerHTML=loadErrorBox("go('retro')");
+    document.getElementById('retro-rank').innerHTML='';
+    return;
+  }
   const y=new Date().getFullYear(), list=yearEntries();
   document.getElementById('retro-title').textContent='Retrospectiva '+y;
   const venues=new Set(list.map(e=>e.venueName));

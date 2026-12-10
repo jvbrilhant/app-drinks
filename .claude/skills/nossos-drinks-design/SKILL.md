@@ -200,7 +200,13 @@ de ser botão de mesmo nível e vira link discreto no rodapé: é de uso anual.
 - Contraste mínimo 4,5:1 em texto, conferido em cada tinta: `ink-muted` dá 4,8:1
   sobre `sky`, o pior caso. `margarita` é só preenchimento, nunca texto.
 - Borda de controle (quadro de foto tracejado) com 3:1 sobre o fundo.
-- Alvo de toque mínimo 44×44.
+- Alvo de toque mínimo 44×44, conferido em toda a lista e no detalhe a 320, 360
+  e 390 px. Em telas de até 375, a estrela do cadastro tem 40 de largura e 44
+  de altura.
+- Ícones são desenhos do sprite do `index.html` (fechar, voltar, mais,
+  estrela, WhatsApp, Instagram), nunca caracteres como ✕, ← ou +.
+- Toda tela que carrega dados diz que está carregando, e erro de carga mostra
+  um card com "Tentar de novo", nunca só um aviso que some.
 - Foco visível em tudo que recebe teclado: anel `negroni` de 2px, offset 2.
 - **Cor nunca é o único portador de significado**: chip de sabor tem texto,
   medidor de escala tem rótulo.
