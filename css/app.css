@@ -313,11 +313,12 @@ h1,h2,h3,h4{font-family:var(--font);letter-spacing:0;}
   background:var(--action) radial-gradient(circle,rgba(140,230,200,0.28) 0 3px,transparent 3.5px) 0 0/20px 20px;}
 .acc summary::-webkit-details-marker{display:none;}
 .acc-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;}
-/* camada verde mais leve, para a foto aparecer: o título grande fica a 3,3:1 no pior caso (foto branca),
-   e o "Notas" pequeno ganha fundo verde sólido próprio */
-.acc-photo + .acc-title::before{content:"";position:absolute;inset:0;background:rgba(10,86,79,0.62);z-index:-1;}
+/* camada verde sobre a foto: forte à direita, onde fica o "Notas" pequeno (branco ≥5:1 em qualquer foto),
+   mais leve à esquerda, onde o título grande pede só 3:1, para a foto aparecer */
+.acc-photo + .acc-title::before{content:"";position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(90deg,rgba(10,86,79,0.62) 0%,rgba(10,86,79,0.62) 45%,rgba(10,86,79,0.82) 72%,rgba(10,86,79,0.82) 100%);}
 .acc-title{font-size:22px;line-height:28px;font-weight:900;font-stretch:120%;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
-.acc-meta{flex:none;display:flex;align-items:center;gap:8px;background:var(--action);padding:8px 12px;border-radius:var(--radius-pill);font-size:12px;line-height:16px;font-weight:700;font-stretch:75%;letter-spacing:0.12em;text-transform:uppercase;}
+.acc-meta{flex:none;display:flex;align-items:center;gap:8px;font-size:12px;line-height:16px;font-weight:700;font-stretch:75%;letter-spacing:0.12em;text-transform:uppercase;}
 .acc-chev{width:16px;height:16px;transition:transform .2s ease-out;}
 .acc[open] .acc-chev{transform:rotate(180deg);}
 .acc-body{padding:16px;}
@@ -330,3 +331,21 @@ h1,h2,h3,h4{font-family:var(--font);letter-spacing:0;}
 .acc-body .kv .k{color:var(--ink);}
 @media (prefers-reduced-motion: reduce){ .acc-chev{transition:none;} }
 .cm-add .btn{padding:0 16px;}
+
+/* ---------- alinhamento óptico: o texto é centrado pela altura das maiúsculas, não pela caixa da fonte ---------- */
+.order-lbl,.order button,.acc-meta,.acc-total .k,.acc-total .n{text-box:trim-both cap alphabetic;}
+.order button{display:flex;align-items:center;justify-content:center;}
+.order-lbl{display:flex;align-items:center;align-self:stretch;}
+/* título do acordeão: corta pela maiúscula, mas com respiro simétrico para as descendentes (g, p) não serem cortadas */
+.acc-title{text-box:trim-both cap alphabetic;padding-block:0.3em;}
+.acc-total{align-items:center;}
+/* rótulo e valor na mesma linha de base */
+.kv{align-items:baseline;}
+
+/* ---------- respiro entre as seções do detalhe ---------- */
+#detail .acc + .acc{margin-top:12px;}
+#detail .kv.info{margin-top:24px;}
+#detail .quote{margin-top:24px;}
+#detail .reactions{margin-top:24px;}
+#detail .comments{margin-top:32px;}
+#detail .share-row{margin-top:32px;}
