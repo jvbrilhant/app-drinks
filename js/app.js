@@ -318,25 +318,51 @@ function openDetail(id){
     '<div class="sheet-head"><h2>'+esc(e.drinkName)+'</h2><button class="x" onclick="closeDetail()" aria-label="Fechar">✕</button></div>'+
     (e.drinkPhoto?'<img class="detail-img" src="'+e.drinkPhoto+'" alt="">':'')+
     (e.venuePhoto?'<img class="detail-img" src="'+e.venuePhoto+'" alt="">':'')+
-    '<div class="scores"><div class="s d"><div class="n">'+(e.ratings.drinkGeral||0)+'</div><div class="t">o drink</div></div>'+
-    '<div class="s a"><div class="n">'+(e.ratings.ambienteGeral||0)+'</div><div class="t">o lugar</div></div></div>'+
-    '<div class="kv"><span class="k">Lugar</span><span>'+esc(e.venueName)+'</span>'+
+    // As duas notas são abas: cada uma abre a lista de notas dela logo abaixo.
+    '<div class="scores" role="tablist" aria-label="Notas">'+
+      '<button type="button" class="s d" role="tab" id="tab-d" aria-controls="pn-d" aria-selected="true" onclick="setScoreTab(\'d\')" onkeydown="scoreTabKey(event)">'+
+        '<span class="n">'+(e.ratings.drinkGeral||0)+'</span><span class="t">o drink</span></button>'+
+      '<button type="button" class="s a" role="tab" id="tab-a" aria-controls="pn-a" aria-selected="false" tabindex="-1" onclick="setScoreTab(\'a\')" onkeydown="scoreTabKey(event)">'+
+        '<span class="n">'+(e.ratings.ambienteGeral||0)+'</span><span class="t">o lugar</span></button></div>'+
+    '<div class="score-panel d" role="tabpanel" id="pn-d" aria-labelledby="tab-d"><div class="kv">'+
+      '<span class="k">Aparência</span><span>'+(e.ratings.aparencia||0)+'/5</span>'+
+      '<span class="k">Aroma</span><span>'+(e.ratings.aroma||0)+'/5</span>'+
+      '<span class="k">Sabor</span><span>'+(e.ratings.sabor||0)+'/5</span>'+
+      '<span class="k">Equilíbrio</span><span>'+(e.ratings.equilibrio||0)+'/5</span></div></div>'+
+    '<div class="score-panel a" role="tabpanel" id="pn-a" aria-labelledby="tab-a" hidden><div class="kv">'+
+      '<span class="k">Atmosfera</span><span>'+(e.ratings.atmosfera||0)+'/5</span>'+
+      '<span class="k">Serviço</span><span>'+(e.ratings.servico||0)+'/5</span></div></div>'+
+    '<div class="kv info"><span class="k">Lugar</span><span>'+esc(e.venueName)+'</span>'+
     '<span class="k">Quem avaliou</span><span>'+esc(e.author)+'</span>'+
     (e.venueAddress?'<span class="k">Endereço</span><span>'+esc(e.venueAddress)+'</span>':'')+
     (e.venueLink?'<span class="k">Link</span><span><a href="'+esc(e.venueLink)+'" target="_blank" rel="noopener">abrir</a></span>':'')+
-    '<span class="k">Aparência</span><span>'+(e.ratings.aparencia||0)+'/5</span>'+
-    '<span class="k">Aroma</span><span>'+(e.ratings.aroma||0)+'/5</span>'+
-    '<span class="k">Sabor</span><span>'+(e.ratings.sabor||0)+'/5</span>'+
-    '<span class="k">Equilíbrio</span><span>'+(e.ratings.equilibrio||0)+'/5</span>'+
-    '<span class="k">Atmosfera</span><span>'+(e.ratings.atmosfera||0)+'/5</span>'+
-    '<span class="k">Serviço</span><span>'+(e.ratings.servico||0)+'/5</span></div>'+
+    '</div>'+
     (e.notes?'<div class="quote">'+esc(e.notes)+'</div>':'')+
     reactionBar(e)+
     commentBlock(e)+
-    '<div class="sheet-actions"><button class="btn btn-primary btn-block" onclick="shareEntry(\''+e.id+'\')">Mandar no WhatsApp</button></div>'+
-    '<div class="sheet-actions"><button class="btn btn-secondary btn-block" onclick="openStoryPicker(\''+e.id+'\')">Postar no Instagram</button></div>'+
-    (e.author===user?'<div class="sheet-actions"><button class="btn btn-secondary btn-block" onclick="editEntry(\''+e.id+'\')">Editar</button></div>':'');
+    '<div class="share-row">'+
+      '<button class="share" onclick="shareEntry(\''+e.id+'\')" aria-label="Mandar no WhatsApp"><svg aria-hidden="true"><use href="#i-whatsapp"/></svg></button>'+
+      '<button class="share" onclick="openStoryPicker(\''+e.id+'\')" aria-label="Postar no Instagram"><svg aria-hidden="true"><use href="#i-instagram"/></svg></button>'+
+      (e.author===user?'<button class="btn btn-secondary edit" onclick="editEntry(\''+e.id+'\')">Editar</button>':'')+
+    '</div>';
   document.getElementById('ov-detail').classList.add('active');
+}
+function setScoreTab(t){
+  ['d','a'].forEach(x=>{
+    const tab=document.getElementById('tab-'+x), pn=document.getElementById('pn-'+x);
+    if(!tab||!pn) return;
+    const on=x===t;
+    tab.setAttribute('aria-selected',on?'true':'false');
+    tab.tabIndex=on?0:-1;
+    pn.hidden=!on;
+  });
+}
+// Setas trocam de aba, como pede o padrão de abas para teclado.
+function scoreTabKey(ev){
+  if(ev.key!=='ArrowLeft'&&ev.key!=='ArrowRight') return;
+  ev.preventDefault();
+  const next=ev.currentTarget.id==='tab-d'?'a':'d';
+  setScoreTab(next); document.getElementById('tab-'+next).focus();
 }
 function closeDetail(){document.getElementById('ov-detail').classList.remove('active');}
 function editEntry(id){

@@ -117,11 +117,19 @@ desliga a flutuação.
   `radius-md`, altura 48. Secundário: transparente, texto `ink`, borda `line`.
   Pressionado = escala 0,98 em 160 ms.
 - **Card de avaliação** — `surface`, borda `line`, `radius-lg`, padding 12.
-  Miniatura 56 em `radius-sm`. Nome em `subtitle`, autor em `ink` negrito,
-  pílulas de nota (`negroni-soft` para o drink, `margarita-soft` para o lugar).
+  Quatro linhas: drink com a nota dele (pílula `negroni-soft`), lugar com a
+  nota dele (pílula `margarita-soft`), autor, reações e comentários. Foto de 96
+  em `radius-md`, com o mesmo respiro de 12 à esquerda, em cima e embaixo.
 - **Estrelas** — cheia em `negroni`; **vazia é estrela cheia em `ink` a 20%**,
   nunca contorno nem transparência.
 - **Folha inferior** — sobe de baixo, `surface`, `radius-xl` no topo, sem sombra.
+- **Notas no detalhe** — as duas notas (o drink, o lugar) são **abas**. A aba
+  aberta e a lista de notas dela logo abaixo têm a mesma tinta (`negroni-soft`
+  ou `margarita-soft`); a fechada fica em `surface` com borda `line`. Setas do
+  teclado trocam de aba.
+- **Compartilhar** — WhatsApp e Instagram são as marcas (Simple Icons, CC0, no
+  sprite do `index.html`), em botões redondos de 56, lado a lado, ícone em
+  `ink`. Cada um com `aria-label` dizendo a ação.
 - **Campo** — `surface-2`, `radius-sm`, altura 48, foco com borda `negroni`.
 
 ### Biblioteca
