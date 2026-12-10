@@ -127,8 +127,8 @@ const ORDERS=[['lugar','Lugar'],['az','A–Z'],['pessoa','Pessoa']];
 function feedOrder(){ const o=getP(K_ORDER); return ORDERS.some(x=>x[0]===o)?o:'lugar'; }
 function setFeedOrder(o){ setP(K_ORDER,o); renderFeed(); }
 function orderControl(cur){
-  return '<div class="order" role="radiogroup" aria-label="Ordenar por">'+
-    '<span class="order-lbl" aria-hidden="true">Ordenar</span>'+
+  return '<p class="order-lbl" id="order-lbl">Ordenar por</p>'+
+    '<div class="order" role="radiogroup" aria-labelledby="order-lbl">'+
     ORDERS.map(([k,t])=>'<button type="button" role="radio" aria-checked="'+(k===cur)+'" onclick="setFeedOrder(\''+k+'\')">'+t+'</button>').join('')+
     '</div>';
 }
@@ -387,7 +387,10 @@ function noteAccordion(kind,title,photo,totalLabel,total,rows,r){
     '</summary>'+
     '<div class="acc-body">'+
       '<div class="acc-total"><span class="k">'+totalLabel+'</span><span class="n">'+(total||0)+'<small>/5</small></span></div>'+
-      '<div class="kv">'+rows.map(([l,c])=>'<span class="k">'+l+'</span><span>'+(r[c]||0)+'/5</span>').join('')+'</div>'+
+      '<ul class="crit">'+rows.map(([l,c])=>{ const v=r[c]||0;
+        return '<li><span class="k">'+l+'</span><span class="v">'+
+          '<span class="mini-stars" aria-hidden="true">'+[1,2,3,4,5].map(i=>'<svg class="'+(i<=v?'on':'')+'"><use href="#i-star"/></svg>').join('')+'</span>'+
+          '<b>'+v+'</b><span class="sr-only"> de 5</span></span></li>'; }).join('')+'</ul>'+
     '</div></details>';
 }
 // Foto do lugar: a que a pessoa enviou. A do Google entra aqui quando houver chave da API (ver HANDOFF).
