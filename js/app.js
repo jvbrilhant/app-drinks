@@ -48,7 +48,7 @@ function setP(k,v){ try{localStorage.setItem(k,JSON.stringify(v));}catch(e){} }
 /* ---------- banco de dados ---------- */
 function rowToEntry(r){
   return {
-    id:r.id, venueName:r.venue_name, venueLink:r.venue_link, venuePhoto:r.venue_photo,
+    id:r.id, venueName:r.venue_name, venueLink:r.venue_link, venueAddress:r.venue_address||'', venuePhoto:r.venue_photo,
     drinkName:r.drink_name, drinkPhoto:r.drink_photo, author:r.author,
     ratings:r.ratings||{}, notes:r.notes||'',
     reactions:r.reactions||{}, comments:r.comments||[], ts:Number(r.ts)
@@ -122,6 +122,16 @@ function loadErrorBox(retry){
   return '<div class="empty" role="alert"><p>Não consegui carregar as avaliações. Confira a internet e tente de novo.</p>'+
     '<button class="btn btn-primary" onclick="'+retry+'">Tentar de novo</button></div>';
 }
+const K_ORDER='nossosdrinks-ordem';
+const ORDERS=[['lugar','Lugar'],['az','A–Z'],['pessoa','Pessoa']];
+function feedOrder(){ const o=getP(K_ORDER); return ORDERS.some(x=>x[0]===o)?o:'lugar'; }
+function setFeedOrder(o){ setP(K_ORDER,o); renderFeed(); }
+function orderControl(cur){
+  return '<div class="order" role="radiogroup" aria-label="Ordenar por">'+
+    '<span class="order-lbl" aria-hidden="true">Ordenar</span>'+
+    ORDERS.map(([k,t])=>'<button type="button" role="radio" aria-checked="'+(k===cur)+'" onclick="setFeedOrder(\''+k+'\')">'+t+'</button>').join('')+
+    '</div>';
+}
 function renderFeed(){
   const box=document.getElementById('feed');
   if(loadFailed){ box.innerHTML=loadErrorBox("go('feed')"); return; }
@@ -129,15 +139,28 @@ function renderFeed(){
     box.innerHTML='<div class="empty"><p>Nenhum drink por aqui ainda. Comece pelo primeiro copo.</p><button class="btn btn-primary" onclick="openWizard()">Adicionar drink</button></div>';
     return;
   }
-  const groups={};
-  entries.slice().sort((a,b)=>b.ts-a.ts).forEach(e=>{(groups[e.venueName]=groups[e.venueName]||[]).push(e);});
-  box.innerHTML='';
-  Object.keys(groups).forEach(vn=>{
-    const list=groups[vn], link=list.find(x=>x.venueLink)?.venueLink;
+  const order=feedOrder();
+  const recent=entries.slice().sort((a,b)=>b.ts-a.ts);
+  // Lugar: grupos por lugar (o mais recente primeiro). A–Z: uma lista só, pelo nome do drink.
+  // Pessoa: um grupo por quem avaliou, na ordem dos fundadores.
+  const groups=[];
+  const push=(key,title,e)=>{ let g=groups.find(x=>x.key===key); if(!g){g={key,title,list:[]};groups.push(g);} g.list.push(e); };
+  if(order==='az'){
+    recent.slice().sort((a,b)=>a.drinkName.localeCompare(b.drinkName,'pt-BR',{sensitivity:'base'})).forEach(e=>push('az','',e));
+  }else if(order==='pessoa'){
+    recent.forEach(e=>push(e.author,e.author,e));
+    const rank=n=>{const i=NAMES.indexOf(n);return i<0?99:i;};
+    groups.sort((a,b)=>rank(a.key)-rank(b.key)||a.key.localeCompare(b.key,'pt-BR'));
+  }else{
+    recent.forEach(e=>push(e.venueName,e.venueName,e));
+  }
+  box.innerHTML=orderControl(order);
+  groups.forEach(g=>{
+    const list=g.list, link=order==='lugar'?list.find(x=>x.venueLink)?.venueLink:null;
     const blk=document.createElement('div'); blk.className='venue-block';
-    blk.innerHTML='<div class="venue-title"><h3>'+esc(vn)+'</h3>'+
+    blk.innerHTML=g.title?'<div class="venue-title"><h3>'+esc(g.title)+'</h3>'+
       '<span class="count">'+list.length+'</span>'+
-      (link?'<a href="'+esc(link)+'" target="_blank" rel="noopener">abrir</a>':'')+'</div>';
+      (link?'<a href="'+esc(link)+'" target="_blank" rel="noopener">abrir</a>':'')+'</div>':'';
     list.forEach(e=>{
       const c=document.createElement('div'); c.className='card'; c.onclick=()=>openDetail(e.id);
       c.tabIndex=0; c.setAttribute('role','button');
@@ -336,24 +359,12 @@ function openDetail(id){
   const e=entries.find(x=>x.id===id); if(!e) return;
   document.getElementById('detail').innerHTML=
     '<div class="sheet-head"><h2>'+esc(e.drinkName)+'</h2><button class="x" onclick="closeDetail()" aria-label="Fechar"><svg aria-hidden="true"><use href="#i-close"/></svg></button></div>'+
-    (e.drinkPhoto?'<img class="detail-img" src="'+e.drinkPhoto+'" alt="">':'')+
-    (e.venuePhoto?'<img class="detail-img" src="'+e.venuePhoto+'" alt="">':'')+
-    // As duas notas são abas: cada uma abre a lista de notas dela logo abaixo.
-    '<div class="scores" role="tablist" aria-label="Notas">'+
-      '<button type="button" class="s d" role="tab" id="tab-d" aria-controls="pn-d" aria-selected="true" onclick="setScoreTab(\'d\')" onkeydown="scoreTabKey(event)">'+
-        '<span class="n">'+(e.ratings.drinkGeral||0)+'</span><span class="t">o drink</span></button>'+
-      '<button type="button" class="s a" role="tab" id="tab-a" aria-controls="pn-a" aria-selected="false" tabindex="-1" onclick="setScoreTab(\'a\')" onkeydown="scoreTabKey(event)">'+
-        '<span class="n">'+(e.ratings.ambienteGeral||0)+'</span><span class="t">o lugar</span></button></div>'+
-    '<div class="score-panel d" role="tabpanel" id="pn-d" aria-labelledby="tab-d"><div class="kv">'+
-      '<span class="k">Aparência</span><span>'+(e.ratings.aparencia||0)+'/5</span>'+
-      '<span class="k">Aroma</span><span>'+(e.ratings.aroma||0)+'/5</span>'+
-      '<span class="k">Sabor</span><span>'+(e.ratings.sabor||0)+'/5</span>'+
-      '<span class="k">Equilíbrio</span><span>'+(e.ratings.equilibrio||0)+'/5</span></div></div>'+
-    '<div class="score-panel a" role="tabpanel" id="pn-a" aria-labelledby="tab-a" hidden><div class="kv">'+
-      '<span class="k">Atmosfera</span><span>'+(e.ratings.atmosfera||0)+'/5</span>'+
-      '<span class="k">Serviço</span><span>'+(e.ratings.servico||0)+'/5</span></div></div>'+
-    '<div class="kv info"><span class="k">Lugar</span><span>'+esc(e.venueName)+'</span>'+
-    '<span class="k">Quem avaliou</span><span>'+esc(e.author)+'</span>'+
+    noteAccordion('d', e.drinkName, e.drinkPhoto, 'Nota do drink', e.ratings.drinkGeral,
+      [['Aparência','aparencia'],['Aroma','aroma'],['Sabor','sabor'],['Equilíbrio','equilibrio']], e.ratings)+
+    // O lugar só aparece quando foi preenchido.
+    (e.venueName ? noteAccordion('a', e.venueName, venueCover(e), 'Nota do lugar', e.ratings.ambienteGeral,
+      [['Atmosfera','atmosfera'],['Serviço','servico']], e.ratings) : '')+
+    '<div class="kv info"><span class="k">Quem avaliou</span><span>'+esc(e.author)+'</span>'+
     (e.venueAddress?'<span class="k">Endereço</span><span>'+esc(e.venueAddress)+'</span>':'')+
     (e.venueLink?'<span class="k">Link</span><span><a href="'+esc(e.venueLink)+'" target="_blank" rel="noopener">abrir</a></span>':'')+
     '</div>'+
@@ -367,23 +378,20 @@ function openDetail(id){
     '</div>';
   document.getElementById('ov-detail').classList.add('active');
 }
-function setScoreTab(t){
-  ['d','a'].forEach(x=>{
-    const tab=document.getElementById('tab-'+x), pn=document.getElementById('pn-'+x);
-    if(!tab||!pn) return;
-    const on=x===t;
-    tab.setAttribute('aria-selected',on?'true':'false');
-    tab.tabIndex=on?0:-1;
-    pn.hidden=!on;
-  });
+// Acordeão de notas: a foto fica no fundo, sob uma camada verde; sem foto, o padrão de confeitos.
+function noteAccordion(kind,title,photo,totalLabel,total,rows,r){
+  return '<details class="acc '+kind+'">'+
+    '<summary>'+(photo?'<img class="acc-photo" src="'+photo+'" alt="">':'')+
+      '<span class="acc-title">'+esc(title)+'</span>'+
+      '<span class="acc-meta">Notas<svg class="acc-chev" viewBox="0 0 16 16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" d="M4 6l4 4 4-4"/></svg></span>'+
+    '</summary>'+
+    '<div class="acc-body">'+
+      '<div class="acc-total"><span class="k">'+totalLabel+'</span><span class="n">'+(total||0)+'<small>/5</small></span></div>'+
+      '<div class="kv">'+rows.map(([l,c])=>'<span class="k">'+l+'</span><span>'+(r[c]||0)+'/5</span>').join('')+'</div>'+
+    '</div></details>';
 }
-// Setas trocam de aba, como pede o padrão de abas para teclado.
-function scoreTabKey(ev){
-  if(ev.key!=='ArrowLeft'&&ev.key!=='ArrowRight') return;
-  ev.preventDefault();
-  const next=ev.currentTarget.id==='tab-d'?'a':'d';
-  setScoreTab(next); document.getElementById('tab-'+next).focus();
-}
+// Foto do lugar: a que a pessoa enviou. A do Google entra aqui quando houver chave da API (ver HANDOFF).
+function venueCover(e){ return e.venuePhoto||null; }
 function closeDetail(){document.getElementById('ov-detail').classList.remove('active');}
 function editEntry(id){
   const e=entries.find(x=>x.id===id); if(!e) return;
@@ -466,7 +474,7 @@ function commentBlock(e){
     ? '<ul class="cm-list">'+list.map(c=>'<li class="cm"><span class="who">'+esc(c.author)+'</span><span class="tx">'+esc(c.text)+'</span></li>').join('')+'</ul>'
     : '<p class="cm-empty">Ninguém comentou ainda.</p>';
   h+='<div class="cm-add"><input type="text" id="c-input" placeholder="Escreva um comentário">'+
-     '<button class="btn btn-primary btn-sm" onclick="addComment(\''+e.id+'\')">Enviar</button></div></div>';
+     '<button class="btn btn-primary" onclick="addComment(\''+e.id+'\')">Enviar</button></div></div>';
   return h;
 }
 
