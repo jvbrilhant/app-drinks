@@ -48,7 +48,7 @@ function setP(k,v){ try{localStorage.setItem(k,JSON.stringify(v));}catch(e){} }
 /* ---------- banco de dados ---------- */
 function rowToEntry(r){
   return {
-    id:r.id, venueName:r.venue_name, venueLink:r.venue_link, venuePhoto:r.venue_photo,
+    id:r.id, venueName:r.venue_name, venueLink:r.venue_link, venueAddress:r.venue_address||'', venuePhoto:r.venue_photo,
     drinkName:r.drink_name, drinkPhoto:r.drink_photo, author:r.author,
     ratings:r.ratings||{}, notes:r.notes||'',
     reactions:r.reactions||{}, comments:r.comments||[], ts:Number(r.ts)
@@ -63,7 +63,9 @@ function entryToRow(e){
   };
 }
 
+let loadFailed=false;
 async function loadEntries(){
+  loadFailed=false;
   if(!dbReady){ entries=[]; return; }
   try{
     const {data,error}=await db.from('entries').select('*').order('ts',{ascending:false});
@@ -71,7 +73,7 @@ async function loadEntries(){
     entries=(data||[]).map(rowToEntry);
   }catch(e){
     console.error(e);
-    showToast('Não consegui carregar as avaliações');
+    loadFailed=true;
   }
 }
 
@@ -92,6 +94,10 @@ async function go(s){
   ['home','feed','retro'].forEach(x=>document.getElementById('s-'+x).classList.toggle('active',x===s));
   window.scrollTo(0,0);
   if(s==='feed'||s==='retro'){
+    // enquanto carrega, a tela diz o que está acontecendo em vez de ficar em branco
+    const box=document.getElementById(s==='feed'?'feed':'retro-stats');
+    if(box) box.innerHTML='<p class="loading" role="status">Carregando as avaliações…</p>';
+    if(s==='retro') document.getElementById('retro-rank').innerHTML='';
     await loadEntries();
     if(s==='feed') renderFeed(); else renderRetro();
   }
@@ -107,32 +113,75 @@ async function refreshFeed(){
   showToast('Atualizando...');
   await loadEntries();
   renderFeed();
+  if(loadFailed) showToast('Não consegui atualizar');
+}
+// Ícones do card: estrela da nota e balão de comentário (desenhados aqui, traço único).
+const STAR='<svg class="i-star" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 1.2l2.03 4.3 4.67.6-3.43 3.24.87 4.66L8 11.7 3.86 14l.87-4.66L1.3 6.1l4.67-.6z"/></svg>';
+const BUBBLE='<svg class="i-bubble" viewBox="0 0 16 16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" d="M2.75 3.5h10.5a.75.75 0 0 1 .75.75v6.5a.75.75 0 0 1-.75.75H7l-3 2.5v-2.5H2.75a.75.75 0 0 1-.75-.75v-6.5a.75.75 0 0 1 .75-.75z"/></svg>';
+function loadErrorBox(retry){
+  return '<div class="empty" role="alert"><p>Não consegui carregar as avaliações. Confira a internet e tente de novo.</p>'+
+    '<button class="btn btn-primary" onclick="'+retry+'">Tentar de novo</button></div>';
+}
+const K_ORDER='nossosdrinks-ordem';
+const ORDERS=[['lugar','Lugar'],['az','A–Z'],['pessoa','Pessoa']];
+function feedOrder(){ const o=getP(K_ORDER); return ORDERS.some(x=>x[0]===o)?o:'lugar'; }
+function setFeedOrder(o){ setP(K_ORDER,o); renderFeed(); }
+function orderControl(cur){
+  return '<p class="order-lbl" id="order-lbl">Ordenar por</p>'+
+    '<div class="order" role="radiogroup" aria-labelledby="order-lbl">'+
+    ORDERS.map(([k,t])=>'<button type="button" role="radio" aria-checked="'+(k===cur)+'" onclick="setFeedOrder(\''+k+'\')">'+t+'</button>').join('')+
+    '</div>';
 }
 function renderFeed(){
   const box=document.getElementById('feed');
+  if(loadFailed){ box.innerHTML=loadErrorBox("go('feed')"); return; }
   if(!entries.length){
-    box.innerHTML='<div class="empty"><p>Nenhum drink por aqui ainda. Comece pelo primeiro copo.</p><button class="btn btn-coral" onclick="openWizard()">Adicionar drink</button></div>';
+    box.innerHTML='<div class="empty"><p>Nenhum drink por aqui ainda. Comece pelo primeiro copo.</p><button class="btn btn-primary" onclick="openWizard()">Adicionar drink</button></div>';
     return;
   }
-  const groups={};
-  entries.slice().sort((a,b)=>b.ts-a.ts).forEach(e=>{(groups[e.venueName]=groups[e.venueName]||[]).push(e);});
-  box.innerHTML='';
-  Object.keys(groups).forEach(vn=>{
-    const list=groups[vn], link=list.find(x=>x.venueLink)?.venueLink;
+  const order=feedOrder();
+  const recent=entries.slice().sort((a,b)=>b.ts-a.ts);
+  // Lugar: grupos por lugar (o mais recente primeiro). A–Z: uma lista só, pelo nome do drink.
+  // Pessoa: um grupo por quem avaliou, na ordem dos fundadores.
+  const groups=[];
+  const push=(key,title,e)=>{ let g=groups.find(x=>x.key===key); if(!g){g={key,title,list:[]};groups.push(g);} g.list.push(e); };
+  if(order==='az'){
+    recent.slice().sort((a,b)=>a.drinkName.localeCompare(b.drinkName,'pt-BR',{sensitivity:'base'})).forEach(e=>push('az','',e));
+  }else if(order==='pessoa'){
+    recent.forEach(e=>push(e.author,e.author,e));
+    const rank=n=>{const i=NAMES.indexOf(n);return i<0?99:i;};
+    groups.sort((a,b)=>rank(a.key)-rank(b.key)||a.key.localeCompare(b.key,'pt-BR'));
+  }else{
+    recent.forEach(e=>push(e.venueName,e.venueName,e));
+  }
+  box.innerHTML=orderControl(order);
+  groups.forEach(g=>{
+    const list=g.list, link=order==='lugar'?list.find(x=>x.venueLink)?.venueLink:null;
     const blk=document.createElement('div'); blk.className='venue-block';
-    blk.innerHTML='<div class="venue-title"><h3>'+esc(vn)+'</h3>'+
+    blk.innerHTML=g.title?'<div class="venue-title"><h3>'+esc(g.title)+'</h3>'+
       '<span class="count">'+list.length+'</span>'+
-      (link?'<a href="'+esc(link)+'" target="_blank" rel="noopener">abrir</a>':'')+'</div>';
+      (link?'<a href="'+esc(link)+'" target="_blank" rel="noopener">abrir</a>':'')+'</div>':'';
     list.forEach(e=>{
       const c=document.createElement('div'); c.className='card'; c.onclick=()=>openDetail(e.id);
+      c.tabIndex=0; c.setAttribute('role','button');
+      c.onkeydown=ev=>{ if(ev.key==='Enter'||ev.key===' '){ ev.preventDefault(); openDetail(e.id); } };
+      // Quatro linhas: drink e a nota dele, lugar e a nota dele, quem avaliou, reações e comentários.
+      const nC=(e.comments||[]).length, re=e.reactions||{};
+      // as reações de fato, cada emoji com quantas pessoas reagiram, na ordem da barra de reações
+      const reacts=EMOJIS.filter(em=>(re[em]||[]).length).map(em=>
+        '<span class="soc" aria-label="'+re[em].length+' '+(re[em].length===1?'reação':'reações')+' '+em+'">'+em+'<b>'+re[em].length+'</b></span>').join('');
+      const dN=e.ratings.drinkGeral||0, aN=e.ratings.ambienteGeral||0;
       c.innerHTML=(e.drinkPhoto?'<img class="thumb" src="'+e.drinkPhoto+'" alt="">':'<div class="thumb ph" aria-hidden="true">'+esc(initialOf(e.drinkName))+'</div>')+
-        '<div class="card-body"><div class="card-drink">'+esc(e.drinkName)+'</div>'+
+        '<div class="card-body">'+
+        '<div class="card-row"><span class="card-drink">'+esc(e.drinkName)+'</span>'+
+          '<span class="score" aria-label="Nota do drink: '+dN+' de 5">'+STAR+dN+'</span></div>'+
+        '<div class="card-row"><span class="card-venue">'+esc(e.venueName)+'</span>'+
+          '<span class="score" aria-label="Nota do lugar: '+aN+' de 5">'+STAR+aN+'</span></div>'+
         '<div class="card-by">por <b>'+esc(e.author)+'</b></div>'+
-        '<div class="pills"><span class="pill drink">drink '+(e.ratings.drinkGeral||0)+'</span>'+
-        '<span class="pill amb">lugar '+(e.ratings.ambienteGeral||0)+'</span>'+
-        (countReactions(e)?'<span class="pill soc">'+countReactions(e)+' reações</span>':'')+
-        ((e.comments&&e.comments.length)?'<span class="pill soc">'+e.comments.length+' 💬</span>':'')+
-        '</div></div>';
+        ((reacts||nC)?'<div class="social">'+reacts+
+          (nC?'<span class="soc" aria-label="'+nC+(nC===1?' comentário':' comentários')+'">'+BUBBLE+'<b>'+nC+'</b></span>':'')+
+        '</div>':'')+
+        '</div>';
       blk.appendChild(c);
     });
     box.appendChild(blk);
@@ -170,6 +219,20 @@ function searchVenue(){
   },600);
 }
 
+// "Vish, não lembro": o nome do bar fica opcional e aparece o campo de cidade.
+let vishMode=false;
+function setVish(on){
+  vishMode=on;
+  document.getElementById('vish').hidden=!on;
+  document.getElementById('vish-btn').hidden=on;
+  document.querySelector('label[for="f-venue"]').textContent=on?'Nome do bar (se lembrar)':'Nome do lugar';
+  if(on){ document.getElementById('venue-suggests').innerHTML=''; document.getElementById('f-city').focus(); }
+}
+function venueFromForm(){
+  const name=document.getElementById('f-venue').value.trim();
+  const city=vishMode?document.getElementById('f-city').value.trim():'';
+  return { name: name || (city?'Algum bar em '+city:''), address: chosenAddress || city };
+}
 function pickVenue(i){
   const d=(window._venueResults||[])[i]; if(!d) return;
   const nome=(d.name||d.display_name.split(',')[0]);
@@ -184,7 +247,8 @@ function pickVenue(i){
 /* ---------- wizard ---------- */
 function openWizard(){
   editingId=null;
-  ['f-venue','f-link','f-vphoto','f-drink','f-dphoto','f-notes'].forEach(id=>document.getElementById(id).value='');
+  ['f-venue','f-link','f-vphoto','f-drink','f-dphoto','f-notes','f-city'].forEach(id=>document.getElementById(id).value='');
+  setVish(false);
   setPhotoPreview('f-vphoto',null); setPhotoPreview('f-dphoto',null);
   ratings={}; CATS.forEach(c=>ratings[c]=0);
   chosenAddress='';
@@ -225,7 +289,7 @@ function toStep(n){
 function wzBack(){ if(step===1){closeWizard();return;} toStep(step-1); }
 function wzNext(){
   if(step===1){
-    if(!document.getElementById('f-venue').value.trim()){showToast('Falta o nome do lugar');return;}
+    if(!venueFromForm().name){showToast(vishMode?'Diz pelo menos a cidade':'Falta o nome do lugar');return;}
     toStep(2);return;
   }
   if(step===2){
@@ -239,10 +303,11 @@ function renderStars(){
     const cat=row.dataset.cat, box=row.querySelector('.stars');
     box.innerHTML='';
     for(let i=1;i<=5;i++){
-      const s=document.createElement('span');
+      const s=document.createElement('button'); s.type='button';
       s.className='star'+(ratings[cat]>=i?' on':'');
-      s.textContent='★'; s.setAttribute('role','button');
+      s.innerHTML='<svg aria-hidden="true"><use href="#i-star"/></svg>';
       s.setAttribute('aria-label',i+' de 5');
+      s.setAttribute('aria-pressed',ratings[cat]>=i?'true':'false');
       s.onclick=()=>{ratings[cat]=(ratings[cat]===i?i-1:i);renderStars();};
       box.appendChild(s);
     }
@@ -260,7 +325,7 @@ function resizeImg(file,maxW,q){
   });
 }
 async function saveEntry(){
-  const venueName=document.getElementById('f-venue').value.trim();
+  const vf0=venueFromForm(), venueName=vf0.name;
   const drinkName=document.getElementById('f-drink').value.trim();
   const venueLink=document.getElementById('f-link').value.trim();
   const notes=document.getElementById('f-notes').value.trim();
@@ -270,7 +335,7 @@ async function saveEntry(){
   if(df) dp=await resizeImg(df,900,0.72);
   const entry={
     id:editingId||('e-'+Date.now()+'-'+Math.random().toString(36).slice(2,7)),
-    venueName,venueLink,venueAddress:chosenAddress||'',venuePhoto:vp,drinkName,drinkPhoto:dp,
+    venueName,venueLink,venueAddress:vf0.address,venuePhoto:vp,drinkName,drinkPhoto:dp,
     author:user||'Brilhante',ratings:{...ratings},notes,ts:Date.now()
   };
   if(editingId){
@@ -308,34 +373,95 @@ function closeSaved(){
 function openDetail(id){
   const e=entries.find(x=>x.id===id); if(!e) return;
   document.getElementById('detail').innerHTML=
-    '<div class="sheet-head"><h2>'+esc(e.drinkName)+'</h2><button class="x" onclick="closeDetail()" aria-label="Fechar">✕</button></div>'+
-    (e.drinkPhoto?'<img class="detail-img" src="'+e.drinkPhoto+'" alt="">':'')+
-    (e.venuePhoto?'<img class="detail-img" src="'+e.venuePhoto+'" alt="">':'')+
-    '<div class="scores"><div class="s d"><div class="n">'+(e.ratings.drinkGeral||0)+'</div><div class="t">o drink</div></div>'+
-    '<div class="s a"><div class="n">'+(e.ratings.ambienteGeral||0)+'</div><div class="t">o lugar</div></div></div>'+
-    '<div class="kv"><span class="k">Lugar</span><span>'+esc(e.venueName)+'</span>'+
-    '<span class="k">Quem avaliou</span><span>'+esc(e.author)+'</span>'+
+    '<div class="sheet-head"><h2>'+esc(e.drinkName)+'</h2><button class="x" onclick="closeDetail()" aria-label="Fechar"><svg aria-hidden="true"><use href="#i-close"/></svg></button></div>'+
+    noteAccordion('d', e.drinkName, e.drinkPhoto, 'Nota do drink', e.ratings.drinkGeral,
+      [['Aparência','aparencia'],['Aroma','aroma'],['Sabor','sabor'],['Equilíbrio','equilibrio']], e.ratings)+
+    // O lugar só aparece quando foi preenchido.
+    (e.venueName ? noteAccordion('a', e.venueName, venueCover(e), 'Nota do lugar', e.ratings.ambienteGeral,
+      [['Atmosfera','atmosfera'],['Serviço','servico']], e.ratings) : '')+
+    '<div class="kv info"><span class="k">Quem avaliou</span><span>'+esc(e.author)+'</span>'+
     (e.venueAddress?'<span class="k">Endereço</span><span>'+esc(e.venueAddress)+'</span>':'')+
     (e.venueLink?'<span class="k">Link</span><span><a href="'+esc(e.venueLink)+'" target="_blank" rel="noopener">abrir</a></span>':'')+
-    '<span class="k">Aparência</span><span>'+(e.ratings.aparencia||0)+'/5</span>'+
-    '<span class="k">Aroma</span><span>'+(e.ratings.aroma||0)+'/5</span>'+
-    '<span class="k">Sabor</span><span>'+(e.ratings.sabor||0)+'/5</span>'+
-    '<span class="k">Equilíbrio</span><span>'+(e.ratings.equilibrio||0)+'/5</span>'+
-    '<span class="k">Atmosfera</span><span>'+(e.ratings.atmosfera||0)+'/5</span>'+
-    '<span class="k">Serviço</span><span>'+(e.ratings.servico||0)+'/5</span></div>'+
+    '</div>'+
     (e.notes?'<div class="quote">'+esc(e.notes)+'</div>':'')+
     reactionBar(e)+
     commentBlock(e)+
-    '<div class="sheet-actions"><button class="btn btn-turq btn-block" onclick="shareEntry(\''+e.id+'\')">Mandar no WhatsApp</button></div>'+
-    '<div class="sheet-actions"><button class="btn btn-story btn-block" onclick="openStoryPicker(\''+e.id+'\')">Postar no Instagram</button></div>'+
-    (e.author===user?'<div class="sheet-actions"><button class="btn btn-soft btn-block" onclick="editEntry(\''+e.id+'\')">Editar</button></div>':'');
+    '<div class="share-row">'+
+      '<button class="share" onclick="shareEntry(\''+e.id+'\')" aria-label="Mandar no WhatsApp"><svg aria-hidden="true"><use href="#i-whatsapp"/></svg></button>'+
+      '<button class="share" onclick="openStoryPicker(\''+e.id+'\')" aria-label="Postar no Instagram"><svg aria-hidden="true"><use href="#i-instagram"/></svg></button>'+
+      (e.author===user?'<button class="btn btn-secondary edit" onclick="editEntry(\''+e.id+'\')">Editar</button>':'')+
+    '</div>';
   document.getElementById('ov-detail').classList.add('active');
+  fillVenuePhoto(e);
+}
+// Acordeão de notas: a foto fica no fundo, sob uma camada verde; sem foto, o padrão de confeitos.
+function noteAccordion(kind,title,photo,totalLabel,total,rows,r){
+  return '<details class="acc '+kind+'">'+
+    '<summary>'+(photo?'<img class="acc-photo" src="'+photo+'" alt="">':'')+
+      '<span class="acc-title">'+esc(title)+'</span>'+
+      '<span class="acc-meta">Notas<svg class="acc-chev" viewBox="0 0 16 16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" d="M4 6l4 4 4-4"/></svg></span>'+
+    '</summary>'+
+    '<div class="acc-body">'+
+      '<div class="acc-total"><span class="k">'+totalLabel+'</span><span class="n">'+(total||0)+'<small>/5</small></span></div>'+
+      '<ul class="crit">'+rows.map(([l,c])=>{ const v=r[c]||0;
+        return '<li><span class="k">'+l+'</span><span class="v">'+
+          '<span class="mini-stars" aria-hidden="true">'+[1,2,3,4,5].map(i=>'<svg class="'+(i<=v?'on':'')+'"><use href="#i-star"/></svg>').join('')+'</span>'+
+          '<b>'+v+'</b><span class="sr-only"> de 5</span></span></li>'; }).join('')+'</ul>'+
+    '</div></details>';
+}
+// Foto do lugar: a que a pessoa enviou. Sem ela, o acordeão abre com o padrão de confeitos
+// e googlePlacePhoto() tenta trocar pela foto do Google.
+function venueCover(e){ return e.venuePhoto||null; }
+
+/* ---------- foto do lugar pelo Google Places (New) ----------
+   Duas chamadas: a busca pelo nome (só o campo de fotos) e o endereço da primeira foto.
+   As regras do Google não deixam guardar a foto: o endereço fica só na memória desta visita.
+   A chave só vale com o endereço completo da página, por isso referrerPolicy. */
+const googlePhotoCache=new Map();
+async function googlePlacePhoto(e){
+  if(typeof GOOGLE_PLACES_KEY==='undefined'||!GOOGLE_PLACES_KEY) return null;
+  if(!e.venueName||/^Algum bar em /.test(e.venueName)) return null;   // sem nome de bar, nada para buscar
+  const q=[e.venueName,e.venueAddress].filter(Boolean).join(', ');
+  if(googlePhotoCache.has(q)) return googlePhotoCache.get(q);
+  const hdr={'Content-Type':'application/json','X-Goog-Api-Key':GOOGLE_PLACES_KEY};
+  let out=null;
+  try{
+    const r=await fetch('https://places.googleapis.com/v1/places:searchText',{
+      method:'POST',referrerPolicy:'no-referrer-when-downgrade',
+      headers:{...hdr,'X-Goog-FieldMask':'places.photos'},
+      body:JSON.stringify({textQuery:q,maxResultCount:1})});
+    const photo=r.ok&&((await r.json()).places||[])[0]?.photos?.[0];
+    if(photo){
+      const m=await fetch('https://places.googleapis.com/v1/'+photo.name+'/media?maxWidthPx=900&skipHttpRedirect=true',
+        {referrerPolicy:'no-referrer-when-downgrade',headers:{'X-Goog-Api-Key':GOOGLE_PLACES_KEY}});
+      const uri=m.ok&&(await m.json()).photoUri;
+      if(uri) out={uri,author:(photo.authorAttributions||[])[0]||null};
+    }
+  }catch(err){ console.warn('Foto do Google indisponível',err); }
+  googlePhotoCache.set(q,out);
+  return out;
+}
+async function fillVenuePhoto(e){
+  if(e.venuePhoto) return;
+  const ph=await googlePlacePhoto(e);
+  const acc=document.querySelector('#detail .acc.a'); if(!ph||!acc) return;
+  const sum=acc.querySelector('summary'), title=sum.querySelector('.acc-title');
+  const img=document.createElement('img'); img.className='acc-photo'; img.alt=''; img.src=ph.uri;
+  sum.insertBefore(img,title);
+  // o Google pede o crédito da foto junto dela
+  const credit=document.createElement('p'); credit.className='acc-credit';
+  credit.innerHTML='Foto: '+(ph.author?('<a href="'+esc(ph.author.uri||'#')+'" target="_blank" rel="noopener">'+esc(ph.author.displayName||'autor')+'</a> · '):'')+'Google Maps';
+  acc.querySelector('.acc-body').appendChild(credit);
 }
 function closeDetail(){document.getElementById('ov-detail').classList.remove('active');}
 function editEntry(id){
   const e=entries.find(x=>x.id===id); if(!e) return;
   closeDetail(); editingId=id;
-  document.getElementById('f-venue').value=e.venueName;
+  // registro feito pelo "Vish, não lembro": volta com a cidade no campo dela
+  const semNome=/^Algum bar em /.test(e.venueName||'');
+  document.getElementById('f-venue').value=semNome?'':e.venueName;
+  document.getElementById('f-city').value=semNome?(e.venueAddress||''):'';
+  setVish(semNome); chosenAddress=semNome?'':(e.venueAddress||'');
   document.getElementById('f-link').value=e.venueLink||'';
   document.getElementById('f-drink').value=e.drinkName;
   document.getElementById('f-notes').value=e.notes||'';
@@ -349,6 +475,11 @@ function editEntry(id){
 /* ---------- retro ---------- */
 function yearEntries(){const y=new Date().getFullYear();return entries.filter(e=>new Date(e.ts).getFullYear()===y);}
 function renderRetro(){
+  if(loadFailed){
+    document.getElementById('retro-stats').innerHTML=loadErrorBox("go('retro')");
+    document.getElementById('retro-rank').innerHTML='';
+    return;
+  }
   const y=new Date().getFullYear(), list=yearEntries();
   document.getElementById('retro-title').textContent='Retrospectiva '+y;
   const venues=new Set(list.map(e=>e.venueName));
@@ -405,10 +536,10 @@ function commentBlock(e){
   const list=e.comments||[];
   let h='<div class="comments"><h4>Comentários</h4>';
   h+= list.length
-    ? list.map(c=>'<div class="cm"><span class="who">'+esc(c.author)+'</span><span class="tx">'+esc(c.text)+'</span></div>').join('')
+    ? '<ul class="cm-list">'+list.map(c=>'<li class="cm"><span class="who">'+esc(c.author)+'</span><span class="tx">'+esc(c.text)+'</span></li>').join('')+'</ul>'
     : '<p class="cm-empty">Ninguém comentou ainda.</p>';
   h+='<div class="cm-add"><input type="text" id="c-input" placeholder="Escreva um comentário">'+
-     '<button class="btn btn-turq btn-sm" onclick="addComment(\''+e.id+'\')">Enviar</button></div></div>';
+     '<button class="btn btn-primary" onclick="addComment(\''+e.id+'\')">Enviar</button></div></div>';
   return h;
 }
 

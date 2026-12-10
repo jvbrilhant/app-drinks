@@ -5,8 +5,13 @@ description: Design system do Nossos Drinks. Use sempre que for criar ou alterar
 
 # Design system — Nossos Drinks
 
-O sistema navegável, com prévias ao vivo de cada componente, está publicado como
-artefato na conta do João. Este arquivo é a versão que agentes leem.
+Versão de **03/12/2026**, escolhida pelo João em 10/12/2026. A referência
+navegável é o artefato "Nossos Drinks" (design system, tokens Claro e Escuro) e
+o arquivo no Figma. Este arquivo é a versão que agentes leem; os tokens estão
+em `css/app.css`.
+
+O app usa **só o tema Claro** da proposta. O Escuro existe nos tokens, mas não
+entra no app por causa da regra 1.
 
 ## Princípio
 
@@ -16,104 +21,87 @@ artefato na conta do João. Este arquivo é a versão que agentes leem.
 - **Biblioteca** — catálogo, geladeira, aleatório. Consulta, densa, lida rápido.
 
 Os dois **compartilham** paleta, tipografia e raios. O que muda entre eles é
-**superfície, elevação e densidade** — nunca cor nem fonte.
+**superfície e densidade**, nunca cor nem fonte.
 
 Ao criar qualquer tela nova, a primeira pergunta é: isto é Diário ou Biblioteca?
 
 | | Diário | Biblioteca |
 |---|---|---|
-| Fundo | `base`, `peach`, `mint`, `sky` | `base` com cards `card` |
-| Elevação | `shadow-card`, difusa e leve | nenhuma; borda 1px `hairline` |
-| Botão primário | `coral-profundo` | `ink` |
+| Fundo | `bg`, com tintas `negroni-soft`, `margarita-soft`, `sky`, `butter` | `bg` com cards `surface` |
+| Separação | troca de superfície | borda 1px `line` |
+| Botão primário | `negroni` | `negroni` |
 | Respiro entre blocos | 24 a 32 | 12 a 16 |
-| Fonte dominante | display (Raleway) | texto (DM Sans) |
 
 ## Forma: tudo é múltiplo de 4
 
 Espaçamento, raio e altura de linha são sempre múltiplos de 4. **Só o tamanho da
-fonte é livre** — forçar 12, 16 e 20 deixaria a escala rígida demais.
-
-Raios, cada degrau com um papel:
+fonte é livre.**
 
 ```
-radius-8    chip de filtro, campo, miniatura
-radius-12   botão (substituiu a pílula)
-radius-16   card, nos dois registros
-radius-24   topo da folha que sobe de baixo
+radius-sm    8    chip de filtro, campo, miniatura, botão pequeno
+radius-md    12   botão, item de lista
+radius-lg    16   card, nos dois registros
+radius-xl    24   folha que sobe de baixo, moldura do Stories
+radius-pill  999  só pílula de nota, contador e avatar
 ```
 
-**Não existe sombra sólida.** O botão com um pé mais escuro embaixo parecia de
-duas cores e foi removido. Ficaram duas difusas:
-
-```
-shadow-card   0 4px 16px rgba(42,33,64,0.08)   só no Diário
-shadow-folha  0 -8px 32px rgba(42,33,64,0.14)  só na folha inferior
-```
-
-Na Biblioteca a separação é **sempre** a borda `hairline`, nunca sombra.
-
-A pílula totalmente arredondada sobrevive em um lugar só: as pílulas de nota do
-card de avaliação, que são rótulos curtos e não elementos de estrutura.
+**Não existe sombra.** Nem difusa, nem sólida deslocada. A separação vem da
+borda `line` e da troca de superfície (`bg` → `surface` → `surface-2`).
 
 ## Tokens
 
-### Cor
+### Cor (tema Claro)
 
 ```
-/* fundos */
---base:           #E6E6E6   /* cinza neutro, fundo padrão do app */
---card:           #FFFFFF
---surface:        #FAF8FE   /* campo, estado vazio, miniatura sem foto */
---peach:          #FFE9D9   /* seções pontuais do Diário */
---mint:           #DFF5EC   /* idem */
---sky:            #E4EEFD   /* idem */
+/* superfícies */
+--bg:             #FFF6EF   /* fundo do app */
+--surface:        #FFFFFF   /* cards e folhas */
+--surface-2:      #FDE8DC   /* campo, área selecionada, comentário, miniatura sem foto */
+
+/* texto e estrutura */
+--ink:            #2A1F1C   /* texto e ícones em qualquer fundo claro */
+--ink-muted:      #6B5A54   /* secundário: rótulo, horário, metadado. ≥4,8:1 em todas as tintas */
+--line:           #E6D2C6   /* borda fina e divisória */
 
 /* acentos */
---coral:          #FF4D6D   /* NOTA DO GRUPO, nada mais */
---coral-profundo: #C9304F   /* botão primário do Diário. 5,2:1 */
---tangerine:      #FF9E1F   /* estrelas. Só preenchimento */
---turquoise:      #12BFA0   /* confirmação. Só preenchimento */
---violet:         #6C4BF6   /* autoria, selo do grupo, anel de foco */
-
-/* texto */
---ink:            #2A2140   /* 13,6:1 sobre card */
---soft:           #6D6485   /* 5,6:1 sobre card */
---faint:          #9A93AE   /* 3,0:1 — abaixo do mínimo, ver acessibilidade */
-
-/* estrutura */
---hairline:       #E6E1F2
+--negroni:        #C23A22   /* ação primária, marca, nota do grupo, foco. 5,3:1 com branco */
+--negroni-soft:   #FFD8CC   /* tinta atrás de destaque negroni, filtro selecionado, nota do drink */
+--margarita:      #7CC04A   /* estado positivo, progresso concluído. Só preenchimento */
+--margarita-soft: #E4F5D3   /* tinta positiva, nota do lugar, painel da geladeira */
+--sky:            #BFE3F5   /* tinta de categoria secundária (grupo de notas do drink) */
+--butter:         #FFE7A3   /* destaque, o momento do sorteio */
+--on-accent:      #FFFFFF   /* texto e ícone sobre negroni */
 ```
 
-**`coral` é reservado para a nota do grupo.** Não é fundo de botão nem enfeite.
-Numa lista de cem cards, coral decorativo vira ruído e a nota deixa de saltar.
-O botão primário do Diário usa `coral-profundo`: o coral claro dá 3,2:1 com texto
-branco, abaixo do mínimo, e o profundo dá 5,2:1. Na Biblioteca o botão é `ink`.
+**`negroni` é a única cor de ação.** Botão primário, link, anel de foco, estrela
+cheia e a nota do grupo. Não vira fundo decorativo.
 
-**Sabor não tem cor.** Havia uma família de seis matizes; foi removida. Seis
-cores lado a lado poluíam a lista, e a cor nunca carregava o significado sozinha.
-Sabor é texto: no chip e na linha de metadado do card.
+**Sabor não tem cor.** Sabor é texto: no chip e na linha de metadado do card.
 
 ### Tipografia
 
-- **Raleway** — display.
-- **DM Sans** — texto.
+Uma família: **DM Sans** (Google Fonts), pesos 400, 500, 600 e 700.
 
-| Uso | Fonte | Tamanho / linha | Peso |
+| Estilo | Uso | Tamanho / linha | Peso |
 |---|---|---|---|
-| Título de tela (Diário) | display | 36 / 40 | 700 |
-| Número de nota | display | 28 / 32 | 700 |
-| Título de seção (Biblioteca) | display | 21 / 28 | 600 |
-| Nome de drink | texto | 17 / 24 | 600 |
-| Corpo | texto | 16 / 24 | 400 |
-| Metadado | texto | 13 / 16 | 500 |
-| Selo | texto | 11 / 16 | 600 |
+| `display` | topo da retrospectiva e do Stories | 40 / 44 | 700 |
+| `score` | número de nota | 32 / 36 | 700 |
+| `title` | título de tela e de folha | 24 / 28 | 700 |
+| `subtitle` | nome de drink, nome de lugar | 18 / 24 | 600 |
+| `body` | corpo, campo | 16 / 24 | 400 |
+| `small` | lista, rótulo, comentário | 14 / 20 | 400 |
+| `caption` | metadado, pílula, selo | 12 / 16 | 500 |
 
-A Biblioteca é predominantemente DM Sans. Display ali só em título de seção.
+Campo de texto com fonte 16 no mínimo: abaixo disso o iPhone dá zoom ao tocar.
+
+As imagens de Stories e o PDF da retrospectiva têm paletas e fontes próprias
+(Courier Prime, Playfair Display, Raleway), aprovadas à parte. Elas não seguem
+esta seção.
 
 ### Espaçamento
 
-Escala de 4: `4 8 12 16 20 24 32 40 56`.
-Diário: 24 a 32 entre blocos. Biblioteca: 12 a 16 entre itens, 20 a 24 entre seções.
+Escala de 4: `4 8 12 16 24 32 48`.
+Diário: 24 a 32 entre blocos. Biblioteca: 12 a 16 entre itens, 24 entre seções.
 
 ### Movimento
 
@@ -125,40 +113,56 @@ desliga a flutuação.
 
 ### Diário
 
-- **Botão primário** — `coral-profundo`, texto branco, `radius-12`, altura 48.
-  Uma cor só. Pressionado = escurecimento em 160 ms, sem deslocamento.
-  Secundário: branco, texto `ink`, borda `hairline`.
-- **Card de avaliação** — `card`, `radius-16`, padding 20, `shadow-card`.
-  Miniatura 72 em `radius-12`. Nome, autor em `violet`, pílulas de nota.
-- **Estrelas** — cheia em `tangerine`; **vazia é estrela cheia em `ink` a 20%**,
+- **Botão** — uma cor só. Primário: fundo `negroni`, texto `on-accent`,
+  `radius-md`, altura 48. Secundário: transparente, texto `ink`, borda `line`.
+  Pressionado = escala 0,98 em 160 ms.
+- **Card de avaliação** — `surface`, borda `line`, `radius-lg`, padding 12.
+  Quatro linhas: drink com a nota dele, lugar com a nota dele, autor, e por
+  último as reações de fato (cada emoji com o número) e o balão de comentário
+  com o número. Nota sem fundo: estrela de 12 em `ink-muted`, número em `ink`.
+  Foto de 96 em `radius-md`, com o mesmo respiro de 12 à esquerda, em cima e
+  embaixo.
+- **Estrelas** — cheia em `negroni`; **vazia é estrela cheia em `ink` a 20%**,
   nunca contorno nem transparência.
-- **Folha inferior** — sobe de baixo, `radius-24` no topo, `shadow-folha`.
-- **Campo** — branco, borda `hairline`, `radius-8`, altura 44, foco violeta.
+- **Folha inferior** — sobe de baixo, `surface`, `radius-xl` no topo, sem sombra.
+- **Notas no detalhe** — as duas notas (o drink, o lugar) são **abas**. A aba
+  aberta e a lista de notas dela logo abaixo têm a mesma tinta (`negroni-soft`
+  ou `margarita-soft`); a fechada fica em `surface` com borda `line`. Setas do
+  teclado trocam de aba.
+- **Compartilhar** — WhatsApp e Instagram são as marcas (Simple Icons, CC0, no
+  sprite do `index.html`), em botões redondos de 56, lado a lado, ícone em
+  `ink`. Cada um com `aria-label` dizendo a ação.
+- **Campo** — `surface-2`, `radius-sm`, altura 48, foco com borda `negroni`.
+- **Comentários** — sem fundo. Nome em cima, semibold (600); texto embaixo;
+  linha `line` separando um comentário do outro, 12 de respiro. O campo de
+  escrever comentário é a exceção ao campo padrão: `surface` com borda
+  `negroni`.
 
 ### Biblioteca
 
-- **Botão primário** — igual ao do Diário, mas fundo `ink`.
-- **Card de drink** — `card`, `radius-16`, borda `hairline`, **sem sombra**.
-  Miniatura 56 em `radius-8`; sem foto, bloco `surface` com a inicial em display.
-  Nome 17/24; abaixo, **uma linha de metadado**: sabor · destilado · técnica ·
-  tempo. Nota do grupo em `coral` à direita. **Sem nota, não mostrar nada** —
-  "sem avaliação" em noventa linhas polui a lista.
-- **Chip de filtro** — altura 32, `radius-8`. Inativo: branco, borda `hairline`,
-  texto `soft`. Ativo: preenchido em `ink`, texto branco. Sem cor por sabor.
+- **Botão primário** — igual ao do Diário.
+- **Card de drink** — `surface`, `radius-lg`, borda `line`.
+  Miniatura 56 em `radius-sm`; sem foto, bloco `surface-2` com a inicial.
+  Nome em `subtitle`; abaixo, **uma linha de metadado**: sabor · destilado ·
+  técnica · tempo. Nota do grupo em `negroni` à direita. **Sem nota, não mostrar
+  nada** — "sem avaliação" em noventa linhas polui a lista.
+- **Chip de filtro** — altura 32, `radius-sm`. Inativo: `surface`, borda `line`,
+  texto `ink-muted`. Ativo: fundo `negroni-soft`, texto `ink`. Sem cor por sabor.
   Rola na horizontal, nunca quebra linha. Alvo de toque esticado a 44.
 - **Seletor segmentado** — para **complexidade**, que é filtro secundário e tem
-  peso menor que sabor: 13px, dentro de uma moldura `surface` com `radius-8`.
+  peso menor que sabor: `caption`, dentro de uma moldura `surface-2` com `radius-sm`.
 - **Seletor de ingrediente** — campo que só oferece o que existe; lista de 44 de
   altura com caixa de seleção. Criar ingrediente novo é a **última** linha, com
   rótulo explícito. Precisa **aceitar itens já marcados vindos de fora**.
 - **Linha da geladeira** — igual ao card de drink, mais indicador à direita.
   Dois grupos: "Você faz agora" e "Falta 1 ingrediente", este último com o que
-  falta em `coral-profundo` abaixo do nome.
-- **Selo do grupo** — pílula 11px, fundo em 10% de `violet`, texto `violet`.
+  falta em `negroni` abaixo do nome. O painel usa `margarita-soft`.
+- **Sorteio** — o momento do Aleatório usa `butter`.
+- **Selo do grupo** — pílula `caption`, fundo `negroni-soft`, texto `ink`.
 - **Medidor de escala** — complexidade, doçura e álcool: traços de 24×4,
   preenchidos em `ink`, vazios em `ink` a 15%, **sempre com rótulo ao lado**.
   Nunca estrela: estrela é da avaliação, e misturar confunde descrição com nota.
-- **Estado vazio** — `surface`, `radius-16`, borda `hairline`, texto `soft`
+- **Estado vazio** — `surface`, `radius-lg`, borda `line`, texto `ink-muted`
   centralizado, **uma** ação. Sem ilustração. O texto diz o que fazer, não
   lamenta: "Marque o que você tem em casa", nunca "Nenhum resultado encontrado".
 
@@ -179,7 +183,7 @@ de ser botão de mesmo nível e vira link discreto no rodapé: é de uso anual.
 1. **Não destravar o tema claro.** `color-scheme: only light`, as metas de
    color-scheme e theme-color e o override do media query de dark mode estão ali
    de propósito: o navegador interno do Instagram invertia a página para preto e
-   destruía o contraste. Por isso o sistema tem um tema só.
+   destruía o contraste. Por isso o tema Escuro da proposta fica fora do app.
 2. **Nunca `prompt()` ou `await` antes de `window.open()`.** Quebra a cadeia de
    gesto do usuário e o navegador bloqueia o popup silenciosamente.
    Compartilhar é `navigator.share()`, depois `wa.me`, depois área de transferência.
@@ -187,17 +191,22 @@ de ser botão de mesmo nível e vira link discreto no rodapé: é de uso anual.
 4. **Estrela vazia não é transparente nem contorno.**
 5. **Foto de drink nunca em preto e branco.** A apresentação faz parte do drink.
 6. **Não recriar a ilustração da home em SVG.** Já foi tentado duas vezes e
-   rejeitado. É o PNG do próprio João, em WebP base64.
-7. **Testar no celular.** Largura de referência: 380.
+   rejeitado. É a imagem do próprio João, em `img/`.
+7. **Sem sombra.** Separação é borda `line` ou troca de superfície.
+8. **Testar no celular.** Largura de referência: 390.
 
 ## Acessibilidade
 
-- Contraste mínimo 4,5:1 em texto, com duas exceções herdadas e anotadas:
-  `faint` (3,0:1), restrito a texto de 24px ou mais e nunca a informação
-  essencial; `tangerine` e `turquoise`, que são cores de preenchimento e nunca
-  de texto.
-- Alvo de toque mínimo 44×44.
-- Foco visível em tudo que recebe teclado: anel `violet` de 2px, offset 2.
+- Contraste mínimo 4,5:1 em texto, conferido em cada tinta: `ink-muted` dá 4,8:1
+  sobre `sky`, o pior caso. `margarita` é só preenchimento, nunca texto.
+- Borda de controle (quadro de foto tracejado) com 3:1 sobre o fundo.
+- Alvo de toque mínimo 44×44, conferido em toda a lista e no detalhe a 320, 360
+  e 390 px. Em telas de até 375, a estrela do cadastro tem 40 de largura e 44
+  de altura.
+- Ícones são desenhos do sprite do `index.html` (fechar, voltar, mais,
+  estrela, WhatsApp, Instagram), nunca caracteres como ✕, ← ou +.
+- Toda tela que carrega dados diz que está carregando, e erro de carga mostra
+  um card com "Tentar de novo", nunca só um aviso que some.
+- Foco visível em tudo que recebe teclado: anel `negroni` de 2px, offset 2.
 - **Cor nunca é o único portador de significado**: chip de sabor tem texto,
   medidor de escala tem rótulo.
-
