@@ -219,6 +219,20 @@ function searchVenue(){
   },600);
 }
 
+// "Vish, não lembro": o nome do bar fica opcional e aparece o campo de cidade.
+let vishMode=false;
+function setVish(on){
+  vishMode=on;
+  document.getElementById('vish').hidden=!on;
+  document.getElementById('vish-btn').hidden=on;
+  document.querySelector('label[for="f-venue"]').textContent=on?'Nome do bar (se lembrar)':'Nome do lugar';
+  if(on){ document.getElementById('venue-suggests').innerHTML=''; document.getElementById('f-city').focus(); }
+}
+function venueFromForm(){
+  const name=document.getElementById('f-venue').value.trim();
+  const city=vishMode?document.getElementById('f-city').value.trim():'';
+  return { name: name || (city?'Algum bar em '+city:''), address: chosenAddress || city };
+}
 function pickVenue(i){
   const d=(window._venueResults||[])[i]; if(!d) return;
   const nome=(d.name||d.display_name.split(',')[0]);
@@ -233,7 +247,8 @@ function pickVenue(i){
 /* ---------- wizard ---------- */
 function openWizard(){
   editingId=null;
-  ['f-venue','f-link','f-vphoto','f-drink','f-dphoto','f-notes'].forEach(id=>document.getElementById(id).value='');
+  ['f-venue','f-link','f-vphoto','f-drink','f-dphoto','f-notes','f-city'].forEach(id=>document.getElementById(id).value='');
+  setVish(false);
   setPhotoPreview('f-vphoto',null); setPhotoPreview('f-dphoto',null);
   ratings={}; CATS.forEach(c=>ratings[c]=0);
   chosenAddress='';
@@ -274,7 +289,7 @@ function toStep(n){
 function wzBack(){ if(step===1){closeWizard();return;} toStep(step-1); }
 function wzNext(){
   if(step===1){
-    if(!document.getElementById('f-venue').value.trim()){showToast('Falta o nome do lugar');return;}
+    if(!venueFromForm().name){showToast(vishMode?'Diz pelo menos a cidade':'Falta o nome do lugar');return;}
     toStep(2);return;
   }
   if(step===2){
@@ -310,7 +325,7 @@ function resizeImg(file,maxW,q){
   });
 }
 async function saveEntry(){
-  const venueName=document.getElementById('f-venue').value.trim();
+  const vf0=venueFromForm(), venueName=vf0.name;
   const drinkName=document.getElementById('f-drink').value.trim();
   const venueLink=document.getElementById('f-link').value.trim();
   const notes=document.getElementById('f-notes').value.trim();
@@ -320,7 +335,7 @@ async function saveEntry(){
   if(df) dp=await resizeImg(df,900,0.72);
   const entry={
     id:editingId||('e-'+Date.now()+'-'+Math.random().toString(36).slice(2,7)),
-    venueName,venueLink,venueAddress:chosenAddress||'',venuePhoto:vp,drinkName,drinkPhoto:dp,
+    venueName,venueLink,venueAddress:vf0.address,venuePhoto:vp,drinkName,drinkPhoto:dp,
     author:user||'Brilhante',ratings:{...ratings},notes,ts:Date.now()
   };
   if(editingId){
@@ -399,7 +414,11 @@ function closeDetail(){document.getElementById('ov-detail').classList.remove('ac
 function editEntry(id){
   const e=entries.find(x=>x.id===id); if(!e) return;
   closeDetail(); editingId=id;
-  document.getElementById('f-venue').value=e.venueName;
+  // registro feito pelo "Vish, não lembro": volta com a cidade no campo dela
+  const semNome=/^Algum bar em /.test(e.venueName||'');
+  document.getElementById('f-venue').value=semNome?'':e.venueName;
+  document.getElementById('f-city').value=semNome?(e.venueAddress||''):'';
+  setVish(semNome); chosenAddress=semNome?'':(e.venueAddress||'');
   document.getElementById('f-link').value=e.venueLink||'';
   document.getElementById('f-drink').value=e.drinkName;
   document.getElementById('f-notes').value=e.notes||'';

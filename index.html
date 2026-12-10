@@ -105,6 +105,17 @@
         <input type="text" id="f-venue" placeholder="Foxtrot" autocomplete="off" oninput="searchVenue()">
         <div class="hint" id="venue-hint">Digite e espere um instante — eu procuro o endereço.</div>
         <div class="suggests" id="venue-suggests"></div>
+        <button type="button" class="link-btn" id="vish-btn" onclick="setVish(true)">Vish, não lembro</button>
+      </div>
+      <!-- sem o nome do bar: a cidade basta -->
+      <div class="vish" id="vish" hidden>
+        <p class="vish-q">Lembra a cidade? O nome do bar? Bebeu demais e não lembra nem o nome daquela mulher?</p>
+        <div class="field">
+          <label for="f-city">Cidade</label>
+          <input type="text" id="f-city" placeholder="Lisboa" autocomplete="off">
+          <div class="hint">Preencha o que lembrar: o nome do bar, a cidade ou os dois.</div>
+        </div>
+        <button type="button" class="link-btn" onclick="setVish(false)">Lembrei, vou buscar o lugar</button>
       </div>
       <div class="field">
         <label for="f-link">Link do lugar</label>

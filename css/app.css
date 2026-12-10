@@ -359,3 +359,12 @@ h1,h2,h3,h4{font-family:var(--font);letter-spacing:0;}
 .mini-stars svg{width:14px;height:14px;color:rgba(22,48,43,0.2);}
 .mini-stars svg.on{color:var(--choc);}
 .crit b{min-width:12px;text-align:right;font-size:18px;line-height:24px;font-weight:900;font-stretch:130%;color:var(--ink);text-box:trim-both cap alphabetic;}
+
+/* ---------- "Vish, não lembro" ---------- */
+.link-btn{display:inline-flex;align-items:center;min-height:44px;margin-top:4px;padding:0;background:none;border:none;cursor:pointer;
+  font-family:var(--font);font-size:14px;font-weight:700;color:var(--action);text-decoration:underline;text-underline-offset:3px;}
+.vish{margin:0 0 16px;padding:16px;border-radius:var(--radius-lg);background:var(--mint);}
+.vish .field{margin-bottom:8px;}
+.vish-q{margin:0 0 16px;font-size:16px;line-height:24px;font-weight:800;font-stretch:105%;color:var(--ink);}
+.vish input{background:var(--surface);}
+.link-btn[hidden],.vish[hidden]{display:none;}
