@@ -125,14 +125,21 @@ function renderFeed(){
       (link?'<a href="'+esc(link)+'" target="_blank" rel="noopener">abrir</a>':'')+'</div>';
     list.forEach(e=>{
       const c=document.createElement('div'); c.className='card'; c.onclick=()=>openDetail(e.id);
+      // Quatro linhas: drink e a nota dele, lugar e a nota dele, quem avaliou, reações e comentários.
+      const nR=countReactions(e), nC=(e.comments||[]).length;
+      const dN=e.ratings.drinkGeral||0, aN=e.ratings.ambienteGeral||0;
       c.innerHTML=(e.drinkPhoto?'<img class="thumb" src="'+e.drinkPhoto+'" alt="">':'<div class="thumb ph" aria-hidden="true">'+esc(initialOf(e.drinkName))+'</div>')+
-        '<div class="card-body"><div class="card-drink">'+esc(e.drinkName)+'</div>'+
+        '<div class="card-body">'+
+        '<div class="card-row"><span class="card-drink">'+esc(e.drinkName)+'</span>'+
+          '<span class="score drink" aria-label="Nota do drink: '+dN+' de 5"><span aria-hidden="true">★</span> '+dN+'</span></div>'+
+        '<div class="card-row"><span class="card-venue">'+esc(e.venueName)+'</span>'+
+          '<span class="score amb" aria-label="Nota do lugar: '+aN+' de 5"><span aria-hidden="true">★</span> '+aN+'</span></div>'+
         '<div class="card-by">por <b>'+esc(e.author)+'</b></div>'+
-        '<div class="pills"><span class="pill drink">drink '+(e.ratings.drinkGeral||0)+'</span>'+
-        '<span class="pill amb">lugar '+(e.ratings.ambienteGeral||0)+'</span>'+
-        (countReactions(e)?'<span class="pill soc">'+countReactions(e)+' reações</span>':'')+
-        ((e.comments&&e.comments.length)?'<span class="pill soc">'+e.comments.length+' 💬</span>':'')+
-        '</div></div>';
+        ((nR||nC)?'<div class="pills">'+
+          (nR?'<span class="pill soc">'+nR+(nR===1?' reação':' reações')+'</span>':'')+
+          (nC?'<span class="pill soc">'+nC+(nC===1?' comentário':' comentários')+'</span>':'')+
+        '</div>':'')+
+        '</div>';
       blk.appendChild(c);
     });
     box.appendChild(blk);

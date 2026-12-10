@@ -89,20 +89,25 @@ button{font-family:'DM Sans',sans-serif;}
 .venue-title a{font-size:14px;text-decoration:none;}
 .card{
   background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-lg);padding:12px;margin-bottom:8px;
-  cursor:pointer;display:flex;gap:12px;align-items:center;
+  cursor:pointer;display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;align-items:center;
 }
 .card:active{background:var(--surface-2);}
-.thumb{width:56px;height:56px;border-radius:var(--radius-sm);object-fit:cover;flex-shrink:0;background:var(--surface-2);}
+/* a foto tem a altura das quatro linhas: o mesmo respiro de 12 à esquerda, em cima e embaixo */
+.thumb{width:96px;height:96px;border-radius:var(--radius-md);object-fit:cover;display:block;background:var(--surface-2);}
 .thumb.ph{display:flex;align-items:center;justify-content:center;background:var(--surface-2);
-  font-weight:700;font-size:24px;color:var(--ink-muted);}
-.card-body{flex:1;min-width:0;}
-.card-drink{font-weight:600;font-size:18px;line-height:24px;}
-.card-by{font-size:12px;line-height:16px;color:var(--ink-muted);margin-top:0;}
+  font-weight:700;font-size:32px;color:var(--ink-muted);}
+.card-body{min-width:0;min-height:96px;display:flex;flex-direction:column;justify-content:center;gap:4px;}
+.card-row{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0;}
+.card-drink{font-weight:600;font-size:18px;line-height:24px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.card-venue{font-size:14px;line-height:20px;color:var(--ink);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.score{flex:none;font-size:14px;line-height:20px;font-weight:700;padding:0 8px;border-radius:var(--radius-pill);color:var(--ink);font-variant-numeric:tabular-nums;}
+.score span{color:var(--negroni);}
+.score.drink{background:var(--negroni-soft);}
+.score.amb{background:var(--margarita-soft);}
+.card-by{font-size:12px;line-height:16px;color:var(--ink-muted);}
 .card-by b{color:var(--ink);font-weight:700;}
-.pills{display:flex;gap:8px;margin-top:8px;}
+.pills{display:flex;gap:8px;flex-wrap:wrap;}
 .pill{font-size:12px;line-height:16px;font-weight:700;padding:4px 8px;border-radius:var(--radius-pill);color:var(--ink);}
-.pill.drink{background:var(--negroni-soft);}
-.pill.amb{background:var(--margarita-soft);}
 
 .empty{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-lg);padding:32px 24px;text-align:center;}
 .empty p{color:var(--ink-muted);font-size:14px;line-height:20px;margin:0 0 16px;}
