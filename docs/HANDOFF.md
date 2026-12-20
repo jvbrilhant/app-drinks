@@ -16,9 +16,8 @@ conversa de 16/11/2026, depois que a pasta original no Mac se perdeu.
 - Supabase criado e ligado (tabela `entries`, RLS com as três políticas).
 - Publicado no GitHub Pages: https://jvbrilhant.github.io/app-drinks/
   (branch `main` deste repositório, pasta raiz), ligado em 10/12/2026.
-  **Pendente:** o endereço antigo, https://jvbrilhant.github.io/nossos-drinks/,
-  ainda serve o app antigo inteiro; falta trocar o `index.html` de
-  `jvbrilhant/nossos-drinks` por um redirecionamento para o novo.
+  O endereço antigo, https://jvbrilhant.github.io/nossos-drinks/, redireciona
+  para o novo desde 20/12/2026 (mantém `?` e `#` do link).
 - Design system de 03/12/2026 aplicado ao app (10/12/2026): DM Sans só,
   `negroni` como única cor de ação, sem sombra, raios 8/12/16/24. Só o tema
   Claro; o Escuro da proposta fica fora pela regra 1 da skill de design.
@@ -31,6 +30,16 @@ conversa de 16/11/2026, depois que a pasta original no Mac se perdeu.
 - `index.html` dividido em HTML, CSS, JS e imagem (seção 3). Conferido: o app
   renderiza idêntico, pixel a pixel, à versão de arquivo único.
 - Catálogo, lote 1: 20 drinks da IBA em `catalogo/`, com página de revisão.
+- Teste de usabilidade (20/12/2026), quatro correções:
+  - "Salvar drink" trava enquanto grava ("Salvando…"): toque duplo não duplica mais.
+  - Fechar o cadastro preenchido (X, Cancelar ou voltar) pergunta antes de descartar.
+  - O voltar do celular fecha a janela ou tela de cima em vez de sair do app
+    (cada tela e janela entra no histórico; ver "voltar do celular" em `js/app.js`).
+  - Nota 0 é "sem nota": some do card, vira "Sem nota" no detalhe, sai do texto
+    do WhatsApp, dos Stories e do PDF e não entra nas médias. Médias com vírgula.
+  Ficaram para depois: notas fechadas no detalhe, "Salvar drink" abaixo da
+  dobra, estrela que baixa a nota ao ser tocada de novo, Enter no comentário,
+  datas, PDF com as cores antigas, aviso técnico quando as bibliotecas não carregam.
 
 **Esperando o João:**
 1. **Revisar o lote 1** (`catalogo/revisao-lote-01.html`, também publicado como

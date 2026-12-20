@@ -180,6 +180,16 @@
   </div>
 </div>
 
+<!-- DESCARTAR: confirma antes de fechar um cadastro preenchido -->
+<div class="overlay" id="ov-discard" role="alertdialog" aria-modal="true" aria-labelledby="discard-title" aria-describedby="discard-line">
+  <div class="sheet" style="text-align:center;">
+    <h2 id="discard-title" style="margin-bottom:8px;">Descartar este drink?</h2>
+    <p id="discard-line" style="color:var(--ink-muted);font-size:16px;line-height:24px;margin:0 0 20px;"></p>
+    <button class="btn btn-primary btn-block" id="discard-keep" onclick="keepWizard()">Continuar preenchendo</button>
+    <button class="btn btn-ghost btn-block" id="discard-go" style="margin-top:12px;" onclick="discardWizard()">Descartar</button>
+  </div>
+</div>
+
 <!-- SAVED -->
 <div class="overlay" id="ov-saved">
   <div class="sheet" style="text-align:center;">

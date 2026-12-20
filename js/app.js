@@ -21,7 +21,28 @@ function showSetupWarning(){
   if(b) b.style.display='block';
 }
 
+/* ---------- voltar do celular ----------
+   Cada tela e cada janela aberta ocupa uma entrada no histórico do navegador.
+   O gesto de voltar fecha a de cima em vez de sair do app. Fechar pelos botões
+   tira a entrada também, sem disparar outro fechamento. */
+let popSkip=0;
+function layerNow(){return (history.state&&history.state.nd)||null;}
+function pushLayer(k){history.pushState({nd:k},'');}
+function dropLayer(k){ if(layerNow()===k){ popSkip++; history.back(); } }
+function swapLayer(de,para){ if(layerNow()===de) history.replaceState({nd:para},''); else pushLayer(para); }
+function isOpen(id){return document.getElementById(id).classList.contains('active');}
+window.addEventListener('popstate',()=>{
+  if(popSkip){ popSkip--; return; }
+  if(isOpen('ov-discard')){ keepWizard(); pushLayer('wizard'); return; }
+  if(isOpen('ov-story')) return closeStoryPicker(true);
+  if(isOpen('ov-saved')) return closeSaved(true);
+  if(isOpen('ov-wizard')) return closeWizard(true);
+  if(isOpen('ov-detail')) return closeDetail(true);
+  if(!isOpen('s-home')) go('home',true);
+});
+
 async function boot(){
+  history.replaceState(null,'');
   initDB();
   renderGateNames();
   user = getP(K_USER);
@@ -90,7 +111,12 @@ async function saveEntries(entry){
   }
 }
 
-async function go(s){
+async function go(s,semHistorico){
+  if(!semHistorico){
+    const agora=layerNow();
+    if(s==='home'){ if(agora==='screen') dropLayer('screen'); }
+    else if(agora!=='screen') pushLayer('screen');
+  }
   ['home','feed','retro'].forEach(x=>document.getElementById('s-'+x).classList.toggle('active',x===s));
   window.scrollTo(0,0);
   if(s==='feed'||s==='retro'){
@@ -117,6 +143,11 @@ async function refreshFeed(){
 }
 // Ícones do card: estrela da nota e balão de comentário (desenhados aqui, traço único).
 const STAR='<svg class="i-star" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 1.2l2.03 4.3 4.67.6-3.43 3.24.87 4.66L8 11.7 3.86 14l.87-4.66L1.3 6.1l4.67-.6z"/></svg>';
+/* Nota 0 quer dizer que ninguém deu nota: nunca aparece como nota ruim nem entra na média. */
+function media(list,cat){
+  const v=list.map(e=>(e.ratings&&e.ratings[cat])||0).filter(n=>n>0);
+  return v.length?(v.reduce((a,b)=>a+b,0)/v.length).toFixed(1).replace('.',','):'–';
+}
 const BUBBLE='<svg class="i-bubble" viewBox="0 0 16 16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" d="M2.75 3.5h10.5a.75.75 0 0 1 .75.75v6.5a.75.75 0 0 1-.75.75H7l-3 2.5v-2.5H2.75a.75.75 0 0 1-.75-.75v-6.5a.75.75 0 0 1 .75-.75z"/></svg>';
 function loadErrorBox(retry){
   return '<div class="empty" role="alert"><p>Não consegui carregar as avaliações. Confira a internet e tente de novo.</p>'+
@@ -174,9 +205,9 @@ function renderFeed(){
       c.innerHTML=(e.drinkPhoto?'<img class="thumb" src="'+e.drinkPhoto+'" alt="">':'<div class="thumb ph" aria-hidden="true">'+esc(initialOf(e.drinkName))+'</div>')+
         '<div class="card-body">'+
         '<div class="card-row"><span class="card-drink">'+esc(e.drinkName)+'</span>'+
-          '<span class="score" aria-label="Nota do drink: '+dN+' de 5">'+STAR+dN+'</span></div>'+
+          (dN?'<span class="score" aria-label="Nota do drink: '+dN+' de 5">'+STAR+dN+'</span>':'')+'</div>'+
         '<div class="card-row"><span class="card-venue">'+esc(e.venueName)+'</span>'+
-          '<span class="score" aria-label="Nota do lugar: '+aN+' de 5">'+STAR+aN+'</span></div>'+
+          (aN?'<span class="score" aria-label="Nota do lugar: '+aN+' de 5">'+STAR+aN+'</span>':'')+'</div>'+
         '<div class="card-by">por <b>'+esc(e.author)+'</b></div>'+
         ((reacts||nC)?'<div class="social">'+reacts+
           (nC?'<span class="soc" aria-label="'+nC+(nC===1?' comentário':' comentários')+'">'+BUBBLE+'<b>'+nC+'</b></span>':'')+
@@ -256,8 +287,34 @@ function openWizard(){
   document.getElementById('venue-hint').textContent='Digite e espere um instante — eu procuro o endereço.';
   renderStars(); toStep(1);
   document.getElementById('ov-wizard').classList.add('active');
+  wizardStart=wizardSnapshot(); pushLayer('wizard');
 }
-function closeWizard(){document.getElementById('ov-wizard').classList.remove('active');}
+/* Fechar o cadastro (X, Cancelar ou o voltar do celular) pergunta antes de jogar fora o que foi preenchido. */
+let wizardStart='';
+function wizardSnapshot(){
+  return JSON.stringify([
+    ...['f-venue','f-city','f-link','f-drink','f-notes'].map(id=>document.getElementById(id).value.trim()),
+    document.getElementById('f-vphoto').files.length, document.getElementById('f-dphoto').files.length, ratings]);
+}
+function closeWizard(viaBack){
+  if(isOpen('ov-wizard') && wizardSnapshot()!==wizardStart){
+    if(viaBack) pushLayer('wizard');   // o voltar já tirou o cadastro do histórico: devolve enquanto a pessoa decide
+    openDiscard(); return;
+  }
+  hideWizard(); if(!viaBack) dropLayer('wizard');
+}
+function hideWizard(){document.getElementById('ov-wizard').classList.remove('active');}
+function openDiscard(){
+  const ed=!!editingId;
+  document.getElementById('discard-title').textContent=ed?'Sair sem salvar?':'Descartar este drink?';
+  document.getElementById('discard-line').textContent=ed?'As alterações que você fez vão se perder.':'O que você preencheu até aqui vai se perder.';
+  document.getElementById('discard-keep').textContent=ed?'Continuar editando':'Continuar preenchendo';
+  document.getElementById('discard-go').textContent=ed?'Sair sem salvar':'Descartar';
+  document.getElementById('ov-discard').classList.add('active');
+  document.getElementById('discard-keep').focus();
+}
+function keepWizard(){document.getElementById('ov-discard').classList.remove('active');}
+function discardWizard(){keepWizard(); hideWizard(); dropLayer('wizard');}
 
 /* quadro de foto: mostra a imagem escolhida (ou a já salva, na edição) */
 function setPhotoPreview(inputId,src){
@@ -324,7 +381,16 @@ function resizeImg(file,maxW,q){
     fr.readAsDataURL(file);
   });
 }
+let saving=false;
 async function saveEntry(){
+  // toque duplo no "Salvar drink" gravava duas vezes: enquanto salva, o botão fica travado
+  if(saving) return;
+  const btn=document.getElementById('wz-next'), label=btn.textContent;
+  saving=true; btn.disabled=true; btn.textContent='Salvando…';
+  try{ await saveEntryNow(); }
+  finally{ saving=false; btn.disabled=false; btn.textContent=label; }
+}
+async function saveEntryNow(){
   const vf0=venueFromForm(), venueName=vf0.name;
   const drinkName=document.getElementById('f-drink').value.trim();
   const venueLink=document.getElementById('f-link').value.trim();
@@ -338,16 +404,15 @@ async function saveEntry(){
     venueName,venueLink,venueAddress:vf0.address,venuePhoto:vp,drinkName,drinkPhoto:dp,
     author:user||'Brilhante',ratings:{...ratings},notes,ts:Date.now()
   };
-  if(editingId){
-    const i=entries.findIndex(e=>e.id===editingId);
-    if(i>-1){entry.venuePhoto=vp||entries[i].venuePhoto;entry.drinkPhoto=dp||entries[i].drinkPhoto;entry.ts=entries[i].ts;entries[i]=entry;}
-  } else entries.push(entry);
+  const i=editingId?entries.findIndex(e=>e.id===editingId):-1;
+  if(i>-1){entry.venuePhoto=vp||entries[i].venuePhoto;entry.drinkPhoto=dp||entries[i].drinkPhoto;entry.ts=entries[i].ts;}
   const wasEditing=!!editingId;
   const ok=await saveEntries(entry);
-  if(!ok) return;
+  if(!ok) return;   // não gravou: o cadastro continua aberto e preenchido
+  if(i>-1) entries[i]=entry; else entries.push(entry);
   renderFeed();
   if(wasEditing){
-    closeWizard(); go('feed'); showToast('Alterações salvas');
+    hideWizard(); dropLayer('wizard'); go('feed',true); showToast('Alterações salvas');
   } else {
     showSaved(entry.id);
   }
@@ -363,10 +428,14 @@ function showSaved(id){
   document.getElementById('saved-share').onclick=()=>shareEntry(id);
   document.getElementById('saved-story').onclick=()=>openStoryPicker(id);
   document.getElementById('ov-saved').classList.add('active');
+  swapLayer('wizard','saved');
 }
-function closeSaved(){
+function closeSaved(viaBack){
   document.getElementById('ov-saved').classList.remove('active');
-  closeWizard(); go('feed');
+  hideWizard();
+  if(viaBack) return;   // voltar do celular: fica na tela onde a pessoa estava
+  if(isOpen('s-feed')) dropLayer('saved'); else swapLayer('saved','screen');
+  go('feed',true);
 }
 
 /* ---------- detail ---------- */
@@ -391,7 +460,8 @@ function openDetail(id){
       '<button class="share" onclick="openStoryPicker(\''+e.id+'\')" aria-label="Postar no Instagram"><svg aria-hidden="true"><use href="#i-instagram"/></svg></button>'+
       (e.author===user?'<button class="btn btn-secondary edit" onclick="editEntry(\''+e.id+'\')">Editar</button>':'')+
     '</div>';
-  document.getElementById('ov-detail').classList.add('active');
+  // reagir e comentar redesenham o detalhe: só entra no histórico na primeira abertura
+  if(!isOpen('ov-detail')){ document.getElementById('ov-detail').classList.add('active'); pushLayer('detail'); }
   fillVenuePhoto(e);
 }
 // Acordeão de notas: a foto fica no fundo, sob uma camada verde; sem foto, o padrão de confeitos.
@@ -402,11 +472,11 @@ function noteAccordion(kind,title,photo,totalLabel,total,rows,r){
       '<span class="acc-meta">Notas<svg class="acc-chev" viewBox="0 0 16 16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" d="M4 6l4 4 4-4"/></svg></span>'+
     '</summary>'+
     '<div class="acc-body">'+
-      '<div class="acc-total"><span class="k">'+totalLabel+'</span><span class="n">'+(total||0)+'<small>/5</small></span></div>'+
+      '<div class="acc-total"><span class="k">'+totalLabel+'</span>'+(total>0?'<span class="n">'+total+'<small>/5</small></span>':'<span class="none">Sem nota</span>')+'</div>'+
       '<ul class="crit">'+rows.map(([l,c])=>{ const v=r[c]||0;
         return '<li><span class="k">'+l+'</span><span class="v">'+
           '<span class="mini-stars" aria-hidden="true">'+[1,2,3,4,5].map(i=>'<svg class="'+(i<=v?'on':'')+'"><use href="#i-star"/></svg>').join('')+'</span>'+
-          '<b>'+v+'</b><span class="sr-only"> de 5</span></span></li>'; }).join('')+'</ul>'+
+          (v?'<b>'+v+'</b><span class="sr-only"> de 5</span>':'<b aria-label="sem nota">–</b>')+'</span></li>'; }).join('')+'</ul>'+
     '</div></details>';
 }
 // Foto do lugar: a que a pessoa enviou. Sem ela, o acordeão abre com o padrão de confeitos
@@ -453,10 +523,11 @@ async function fillVenuePhoto(e){
   credit.innerHTML='Foto: '+(ph.author?('<a href="'+esc(ph.author.uri||'#')+'" target="_blank" rel="noopener">'+esc(ph.author.displayName||'autor')+'</a> · '):'')+'Google Maps';
   acc.querySelector('.acc-body').appendChild(credit);
 }
-function closeDetail(){document.getElementById('ov-detail').classList.remove('active');}
+function closeDetail(viaBack){hideDetail(); if(!viaBack) dropLayer('detail');}
+function hideDetail(){document.getElementById('ov-detail').classList.remove('active');}
 function editEntry(id){
   const e=entries.find(x=>x.id===id); if(!e) return;
-  closeDetail(); editingId=id;
+  hideDetail(); editingId=id;
   // registro feito pelo "Vish, não lembro": volta com a cidade no campo dela
   const semNome=/^Algum bar em /.test(e.venueName||'');
   document.getElementById('f-venue').value=semNome?'':e.venueName;
@@ -470,6 +541,7 @@ function editEntry(id){
   ratings={...e.ratings}; CATS.forEach(c=>{if(!(c in ratings))ratings[c]=0;});
   renderStars(); toStep(1);
   document.getElementById('ov-wizard').classList.add('active');
+  wizardStart=wizardSnapshot(); swapLayer('detail','wizard');
 }
 
 /* ---------- retro ---------- */
@@ -483,17 +555,16 @@ function renderRetro(){
   const y=new Date().getFullYear(), list=yearEntries();
   document.getElementById('retro-title').textContent='Retrospectiva '+y;
   const venues=new Set(list.map(e=>e.venueName));
-  const avgD=list.length?(list.reduce((s,e)=>s+(e.ratings.drinkGeral||0),0)/list.length).toFixed(1):'–';
-  const avgA=list.length?(list.reduce((s,e)=>s+(e.ratings.ambienteGeral||0),0)/list.length).toFixed(1):'–';
+  const avgD=media(list,'drinkGeral'), avgA=media(list,'ambienteGeral');
   document.getElementById('retro-stats').innerHTML=
     '<div class="stat"><div class="n">'+venues.size+'</div><div class="t">lugares</div></div>'+
     '<div class="stat"><div class="n">'+list.length+'</div><div class="t">drinks</div></div>'+
     '<div class="stat"><div class="n">'+avgD+'</div><div class="t">média dos drinks</div></div>'+
     '<div class="stat"><div class="n">'+avgA+'</div><div class="t">média dos lugares</div></div>';
-  const top=list.slice().sort((a,b)=>(b.ratings.drinkGeral||0)-(a.ratings.drinkGeral||0)).slice(0,5);
+  const top=list.filter(e=>e.ratings.drinkGeral>0).sort((a,b)=>b.ratings.drinkGeral-a.ratings.drinkGeral).slice(0,5);
   document.getElementById('retro-rank').innerHTML=top.length
     ? top.map(e=>'<div class="r"><span>'+esc(e.drinkName)+' · '+esc(e.venueName)+'</span><span class="sc">'+(e.ratings.drinkGeral||0)+'</span></div>').join('')
-    : '<div class="r"><span>Nada avaliado neste ano ainda.</span></div>';
+    : '<div class="r"><span>'+(list.length?'Nenhum drink com nota neste ano ainda.':'Nada avaliado neste ano ainda.')+'</span></div>';
 }
 
 const EMOJIS=['🔥','😍','👏','🤤','😬'];
@@ -546,13 +617,17 @@ function commentBlock(e){
 function entryText(e){
   const r=e.ratings||{};
   let t='🍹 '+e.drinkName+' — '+e.venueName+'\n\n';
-  t+='Drink: '+(r.drinkGeral||0)+'/5   Lugar: '+(r.ambienteGeral||0)+'/5\n';
-  t+='Aparência '+(r.aparencia||0)+' · Aroma '+(r.aroma||0)+' · Sabor '+(r.sabor||0)+' · Equilíbrio '+(r.equilibrio||0)+'\n';
-  t+='Atmosfera '+(r.atmosfera||0)+' · Serviço '+(r.servico||0)+'\n';
+  // só entra o que recebeu nota
+  const linha=pares=>pares.filter(([,v])=>v>0).map(([k,v])=>k+v).join(' · ');
+  const geral=[['Drink: ',r.drinkGeral],['Lugar: ',r.ambienteGeral]].filter(([,v])=>v>0).map(([k,v])=>k+v+'/5').join('   ');
+  [geral,
+   linha([['Aparência ',r.aparencia],['Aroma ',r.aroma],['Sabor ',r.sabor],['Equilíbrio ',r.equilibrio]]),
+   linha([['Atmosfera ',r.atmosfera],['Serviço ',r.servico]])
+  ].forEach(l=>{ if(l) t+=l+'\n'; });
   if(e.notes) t+='\n"'+e.notes+'"\n';
   if(e.venueLink) t+='\n'+e.venueLink+'\n';
   t+='\n— '+e.author;
-  return t;
+  return t.replace(/\n{3,}/g,'\n\n');   // sem nota nenhuma, não sobra buraco no texto
 }
 function shareEntry(id){
   const e=entries.find(x=>x.id===id); if(!e) return;
@@ -580,9 +655,9 @@ const STORY_MODELS=[
 
 function storyRows(e){
   const r=e.ratings||{};
-  return [['Aparência',r.aparencia||0],['Aroma',r.aroma||0],['Sabor',r.sabor||0],['Equilíbrio',r.equilibrio||0]];
+  return [['Aparência',r.aparencia||0],['Aroma',r.aroma||0],['Sabor',r.sabor||0],['Equilíbrio',r.equilibrio||0]].filter(([,n])=>n>0);
 }
-function storyTotal(e){return (e.ratings&&e.ratings.drinkGeral)||0;}
+function storyTotal(e){return (e.ratings&&e.ratings.drinkGeral)||'–';}
 function slug(s){return String(s||'drink').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-zA-Z0-9]+/g,'-').replace(/^-|-$/g,'').toLowerCase()||'drink';}
 
 /* texto centrado verticalmente pela altura da maiúscula, para alinhar com as estrelas */
@@ -722,7 +797,7 @@ function drawElegante(ctx,e,img){
   ctx.textAlign='left';
   y+=nameH+24;
   const bs=84,bgp=24;
-  drawStars(ctx,W/2+starsWidth(bs,bgp)/2,y+bigH/2,storyTotal(e),bs,bgp,CORAL,OFF);
+  if(storyTotal(e)!=='–') drawStars(ctx,W/2+starsWidth(bs,bgp)/2,y+bigH/2,storyTotal(e),bs,bgp,CORAL,OFF);
   y+=bigH+56;
   storyRows(e).forEach(([lb,n])=>{
     ctx.fillStyle=CREAM;ctx.font=SERIF(54);textMid(ctx,lb,X,y+rowH/2);
@@ -802,7 +877,7 @@ function drawTipografico(ctx,e,img){
   if(l2){y+=Math.round(size*0.92);ctx.fillStyle='#FF4D6D';ctx.fillText(fitText(ctx,l2,F,size,size,CW),X,y);}
   ctx.fillStyle='#2A2140';ctx.font='500 48px "DM Sans", sans-serif';
   y+=40+ctx.measureText('H').actualBoundingBoxAscent;
-  ctx.fillText(storyTotal(e)+'/5 — nota geral',X,y);
+  ctx.fillText(storyTotal(e)==='–'?'sem nota geral':storyTotal(e)+'/5 — nota geral',X,y);
   y+=48;
 
   // de baixo para cima: números, rótulos; a foto ocupa o que sobra
@@ -838,7 +913,7 @@ async function openStoryPicker(id){
     '<button type="button" class="model" data-m="'+m.id+'" onclick="shareStory(\''+m.id+'\')">'+
     '<span class="frame">Preparando…</span>'+
     '<span class="nm">'+m.nome+(m.padrao?'<small>padrão</small>':'')+'</span></button>').join('');
-  document.getElementById('ov-story').classList.add('active');
+  if(!isOpen('ov-story')){ document.getElementById('ov-story').classList.add('active'); pushLayer('story'); }
 
   await storyFontsReady();
   let img=null;
@@ -857,9 +932,10 @@ async function openStoryPicker(id){
     fr.innerHTML='<img alt="Modelo '+m.nome+'" src="'+url+'">';
   }
 }
-function closeStoryPicker(){
+function closeStoryPicker(viaBack){
   storyRun++;
   document.getElementById('ov-story').classList.remove('active');
+  if(!viaBack) dropLayer('story');
 }
 function shareStory(mid){
   const s=storyFiles[mid];
@@ -902,12 +978,12 @@ function retroText(){
   const y=new Date().getFullYear(), list=yearEntries();
   if(!list.length) return null;
   const venues=new Set(list.map(e=>e.venueName));
-  const avgD=(list.reduce((s,e)=>s+(e.ratings.drinkGeral||0),0)/list.length).toFixed(1);
+  const avgD=media(list,'drinkGeral');
   let t='🍹 Nossos Drinks — Retrospectiva '+y+'\n\n';
-  t+=venues.size+' lugares, '+list.length+' drinks, média '+avgD+'/5\n\n';
-  const top=list.slice().sort((a,b)=>(b.ratings.drinkGeral||0)-(a.ratings.drinkGeral||0)).slice(0,5);
-  t+='Os melhores:\n';
-  top.forEach((e,i)=>{t+=(i+1)+'. '+e.drinkName+' no '+e.venueName+' — '+(e.ratings.drinkGeral||0)+'/5 (por '+e.author+')\n';});
+  t+=venues.size+' lugares, '+list.length+' drinks'+(avgD!=='–'?', média '+avgD+'/5':'')+'\n\n';
+  const top=list.filter(e=>e.ratings.drinkGeral>0).sort((a,b)=>b.ratings.drinkGeral-a.ratings.drinkGeral).slice(0,5);
+  if(top.length) t+='Os melhores:\n';
+  top.forEach((e,i)=>{t+=(i+1)+'. '+e.drinkName+' no '+e.venueName+' — '+e.ratings.drinkGeral+'/5 (por '+e.author+')\n';});
   return t;
 }
 function sendWhatsApp(){
@@ -933,8 +1009,7 @@ async function generatePDF(){
   doc.text('Retrospectiva '+new Date().getFullYear(),M,y);y+=16;
 
   const venues=new Set(list.map(e=>e.venueName));
-  const avgD=(list.reduce((s,e)=>s+(e.ratings.drinkGeral||0),0)/list.length).toFixed(1);
-  const avgA=(list.reduce((s,e)=>s+(e.ratings.ambienteGeral||0),0)/list.length).toFixed(1);
+  const avgD=media(list,'drinkGeral'), avgA=media(list,'ambienteGeral');
   const stats=[['lugares',venues.size],['drinks',list.length],['média drink',avgD],['média lugar',avgA]];
   const bw=(W-M*2-9)/4;
   stats.forEach((s,i)=>{
@@ -965,7 +1040,8 @@ async function generatePDF(){
       doc.setTextColor(...soft);doc.setFont('helvetica','normal');doc.setFontSize(8.5);
       doc.text('por '+e.author,tx,y+16.5);
       doc.setTextColor(...coral);doc.setFont('helvetica','bold');doc.setFontSize(9);
-      doc.text('drink '+(e.ratings.drinkGeral||0)+'/5   lugar '+(e.ratings.ambienteGeral||0)+'/5',tx,y+22);
+      const notas=[['drink ',e.ratings.drinkGeral],['lugar ',e.ratings.ambienteGeral]].filter(([,v])=>v>0).map(([k,v])=>k+v+'/5').join('   ');
+      if(notas) doc.text(notas,tx,y+22);
       if(e.notes){
         doc.setTextColor(...soft);doc.setFont('helvetica','italic');doc.setFontSize(8);
         const lines=doc.splitTextToSize(e.notes,W-tx-M-4).slice(0,2);
