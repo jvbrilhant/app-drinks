@@ -35,11 +35,20 @@ conversa de 16/11/2026, depois que a pasta original no Mac se perdeu.
   - Fechar o cadastro preenchido (X, Cancelar ou voltar) pergunta antes de descartar.
   - O voltar do celular fecha a janela ou tela de cima em vez de sair do app
     (cada tela e janela entra no histórico; ver "voltar do celular" em `js/app.js`).
-  - Nota 0 é "sem nota": some do card, vira "Sem nota" no detalhe, sai do texto
-    do WhatsApp, dos Stories e do PDF e não entra nas médias. Médias com vírgula.
-  Ficaram para depois: notas fechadas no detalhe, "Salvar drink" abaixo da
-  dobra, estrela que baixa a nota ao ser tocada de novo, Enter no comentário,
-  datas, PDF com as cores antigas, aviso técnico quando as bibliotecas não carregam.
+  - Nota 0 continua aparecendo como 0 e entrando nas médias (decisão do João,
+    20/12/2026). Notas na tela com vírgula: 3,5.
+- Segunda rodada (20/12/2026):
+  - **Meia estrela.** Tocar de novo na estrela que já é a nota alterna entre
+    cheia e meia: 4 → 3,5 → 4. Notas vão de 0 a 5, de meia em meia.
+  - Botões do cadastro presos ao pé da tela: "Salvar drink" aparece sem rolar.
+  - Comentários: Enter envia, cada um mostra quando foi feito ("hoje, 21:30"),
+    o autor pode apagar o seu (dois toques). Abaixo das reações, quem reagiu.
+  - Stories: foto do drink; sem ela, a foto do lugar enviada pela pessoa (a do
+    Google não entra, as regras dele não deixam). Os quatro modelos mostram o
+    nome do bar.
+  Ficaram para depois: notas fechadas no detalhe, datas no feed, PDF com as
+  cores antigas, aviso técnico quando as bibliotecas não carregam, rótulos das
+  estrelas encostando nelas em telas de 320 px.
 
 **Esperando o João:**
 1. **Revisar o lote 1** (`catalogo/revisao-lote-01.html`, também publicado como
@@ -50,6 +59,11 @@ conversa de 16/11/2026, depois que a pasta original no Mac se perdeu.
    só no tema Claro. A skill de design foi reescrita com ela.
 3. As reações (🔥 😍 👏 🤤 😬) continuam emoji. Falta dizer se viram ilustração.
 4. Confirmar no iPhone que o Instagram aparece no compartilhamento dos Stories.
+5. **Novos modelos de Stories.** O João não está 100% satisfeito com os quatro
+   atuais. Prompt para outra IA desenhar as referências em
+   `docs/prompt-modelos-stories.md`; depois, redesenhar no canvas.
+6. **Retrospectiva no estilo Spotify Wrapped** — apresentação em telas, para
+   depois.
 
 **Publicação:** o site sai do `main` deste repositório desde dezembro de
 2026. Mudança no `main` vai ao ar em 1 a 2 minutos.
@@ -416,9 +430,9 @@ Implementado em canvas em `js/app.js` (16/11/2026). O botão se chama
 **"Postar no Instagram"**. Ao tocar em compartilhar no Instagram,
 mostrar os modelos em miniatura, deixar escolher, pré-visualizar e gerar.
 
-Conteúdo de todos: foto do drink, nome do drink e **as cinco notas** (geral +
-aparência, aroma, sabor, equilíbrio). Notas de ambiente ficam de fora de
-propósito.
+Conteúdo de todos: foto do drink (sem ela, a do lugar), nome do drink, **nome
+do bar** e **as cinco notas** (geral + aparência, aroma, sabor, equilíbrio),
+com meia estrela. Notas de ambiente ficam de fora de propósito.
 
 **Modelo padrão: a comanda (`modelo-digitado.png`).**
 
