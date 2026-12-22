@@ -106,7 +106,7 @@ async function saveEntries(entry){
     return true;
   }catch(e){
     console.error(e);
-    showToast('Não consegui salvar. Verifique a internet.');
+    showToast(falhaRede('Não consegui salvar.'));
     return false;
   }
 }
@@ -139,7 +139,7 @@ async function refreshFeed(){
   showToast('Atualizando...');
   await loadEntries();
   renderFeed();
-  if(loadFailed) showToast('Não consegui atualizar');
+  if(loadFailed) showToast(falhaRede('Não consegui atualizar.'));
 }
 // Ícones do card: estrela da nota e balão de comentário (desenhados aqui, traço único).
 const STAR='<svg class="i-star" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 1.2l2.03 4.3 4.67.6-3.43 3.24.87 4.66L8 11.7 3.86 14l.87-4.66L1.3 6.1l4.67-.6z"/></svg>';
@@ -155,8 +155,15 @@ function media(list,cat){
   return (list.reduce((a,e)=>a+((e.ratings&&e.ratings[cat])||0),0)/list.length).toFixed(1).replace('.',',');
 }
 const BUBBLE='<svg class="i-bubble" viewBox="0 0 16 16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" d="M2.75 3.5h10.5a.75.75 0 0 1 .75.75v6.5a.75.75 0 0 1-.75.75H7l-3 2.5v-2.5H2.75a.75.75 0 0 1-.75-.75v-6.5a.75.75 0 0 1 .75-.75z"/></svg>';
+/* Diz de quem é a culpa: sem internet no aparelho, ou o banco que não respondeu
+   (no plano gratuito, o Supabase pausa o projeto depois de 7 dias parado). */
+function falhaRede(oque){
+  return oque+(navigator.onLine===false
+    ? ' O aparelho está sem internet.'
+    : ' O banco de dados não respondeu. Tente de novo daqui a pouco.');
+}
 function loadErrorBox(retry){
-  return '<div class="empty" role="alert"><p>Não consegui carregar as avaliações. Confira a internet e tente de novo.</p>'+
+  return '<div class="empty" role="alert"><p>'+falhaRede('Não consegui carregar as avaliações.')+'</p>'+
     '<button class="btn btn-primary" onclick="'+retry+'">Tentar de novo</button></div>';
 }
 const K_ORDER='nossosdrinks-ordem';

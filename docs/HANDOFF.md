@@ -136,7 +136,14 @@ já estão implementados em `js/app.js`, então nada disso bloqueia.
 - **Supabase** como banco. Config em `js/config.js`: `SUPABASE_URL` e
   `SUPABASE_KEY` (chave *publishable*; nunca a `service_role`/`secret`).
 - No plano gratuito o Supabase pausa o projeto após 7 dias sem uso; basta
-  entrar no painel e clicar em *Restore*.
+  entrar no painel e clicar em *Restore*. Pausado, o endereço do projeto some
+  da rede e o app não salva nem carrega. Desde 22/12/2026 a tarefa
+  `.github/workflows/manter-banco-acordado.yml` lê uma linha do banco a cada
+  3 dias para evitar a pausa (grátis em repositório público). O GitHub desliga
+  tarefas agendadas depois de 60 dias sem commit no repositório e avisa por
+  e-mail: religar em Actions → "Manter o banco acordado" → *Enable workflow*.
+- Erro de rede diz se o aparelho está sem internet ou se o banco não respondeu
+  (`falhaRede` em `js/app.js`).
 - Identidade em `localStorage`, chave `nossosdrinks-user`.
 - Busca de bares via **OpenStreetMap / Nominatim** (debounce de 600 ms a partir
   de 3 caracteres). Escolhido em vez do Google Places porque o Google exige
