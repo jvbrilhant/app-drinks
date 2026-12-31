@@ -276,6 +276,7 @@
     <!-- 2. o formulário -->
     <div id="rf-form" hidden>
       <div class="sheet-head"><h2 id="rf-form-title">Nova receita</h2><button class="x" onclick="closeRecipeForm()" aria-label="Fechar"><svg aria-hidden="true"><use href="#i-close"/></svg></button></div>
+      <p class="rf-web" id="rf-web" hidden></p>
       <div class="field"><label for="rf-nome">Nome</label><input type="text" id="rf-nome" maxlength="80" autocomplete="off"></div>
 
       <div class="field">
@@ -335,6 +336,19 @@
   </div>
 </div>
 
+<!-- NA INTERNET: receitas do TheCocktailDB para o que não está no app -->
+<div class="overlay" id="ov-web" role="dialog" aria-modal="true" aria-labelledby="web-title">
+  <div class="sheet">
+    <div class="sheet-head"><h2 id="web-title">Na internet</h2><button class="x" onclick="closeWeb()" aria-label="Fechar"><svg aria-hidden="true"><use href="#i-close"/></svg></button></div>
+    <p class="casa-hint">Receitas do TheCocktailDB, uma base gratuita em inglês. Tocando numa, ela abre pronta para você revisar e salvar.</p>
+    <form class="rsearch" onsubmit="event.preventDefault();procurarWeb();document.getElementById('web-q').blur();">
+      <svg aria-hidden="true"><use href="#i-search"/></svg>
+      <input type="search" id="web-q" placeholder="Ingrediente ou drink" aria-label="Procurar na internet" autocomplete="off" enterkeyhint="search">
+    </form>
+    <div id="web-list"></div>
+  </div>
+</div>
+
 <!-- DESCARTAR: confirma antes de fechar um cadastro preenchido -->
 <div class="overlay" id="ov-discard" role="alertdialog" aria-modal="true" aria-labelledby="discard-title" aria-describedby="discard-line">
   <div class="sheet" style="text-align:center;">
@@ -350,5 +364,6 @@
 <script src="js/app.js"></script>
 <script src="js/receitas.js"></script>
 <script src="js/geladeira.js"></script>
+<script src="js/internet.js"></script>
 </body>
 </html>

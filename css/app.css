@@ -640,3 +640,13 @@ input,textarea,select{font-weight:500;font-stretch:90%;}
 .compra .btn{flex:none;}
 .compras-pe{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 16px;}
 .compras-pe .link-btn{margin-top:0;}
+
+/* ---------- Na internet (js/internet.js) ---------- */
+.empty .btn-block + .btn-block{margin-top:8px;}
+.casa-nada p{margin:0 0 12px;}
+.web-mais{display:flex;margin:12px auto 0;color:var(--action);}
+.rf-web{margin:0 0 16px;padding:12px 16px;border-radius:var(--radius-md);background:var(--surface-2);
+  font-size:14px;line-height:20px;color:var(--ink);}
+.rf-web[hidden]{display:none;}
+.rf-web-fora{display:block;margin-top:8px;}
+#web-list .rcard[aria-busy="true"]{opacity:.6;}

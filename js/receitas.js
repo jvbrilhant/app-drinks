@@ -254,12 +254,14 @@ function renderRecipes(){
   if(list.length) h+='<div class="rlist">'+list.map(r=>recipeCard(r)).join('')+'</div>';
   else if(q&&porTexto.length) h+='<div class="empty"><p>Com esses filtros nenhuma aparece. Tire os filtros para ver '+
     (porTexto.length===1?'a receita que achei':'as '+porTexto.length+' que achei')+'.</p><button class="btn btn-primary" onclick="clearRFilters()">Limpar filtros</button></div>';
-  else if(raw) h+='<div class="empty"><p>“'+esc(raw)+'” ainda não está nas receitas. Cadastre e ele fica para todo mundo.</p>'+
-    '<button class="btn btn-primary" onclick="openRecipeForm(document.getElementById(\'r-q\').value.trim())">Cadastrar “'+esc(raw)+'”</button></div>';
+  else if(raw) h+='<div class="empty"><p>“'+esc(raw)+'” ainda não está nas receitas. Procure na internet ou cadastre você mesmo.</p>'+
+    '<button class="btn btn-primary btn-block" onclick="openWeb(document.getElementById(\'r-q\').value)">Procurar na internet</button>'+
+    '<button class="btn btn-ghost btn-block" onclick="openRecipeForm(document.getElementById(\'r-q\').value.trim())">Cadastrar “'+esc(raw)+'”</button></div>';
   else if(rFilter.faz&&!rFilter.sabor&&!rFilter.cx) h+='<div class="empty"><p>Com o que está marcado na Geladeira ainda não sai nenhuma receita.</p><button class="btn btn-primary" onclick="go(\'casa\')">Abrir a Geladeira</button></div>';
   else h+='<div class="empty"><p>Tire um dos filtros para ver mais receitas.</p><button class="btn btn-primary" onclick="clearRFilters()">Limpar filtros</button></div>';
   const arq=recipes.filter(r=>r.arquivado);
   if(showArchived&&arq.length) h+='<p class="r-count">Arquivadas</p><div class="rlist">'+arq.sort(byNome).map(r=>recipeCard(r)).join('')+'</div>';
+  if(raw&&list.length) h+='<button class="link-btn web-mais" onclick="openWeb(document.getElementById(\'r-q\').value)">Procurar mais na internet</button>';
   h+='<div class="r-foot">'+
     (arq.length?'<button class="link-btn" onclick="toggleArchived()">'+(showArchived?'Esconder as arquivadas':'Ver as arquivadas ('+arq.length+')')+'</button>':'')+
     '<button class="link-btn" onclick="exportCatalog()">Exportar todas as receitas</button></div>';
@@ -396,6 +398,7 @@ function startRecipeForm(base){
   document.getElementById('rf-foto').value='';
   setPhotoPreview('rf-foto',b.foto||null);
   document.getElementById('rf-err').hidden=true;
+  document.getElementById('rf-web').hidden=true;
   document.getElementById('rf-copos').innerHTML=[...new Set(recipes.map(x=>x.copo).filter(Boolean))].sort()
     .map(c=>'<option value="'+esc(c)+'">').join('');
   document.getElementById('rf-var').innerHTML='<option value="">Não</option>'+recipes.filter(x=>x.id!==b.id&&!x.arquivado).sort(byNome)
@@ -622,7 +625,7 @@ async function saveRecipe(){
   const btn=document.getElementById('rf-save');
   rfSaving=true; btn.disabled=true; btn.textContent='Salvando…';
   try{
-    const b=rf.base||{}, agora=Date.now();
+    const b=rf.base||rf.webBase||{}, agora=Date.now();   // webBase: veio da internet, sem id
     const r=Object.assign({},b,{
       id:b.id||(slug(nome)+'-'+Math.random().toString(36).slice(2,6)),
       nome:nome, ingredientes:rf.ings.map(l=>Object.assign({},l)), preparo:preparo,

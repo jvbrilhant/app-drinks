@@ -166,6 +166,24 @@ conversa de 16/11/2026, depois que a pasta original no Mac se perdeu.
   - Unidades novas: `g` e `colher de sopa`. O cálculo de álcool passou a contar
     o suco de fruta macerada (morango, maracujá, kiwi…), senão toda caipifruta
     saía "forte".
+- **Procurar na internet** (31/12/2026, pedido do João: achar ingrediente ou
+  receita que não está no app). Primeiro a base gratuita, o TheCocktailDB
+  (`js/internet.js`); a busca com IA e o "Ajustar receita" ("mais doce",
+  "para 6") ficam para depois, na mesma folha. Aparece em três lugares: busca
+  de receitas sem resultado ("Procurar na internet"), o link "Procurar mais na
+  internet" embaixo de uma busca com resultado, e a Geladeira quando o
+  ingrediente não está na lista.
+  - Tocar numa receita abre "Nova receita" preenchido: ingredientes ligados à
+    nossa lista (medidas em oz e cl viram ml), copo traduzido, técnica
+    adivinhada pelo preparo, foto e fonte. O preparo vem em inglês e um aviso
+    pede para reescrever; o que não está na lista aparece no aviso.
+  - **Limite da chave grátis:** a busca por ingrediente do site devolve um
+    drink só. Por isso o app baixa a base inteira uma vez pela busca por letra
+    (441 drinks, 25 por letra, 1,2 MB na rede), guarda enxuta no aparelho (163
+    KB, 30 dias) e procura ali. A busca por nome vai ao site, que acha mais.
+  - É em inglês e tem quase nada brasileiro: "jambu" não acha nada. A busca
+    traduz português→inglês pelos apelidos da lista e por um dicionário curto
+    (`PT_EN`).
 
 **Esperando o João:**
 0. ~~Rodar `docs/catalogo.sql` no Supabase~~ — feito pelo João em 31/12/2026;

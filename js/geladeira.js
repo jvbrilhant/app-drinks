@@ -249,7 +249,7 @@ function renderCasaPick(){
   const row=i=>'<label class="pick-row"><input type="checkbox"'+(casaSel.indexOf(i.id)>=0?' checked':'')+
     ' onchange="casaToggle(\''+esc(i.id)+'\',this.checked)"><span>'+esc(i.nome)+'</span>'+(q?'<small>'+esc(catNome(i.categoria))+'</small>':'')+'</label>';
   let h='';
-  if(q) h=list.length?list.map(row).join(''):'<p class="casa-nada">Nenhum ingrediente com “'+esc(raw)+'”.</p>';
+  if(q) h=list.length?list.map(row).join(''):'<div class="casa-nada"><p>Nenhum ingrediente com “'+esc(raw)+'” na lista.</p><button type="button" class="btn btn-secondary btn-block" onclick="openWeb(document.getElementById(\'casa-q\').value)">Procurar na internet</button></div>';
   else CATEGORIAS_ING.forEach(c=>{
     const g=list.filter(i=>(i.categoria||'outro')===c||(c==='outro'&&CATEGORIAS_ING.indexOf(i.categoria)<0));
     if(g.length) h+='<p class="pick-cat">'+esc(catNome(c))+'</p>'+g.map(row).join('');

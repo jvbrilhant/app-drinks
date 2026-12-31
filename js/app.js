@@ -38,6 +38,7 @@ window.addEventListener('popstate',()=>{
   if(isOpen('ov-saved')) return closeSaved(true);
   if(isOpen('ov-wizard')) return closeWizard(true);
   if(isOpen('ov-detail')) return closeDetail(true);
+  if(isOpen('ov-web')) return closeWeb(true);
   if(isOpen('ov-rform')) return rfPickerOpen() ? closePicker(true) : closeRecipeForm(true);
   if(isOpen('ov-casa')) return closeCasaPick(true);
   if(isOpen('ov-recipe')) return closeRecipe(true);
