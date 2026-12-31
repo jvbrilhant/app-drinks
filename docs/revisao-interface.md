@@ -101,7 +101,7 @@ detalhe); 1.000 avaliações renderizam em 42 ms.
 2. ✅ **Campos de busca sem contorno visível.** Borda `line` sobre branco tem
    1,5:1 (o mínimo para contorno de campo é 3:1). Novo token
    `--line-strong` (3,7:1).
-3. ⏳ **Nome de lugar sem espaço empurra a tela para o lado** (ver parte 5, nº 1).
+3. ✅ **Nome de lugar sem espaço empurrava a tela para o lado** (parte 5, nº 1).
 
 ### Deveria corrigir
 4. ✅ Dois desenhos diferentes para o mesmo controle (ordenar o feed × complexidade).
@@ -115,7 +115,7 @@ detalhe); 1.000 avaliações renderizam em 42 ms.
 12. ⏳ Retrospectiva só se acha no rodapé, em letra 12.
 
 ### Seria bom
-13. ⏳ Títulos muito longos (nome de drink com 50+ letras) ocupam 4 a 6 linhas
+13. ✅ Títulos muito longos (nome de drink com 50+ letras) ocupam 4 a 6 linhas
     no topo da folha. Ver parte 5, decisões.
 14. ⏳ Textos de apoio que repetem o que a tela já mostra (parte 2).
 
@@ -133,7 +133,7 @@ iPhone SE a tela inicial agora cabe sem rolar (rolava 6 px).
 
 ---
 
-## 5. Pior caso (skill break-ui) ⏳
+## 5. Pior caso (skill break-ui) ✅
 
 Dados usados (todos plausíveis): lugar com nome longo ("Bar Brahma — esquina
 da Ipiranga com a São João"), perfil do Instagram como nome de lugar
@@ -144,8 +144,11 @@ comentários, todas as reações, nota 0 em tudo, meias-notas, receita do grupo
 com 10 ingredientes e um ingrediente apagado, Geladeira com os 85
 ingredientes, e também zero, um e mil itens.
 
-A skill pede para relatar antes de corrigir, porque alguns são decisão de
-design. **Nada desta parte foi corrigido.**
+**Corrigidos os dez em 31/12/2026, a pedido do João**, e conferidos de novo
+com os mesmos dados a 390, 320 e 1280 px: nenhuma caixa passa da tela e o
+console fica sem erro. A decisão do título longo seguiu a recomendação (20 px
+acima de 30 letras). O limite no banco (nº 9) ainda não existe: só os campos
+do app limitam.
 
 | # | Gravidade | Onde | Valor | O que acontece | Correção |
 |---|---|---|---|---|---|
@@ -213,8 +216,10 @@ que os outros só prometem.
 2. **"Quero provar"** na ficha da receita e na avaliação de um amigo: uma
    lista por pessoa, que pode virar sugestão na Geladeira ("dá para fazer um
    que você quer provar").
-3. **Filtro "Você faz"** na lista de Receitas, ao lado dos chips de sabor:
-   hoje é só um selo, e a pessoa precisa rolar as 85.
+3. ✅ **Filtro "Você faz"** na lista de Receitas (feito em 31/12/2026): chip
+   antes dos sabores, só aparece com algo marcado na Geladeira, combina com
+   sabor e complexidade, e inclui os que saem com substituição. Sem nenhum
+   resultado, leva para a Geladeira.
 4. **Falta 2** como terceira seção recolhida da Geladeira (Pocket Barman faz
    1 ou 2), útil para quem tem pouca coisa em casa.
 5. Mais adiante: sugestão a partir das notas do grupo ("vocês gostam de

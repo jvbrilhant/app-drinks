@@ -617,3 +617,15 @@ input,textarea,select{font-weight:500;font-stretch:90%;}
 .saved-title{line-height:28px;}
 .ph-empty{font-size:12px;line-height:16px;letter-spacing:0.12em;}
 .rfalta{font-stretch:90%;}
+
+/* ---------- pior caso (31/12/2026) ---------- */
+/* nome de lugar, nota e comentário sem espaço (perfil do Instagram, link colado, "kkkk") quebram onde precisar */
+.venue-title h3{min-width:0;overflow-wrap:anywhere;}
+.venue-title .count,.venue-title a{flex:none;}
+.quote,.cm .tx,.sh-sub,.kv span{overflow-wrap:anywhere;}
+/* nome de drink longo no topo da folha: um degrau menor, sem cortar */
+.sheet-head h2.longo{font-size:20px;line-height:24px;}
+/* "Você faz" é outro eixo que o sabor: um respiro separa dos chips de sabor */
+.chip-faz{margin-right:8px;}
+.retro-actions[hidden],#s-retro .note[hidden]{display:none;}
+#recipe .sheet-head{align-items:flex-start;}

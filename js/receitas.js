@@ -32,7 +32,7 @@ const MSG_TABELA='Falta criar a tabela de receitas no banco. O passo a passo est
 
 let recipes=[], ingList=[], ingById={}, baseDrinks=null, baseIngs=null;
 let catState='idle', catPromise=null, catTableMissing=false;
-let rFilter={sabor:'',cx:''}, showArchived=false, openRecipeId=null;
+let rFilter={sabor:'',cx:'',faz:false}, showArchived=false, openRecipeId=null;
 
 function norm(s){return String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();}
 function cap(s){s=String(s||'');return s.charAt(0).toUpperCase()+s.slice(1);}
@@ -131,7 +131,7 @@ function calcAlcool(r){
 }
 
 /* ---------- textos ---------- */
-function ingNome(id){const i=ingById[id];return i?i.nome:id;}
+function ingNome(id){const i=ingById[id];return i?i.nome:cap(String(id||'').replace(/-/g,' '));}
 function destLabel(r){
   if(r.destilado&&r.destilado!=='outro'&&r.destilado!=='nenhum') return r.destilado;
   // sem destilado base, mostra o primeiro ingrediente alcoólico (Aperol, Campari…)
@@ -197,13 +197,22 @@ function retryCatalog(){
   loadCatalog(true).then(renderRecipes);
 }
 function renderRFilters(){
-  document.getElementById('r-flavors').innerHTML=[['','Todos']].concat(SABORES.map(s=>[s,cap(s)])).map(([k,t])=>
+  // "Você faz" só aparece com algo marcado na Geladeira; é independente do sabor
+  const temCasa=typeof armario==='function'&&armario().length>0;
+  if(!temCasa) rFilter.faz=false;
+  document.getElementById('r-flavors').innerHTML=(temCasa?'<button type="button" class="chip chip-faz" aria-pressed="'+rFilter.faz+'" onclick="toggleFaz()">Você faz</button>':'')+[['','Todos']].concat(SABORES.map(s=>[s,cap(s)])).map(([k,t])=>
     '<button type="button" class="chip" aria-pressed="'+(rFilter.sabor===k)+'" onclick="setRFilter(\'sabor\',\''+k+'\')">'+t+'</button>').join('');
   document.getElementById('r-cx').innerHTML=[['','Todas']].concat(COMPLEX.map(s=>[s,cap(s)])).map(([k,t])=>
     '<button type="button" role="radio" aria-checked="'+(rFilter.cx===k)+'" onclick="setRFilter(\'cx\',\''+k+'\')">'+t+'</button>').join('');
 }
 function setRFilter(k,v){rFilter[k]=v;renderRFilters();renderRecipes();}
-function clearRFilters(){rFilter={sabor:'',cx:''};renderRFilters();renderRecipes();}
+function clearRFilters(){rFilter={sabor:'',cx:'',faz:false};renderRFilters();renderRecipes();}
+// foto de receita que não carrega vira o bloco com a inicial
+function rFotoQuebrada(img){
+  const d=document.createElement('span'); d.className='rthumb ph'; d.setAttribute('aria-hidden','true');
+  const n=img.closest('.rcard'); d.textContent=initialOf(n?n.querySelector('.rname').textContent:''); img.replaceWith(d);
+}
+function toggleFaz(){rFilter.faz=!rFilter.faz;renderRFilters();renderRecipes();}
 function toggleArchived(){showArchived=!showArchived;renderRecipes();}
 /* o: opções da geladeira. falta = o ingrediente que falta, em destaque abaixo do nome;
    trocas = substituições possíveis ({de, por}); semSelo = no "Você faz agora" o selo seria repetição. */
@@ -211,7 +220,7 @@ function recipeCard(r,o){
   o=o||{};
   const falta=o.falta, trocas=o.trocas||[];
   const m=mediaGrupo(notasDoGrupo(r)), faz=!falta&&!o.semSelo&&!r.arquivado&&voceFaz(r);   // 'faz', 'troca' ou false
-  const thumb=r.foto?'<img class="rthumb" src="'+esc(r.foto)+'" alt="" loading="lazy">'
+  const thumb=r.foto?'<img class="rthumb" src="'+esc(r.foto)+'" alt="" loading="lazy" onerror="rFotoQuebrada(this)">'
     :'<span class="rthumb ph" aria-hidden="true">'+esc(initialOf(r.nome))+'</span>';
   return '<button type="button" class="rcard" data-id="'+esc(r.id)+'" onclick="openRecipe(this.dataset.id)">'+thumb+
     '<span class="rbody"><span class="rname">'+esc(r.nome)+'</span>'+
@@ -236,14 +245,15 @@ function renderRecipes(){
   const ativos=recipes.filter(r=>!r.arquivado);
   const porTexto=ativos.filter(r=>matchRecipe(r,q));
   const list=porTexto.filter(r=>(!rFilter.sabor||(r.sabor&&(r.sabor.principal===rFilter.sabor||r.sabor.secundario===rFilter.sabor)))&&
-    (!rFilter.cx||r.complexidade===rFilter.cx)).sort(byNome);
-  const filtrando=!!(q||rFilter.sabor||rFilter.cx);
+    (!rFilter.cx||r.complexidade===rFilter.cx)&&(!rFilter.faz||voceFaz(r))).sort(byNome);
+  const filtrando=!!(q||rFilter.sabor||rFilter.cx||rFilter.faz);
   let h='<p class="r-count" role="status">'+(filtrando?list.length+' de '+ativos.length:ativos.length)+' receitas</p>';
   if(list.length) h+='<div class="rlist">'+list.map(r=>recipeCard(r)).join('')+'</div>';
   else if(q&&porTexto.length) h+='<div class="empty"><p>Com esses filtros nenhuma aparece. Tire os filtros para ver '+
     (porTexto.length===1?'a receita que achei':'as '+porTexto.length+' que achei')+'.</p><button class="btn btn-primary" onclick="clearRFilters()">Limpar filtros</button></div>';
   else if(raw) h+='<div class="empty"><p>“'+esc(raw)+'” ainda não está nas receitas. Cadastre e ele fica para todo mundo.</p>'+
     '<button class="btn btn-primary" onclick="openRecipeForm(document.getElementById(\'r-q\').value.trim())">Cadastrar “'+esc(raw)+'”</button></div>';
+  else if(rFilter.faz&&!rFilter.sabor&&!rFilter.cx) h+='<div class="empty"><p>Com o que está marcado na Geladeira ainda não sai nenhuma receita.</p><button class="btn btn-primary" onclick="go(\'casa\')">Abrir a Geladeira</button></div>';
   else h+='<div class="empty"><p>Tire um dos filtros para ver mais receitas.</p><button class="btn btn-primary" onclick="clearRFilters()">Limpar filtros</button></div>';
   const arq=recipes.filter(r=>r.arquivado);
   if(showArchived&&arq.length) h+='<p class="r-count">Arquivadas</p><div class="rlist">'+arq.sort(byNome).map(r=>recipeCard(r)).join('')+'</div>';
@@ -295,7 +305,7 @@ function renderRecipeSheet(r){
   if(r.arquivado&&r.arquivado_por) credito.push('Arquivada por '+esc(r.arquivado_por));
   const kv=[['Copo',r.copo],['Guarnição',r.guarnicao],['Técnica',cap(tecLabel(r))],['Tempo',r.tempo?r.tempo+' min':'']].filter(x=>x[1]);
   document.getElementById('recipe').innerHTML=
-    '<div class="sheet-head"><h2 id="recipe-title">'+esc(r.nome)+'</h2><button class="x" onclick="closeRecipe()" aria-label="Fechar"><svg aria-hidden="true"><use href="#i-close"/></svg></button></div>'+
+    '<div class="sheet-head"><h2 id="recipe-title"'+(r.nome.length>30?' class="longo"':'')+'>'+esc(r.nome)+'</h2><button class="x" onclick="closeRecipe()" aria-label="Fechar"><svg aria-hidden="true"><use href="#i-close"/></svg></button></div>'+
     (r.foto?'<img class="r-photo" src="'+esc(r.foto)+'" alt="'+esc(r.nome)+'">':'')+
     (tags.length?'<div class="r-tags">'+tags.join('')+'</div>':'')+
     '<p class="r-lead">'+esc(cap([sabor,destLabel(r)].filter(Boolean).join(' · ')))+'</p>'+

@@ -129,8 +129,12 @@ conversa de 16/11/2026, depois que a pasta original no Mac se perdeu.
   - metadado das receitas em minúscula no meio da linha (cognac, rum branco),
     marca continua com maiúscula (Campari);
   - títulos que quebravam em duas linhas: "Qual drink?" e "O que você tem?".
-  - O pior caso (break-ui) achou oito problemas. **Não foram corrigidos**:
-    esperam o João escolher (relatório, parte 4).
+  - O pior caso (break-ui) achou dez problemas, todos corrigidos: nome sem
+    espaço quebrando a tela, link colado saindo da caixa, inicial de nome com
+    emoji, foto quebrada, drink sem lugar, "1 lugares", ingrediente apagado
+    com código cru, campos sem limite (`maxlength`; no banco ainda não),
+    retrospectiva vazia com botões ativos, título longo (20 px acima de 30 letras).
+  - Filtro **"Você faz"** na lista de Receitas, da comparação com o mercado.
 
 **Esperando o João:**
 0. **Rodar `docs/catalogo.sql` no Supabase** (SQL Editor → New query → colar
@@ -144,8 +148,9 @@ conversa de 16/11/2026, depois que a pasta original no Mac se perdeu.
    só no tema Claro. A skill de design foi reescrita com ela.
 3. As reações (🔥 😍 👏 🤤 😬) continuam emoji. Falta dizer se viram ilustração.
 4. Confirmar no iPhone que o Instagram aparece no compartilhamento dos Stories.
-5. **Revisão de interface:** escolher o que corrigir do pior caso e da
-   comparação com o mercado (`docs/revisao-interface.md`, partes 4 e 5).
+5. **Revisão de interface:** sobram os textos da parte 2 marcados ⏳ e os
+   itens 1, 2, 4 e 5 do mercado (lista de compras, "quero provar", falta 2)
+   em `docs/revisao-interface.md`.
 6. **Novos modelos de Stories.** O João não está 100% satisfeito com os quatro
    atuais. Prompt para outra IA desenhar as referências em
    `docs/prompt-modelos-stories.md`; depois, redesenhar no canvas.

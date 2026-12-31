@@ -231,13 +231,14 @@ function renderFeed(){
         '<div class="card-body">'+
         '<div class="card-row"><span class="card-drink">'+esc(e.drinkName)+'</span>'+
           '<span class="score" aria-label="Nota do drink: '+fmtNota(dN)+' de 5">'+STAR+fmtNota(dN)+'</span></div>'+
-        '<div class="card-row"><span class="card-venue">'+esc(e.venueName)+'</span>'+
-          '<span class="score" aria-label="Nota do lugar: '+fmtNota(aN)+' de 5">'+STAR+fmtNota(aN)+'</span></div>'+
+        (e.venueName?'<div class="card-row"><span class="card-venue">'+esc(e.venueName)+'</span>'+
+          '<span class="score" aria-label="Nota do lugar: '+fmtNota(aN)+' de 5">'+STAR+fmtNota(aN)+'</span></div>':'')+
         '<div class="card-by">por <b>'+esc(e.author)+'</b></div>'+
         ((reacts||nC)?'<div class="social">'+reacts+
           (nC?'<span class="soc" aria-label="'+nC+(nC===1?' comentário':' comentários')+'">'+BUBBLE+'<b>'+nC+'</b></span>':'')+
         '</div>':'')+
         '</div>';
+      semFotoQuebrada(c.querySelector('img.thumb'),'thumb ph',e.drinkName);
       blk.appendChild(c);
     });
     box.appendChild(blk);
@@ -364,9 +365,17 @@ function previewPhoto(input){
   setPhotoPreview(input.id,url);
   input.closest('.photo-drop').querySelector('img').dataset.url=url;
 }
+// foto que não carrega (corrompida, apagada) vira o bloco com a inicial, como sem foto
+function semFotoQuebrada(img,cls,nome){
+  if(!img) return;
+  img.onerror=()=>{ const d=document.createElement('div'); d.className=cls;
+    d.setAttribute('aria-hidden','true'); d.textContent=initialOf(nome); img.replaceWith(d); };
+}
+function noLugar(e){ return e.venueName?' no '+e.venueName:''; }
+function pl(n,um,varios){ return n+' '+(n===1?um:varios); }
 function initialOf(name){
-  const s=String(name||'').trim();
-  return s?s.charAt(0).toUpperCase():'?';
+  const m=String(name||'').match(/[\p{L}\p{N}]/u);
+  return m?m[0].toUpperCase():'?';
 }
 function toStep(n){
   step=n;
@@ -457,7 +466,7 @@ function showSaved(id){
   const e=entries.find(x=>x.id===id); if(!e){closeWizard();go('feed');return;}
   document.getElementById('wz-title').textContent='Salvo!';
   document.getElementById('ov-wizard').classList.remove('active');
-  document.getElementById('saved-line').textContent=e.drinkName+' no '+e.venueName+' entrou na lista.';
+  document.getElementById('saved-line').textContent=e.drinkName+noLugar(e)+' entrou na lista.';
   const art=document.getElementById('saved-art'), hero=document.querySelector('.hero-art');
   if(hero&&!art.src) art.src=hero.src;
   document.getElementById('saved-share').onclick=()=>shareEntry(id);
@@ -479,7 +488,7 @@ function openDetail(id){
   const e=entries.find(x=>x.id===id); if(!e) return;
   document.getElementById('detail').innerHTML=
     // o nome do drink fica só no título; o lugar e quem avaliou vêm logo abaixo, numa linha
-    '<div class="sheet-head"><div class="sh-txt"><h2>'+esc(e.drinkName)+'</h2>'+
+    '<div class="sheet-head"><div class="sh-txt"><h2'+(e.drinkName.length>30?' class="longo"':'')+'>'+esc(e.drinkName)+'</h2>'+
       '<p class="sh-sub">'+esc([e.venueName,'por '+e.author].filter(Boolean).join(' · '))+'</p></div>'+
       '<button class="x" onclick="closeDetail()" aria-label="Fechar"><svg aria-hidden="true"><use href="#i-close"/></svg></button></div>'+
     noteAccordion('d', 'Drink', e.drinkPhoto, 'Nota do drink', e.ratings.drinkGeral,
@@ -501,6 +510,7 @@ function openDetail(id){
     '</div>';
   // reagir e comentar redesenham o detalhe: só entra no histórico na primeira abertura
   if(!isOpen('ov-detail')){ document.getElementById('ov-detail').classList.add('active'); pushLayer('detail'); }
+  document.querySelectorAll('#detail .acc-photo').forEach(im=>im.onerror=()=>im.remove());
   fillVenuePhoto(e);
 }
 // Acordeão de notas: a foto fica no fundo, sob uma camada verde; sem foto, o padrão de confeitos.
@@ -594,16 +604,18 @@ function renderRetro(){
   }
   const y=new Date().getFullYear(), list=yearEntries();
   document.getElementById('retro-title').textContent='Retrospectiva '+y;
-  const venues=new Set(list.map(e=>e.venueName));
+  const venues=new Set(list.map(e=>e.venueName).filter(Boolean));
   const avgD=media(list,'drinkGeral'), avgA=media(list,'ambienteGeral');
+  // sem nada no ano, não há resumo para mandar nem PDF para baixar
+  document.querySelectorAll('#s-retro .retro-actions, #s-retro .note').forEach(x=>x.hidden=!list.length);
   document.getElementById('retro-stats').innerHTML=
-    '<div class="stat"><div class="n">'+venues.size+'</div><div class="t">lugares</div></div>'+
-    '<div class="stat"><div class="n">'+list.length+'</div><div class="t">drinks</div></div>'+
+    '<div class="stat"><div class="n">'+venues.size+'</div><div class="t">'+(venues.size===1?'lugar':'lugares')+'</div></div>'+
+    '<div class="stat"><div class="n">'+list.length+'</div><div class="t">'+(list.length===1?'drink':'drinks')+'</div></div>'+
     '<div class="stat"><div class="n">'+avgD+'</div><div class="t">média dos drinks</div></div>'+
     '<div class="stat"><div class="n">'+avgA+'</div><div class="t">média dos lugares</div></div>';
   const top=list.slice().sort((a,b)=>(b.ratings.drinkGeral||0)-(a.ratings.drinkGeral||0)).slice(0,5);
   document.getElementById('retro-rank').innerHTML=top.length
-    ? top.map(e=>'<div class="r"><span>'+esc(e.drinkName)+' · '+esc(e.venueName)+'</span><span class="sc">'+fmtNota(e.ratings.drinkGeral)+'</span></div>').join('')
+    ? top.map(e=>'<div class="r"><span>'+esc([e.drinkName,e.venueName].filter(Boolean).join(' · '))+'</span><span class="sc">'+fmtNota(e.ratings.drinkGeral)+'</span></div>').join('')
     : '<div class="r"><span>Nada avaliado neste ano ainda.</span></div>';
 }
 
@@ -695,7 +707,7 @@ function commentBlock(e){
         (c.author===user?'<button type="button" class="cm-del" onclick="askDeleteComment(this,\''+e.id+'\','+k+','+(Number(c.ts)||0)+')">Apagar</button>':'')+
         '</div><span class="tx">'+esc(c.text)+'</span></li>').join('')+'</ul>'
     : '<p class="cm-empty">Ninguém comentou ainda.</p>';
-  h+='<div class="cm-add"><input type="text" id="c-input" placeholder="Escreva um comentário" enterkeyhint="send" aria-label="Escreva um comentário"'+
+  h+='<div class="cm-add"><input type="text" id="c-input" maxlength="500" placeholder="Escreva um comentário" enterkeyhint="send" aria-label="Escreva um comentário"'+
      ' onkeydown="if(event.key===\'Enter\'&&!event.isComposing){event.preventDefault();addComment(\''+e.id+'\');}">'+
      '<button class="btn btn-primary" onclick="addComment(\''+e.id+'\')">Enviar</button></div></div>';
   return h;
@@ -703,7 +715,7 @@ function commentBlock(e){
 
 function entryText(e){
   const r=e.ratings||{};
-  let t='🍹 '+e.drinkName+' — '+e.venueName+'\n\n';
+  let t='🍹 '+e.drinkName+(e.venueName?' — '+e.venueName:'')+'\n\n';
   const n=fmtNota;
   t+='Drink: '+n(r.drinkGeral)+'/5   Lugar: '+n(r.ambienteGeral)+'/5\n';
   t+='Aparência '+n(r.aparencia)+' · Aroma '+n(r.aroma)+' · Sabor '+n(r.sabor)+' · Equilíbrio '+n(r.equilibrio)+'\n';
@@ -1081,13 +1093,13 @@ function shareText(text){
 function retroText(){
   const y=new Date().getFullYear(), list=yearEntries();
   if(!list.length) return null;
-  const venues=new Set(list.map(e=>e.venueName));
+  const venues=new Set(list.map(e=>e.venueName).filter(Boolean));
   const avgD=media(list,'drinkGeral');
   let t='🍹 Nossos Drinks — Retrospectiva '+y+'\n\n';
-  t+=venues.size+' lugares, '+list.length+' drinks, média '+avgD+'/5\n\n';
+  t+=pl(venues.size,'lugar','lugares')+', '+pl(list.length,'drink','drinks')+', média '+avgD+'/5\n\n';
   const top=list.slice().sort((a,b)=>(b.ratings.drinkGeral||0)-(a.ratings.drinkGeral||0)).slice(0,5);
   t+='Os melhores:\n';
-  top.forEach((e,i)=>{t+=(i+1)+'. '+e.drinkName+' no '+e.venueName+' — '+fmtNota(e.ratings.drinkGeral)+'/5 (por '+e.author+')\n';});
+  top.forEach((e,i)=>{t+=(i+1)+'. '+e.drinkName+noLugar(e)+' — '+fmtNota(e.ratings.drinkGeral)+'/5 (por '+e.author+')\n';});
   return t;
 }
 function sendWhatsApp(){
@@ -1112,9 +1124,9 @@ async function generatePDF(){
   doc.setFontSize(16);doc.setTextColor(...soft);doc.setFont('helvetica','normal');
   doc.text('Retrospectiva '+new Date().getFullYear(),M,y);y+=16;
 
-  const venues=new Set(list.map(e=>e.venueName));
+  const venues=new Set(list.map(e=>e.venueName).filter(Boolean));
   const avgD=media(list,'drinkGeral'), avgA=media(list,'ambienteGeral');
-  const stats=[['lugares',venues.size],['drinks',list.length],['média drink',avgD],['média lugar',avgA]];
+  const stats=[[venues.size===1?'lugar':'lugares',venues.size],[list.length===1?'drink':'drinks',list.length],['média drink',avgD],['média lugar',avgA]];
   const bw=(W-M*2-9)/4;
   stats.forEach((s,i)=>{
     const x=M+i*(bw+3);
@@ -1127,7 +1139,7 @@ async function generatePDF(){
   y+=36;
 
   const groups={};
-  list.slice().sort((a,b)=>a.ts-b.ts).forEach(e=>{(groups[e.venueName]=groups[e.venueName]||[]).push(e);});
+  list.slice().sort((a,b)=>a.ts-b.ts).forEach(e=>{const k=e.venueName||'Sem lugar';(groups[k]=groups[k]||[]).push(e);});
   for(const vn of Object.keys(groups)){
     if(y>256){doc.addPage();doc.setFillColor(...lilac);doc.rect(0,0,W,297,'F');y=26;}
     doc.setTextColor(...ink);doc.setFont('helvetica','bold');doc.setFontSize(14);

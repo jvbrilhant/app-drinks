@@ -138,7 +138,7 @@
     <div class="step active" id="st-1">
       <div class="field">
         <label for="f-venue">Nome do lugar</label>
-        <input type="text" id="f-venue" placeholder="Foxtrot" autocomplete="off" oninput="searchVenue()">
+        <input type="text" id="f-venue" maxlength="80" placeholder="Foxtrot" autocomplete="off" oninput="searchVenue()">
         <div class="hint" id="venue-hint">Digite e espere um instante — eu procuro o endereço.</div>
         <div class="suggests" id="venue-suggests"></div>
         <button type="button" class="link-btn" id="vish-btn" onclick="setVish(true)">Vish, não lembro</button>
@@ -148,7 +148,7 @@
         <p class="vish-q">Lembra a cidade? O nome do bar? Bebeu demais e não consegue se lembrar sequer qual era o nome daquela mulher?</p>
         <div class="field">
           <label for="f-city">Cidade</label>
-          <input type="text" id="f-city" placeholder="Lisboa" autocomplete="off">
+          <input type="text" id="f-city" maxlength="60" placeholder="Lisboa" autocomplete="off">
           <div class="hint">Preencha o que lembrar: o nome do bar, a cidade ou os dois.</div>
         </div>
         <button type="button" class="link-btn" onclick="setVish(false)">Lembrei, vou buscar o lugar</button>
@@ -171,7 +171,7 @@
     <div class="step" id="st-2">
       <div class="field">
         <label for="f-drink">Nome do drink</label>
-        <input type="text" id="f-drink" list="dsug" placeholder="Negroni">
+        <input type="text" id="f-drink" maxlength="80" list="dsug" placeholder="Negroni">
         <datalist id="dsug">
           <option value="Negroni"><option value="Margarita"><option value="Old Fashioned">
           <option value="Martini"><option value="Negroni Sbagliato"><option value="Boulevardier">
@@ -205,7 +205,7 @@
       </div>
       <div class="field">
         <label for="f-notes">Comentário</label>
-        <textarea id="f-notes" placeholder="Como estava?"></textarea>
+        <textarea id="f-notes" maxlength="1000" placeholder="Como estava?"></textarea>
       </div>
     </div>
 
@@ -267,7 +267,7 @@
       <div class="sheet-head"><h2 id="rf-title">Nova receita</h2><button class="x" onclick="closeRecipeForm()" aria-label="Fechar"><svg aria-hidden="true"><use href="#i-close"/></svg></button></div>
       <div class="field">
         <label for="rf-find-q">Qual é o drink?</label>
-        <input type="text" id="rf-find-q" placeholder="Ex.: Negroni" autocomplete="off" enterkeyhint="next" oninput="renderFind()">
+        <input type="text" id="rf-find-q" maxlength="80" placeholder="Ex.: Negroni" autocomplete="off" enterkeyhint="next" oninput="renderFind()">
         <div class="hint">Antes de cadastrar, eu confiro se ele já está nas receitas.</div>
       </div>
       <div id="rf-find-list"></div>
@@ -276,7 +276,7 @@
     <!-- 2. o formulário -->
     <div id="rf-form" hidden>
       <div class="sheet-head"><h2 id="rf-form-title">Nova receita</h2><button class="x" onclick="closeRecipeForm()" aria-label="Fechar"><svg aria-hidden="true"><use href="#i-close"/></svg></button></div>
-      <div class="field"><label for="rf-nome">Nome</label><input type="text" id="rf-nome" autocomplete="off"></div>
+      <div class="field"><label for="rf-nome">Nome</label><input type="text" id="rf-nome" maxlength="80" autocomplete="off"></div>
 
       <div class="field">
         <span class="lbl" id="rf-ings-lbl">Ingredientes</span>
@@ -284,9 +284,9 @@
         <button type="button" class="btn btn-secondary btn-block" onclick="openPicker()">Adicionar ingrediente</button>
       </div>
 
-      <div class="field"><label for="rf-preparo">Preparo</label><textarea id="rf-preparo" placeholder="Num copo baixo com gelo, coloque… Mexa…"></textarea></div>
-      <div class="field"><label for="rf-copo">Copo</label><input type="text" id="rf-copo" list="rf-copos" autocomplete="off" placeholder="Ex.: Copo baixo (old fashioned)"><datalist id="rf-copos"></datalist></div>
-      <div class="field"><label for="rf-guarn">Guarnição</label><input type="text" id="rf-guarn" autocomplete="off" placeholder="Ex.: Casca de laranja"></div>
+      <div class="field"><label for="rf-preparo">Preparo</label><textarea id="rf-preparo" maxlength="1500" placeholder="Num copo baixo com gelo, coloque… Mexa…"></textarea></div>
+      <div class="field"><label for="rf-copo">Copo</label><input type="text" id="rf-copo" maxlength="80" list="rf-copos" autocomplete="off" placeholder="Ex.: Copo baixo (old fashioned)"><datalist id="rf-copos"></datalist></div>
+      <div class="field"><label for="rf-guarn">Guarnição</label><input type="text" id="rf-guarn" maxlength="120" autocomplete="off" placeholder="Ex.: Casca de laranja"></div>
 
       <h3 class="rf-sec">Classificação</h3>
       <p class="rf-sec-hint">É o que faz o drink aparecer nos filtros.</p>
@@ -305,7 +305,7 @@
 
       <h3 class="rf-sec">Mais</h3>
       <div class="field"><label for="rf-var">É variação de outro drink?</label><select id="rf-var"></select></div>
-      <div class="field"><label for="rf-obs">Observações</label><textarea id="rf-obs" placeholder="História, versões, dicas"></textarea></div>
+      <div class="field"><label for="rf-obs">Observações</label><textarea id="rf-obs" maxlength="1000" placeholder="História, versões, dicas"></textarea></div>
       <div class="field">
         <label for="rf-foto">Foto</label>
         <label class="photo-drop" id="pd-rfoto">
