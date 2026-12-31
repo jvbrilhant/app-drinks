@@ -166,6 +166,14 @@ conversa de 16/11/2026, depois que a pasta original no Mac se perdeu.
   - Unidades novas: `g` e `colher de sopa`. O cálculo de álcool passou a contar
     o suco de fruta macerada (morango, maracujá, kiwi…), senão toda caipifruta
     saía "forte".
+- **Avaliações fora do menu** (31/12/2026, pedido do João: festa hoje e a área
+  não está pronta). `AVALIACOES_ON=false` em `js/app.js`: a aba some, o app
+  abre em Receitas e "Avaliar este drink" sai da ficha. Nada foi apagado; a
+  conta continua pedindo o nome. Para voltar, `true` e publicar.
+- **Para quantas pessoas** na ficha: − e + ao lado de "Ingredientes"
+  multiplicam as medidas na tela (as receitas são de uma dose). Acima de 100 ml
+  arredonda de 5 em 5; 6 colheres de chá ou mais viram colheres de sopa. Não
+  salva nada; volta a 1 ao abrir outra receita.
 - **Procurar na internet** (31/12/2026, pedido do João: achar ingrediente ou
   receita que não está no app). Primeiro a base gratuita, o TheCocktailDB
   (`js/internet.js`); a busca com IA e o "Ajustar receita" ("mais doce",

@@ -288,7 +288,7 @@ function meter(label,val,niveis){
 function openRecipe(id){
   const r=recipes.find(x=>x.id===id); if(!r) return;
   if(isOpen('ov-rform')) hideRecipeForm();   // tocou num drink da busca do cadastro
-  openRecipeId=id; renderRecipeSheet(r);
+  openRecipeId=id; porcoes=1; renderRecipeSheet(r);
   const ov=document.getElementById('ov-recipe');
   // vindo da busca do cadastro, a ficha toma o lugar dele no histórico
   if(!isOpen('ov-recipe')){ ov.classList.add('active'); swapLayer('rform','recipe'); }
@@ -318,7 +318,10 @@ function renderRecipeSheet(r){
     (notas.length?'<div class="r-group"><div class="rg-head"><span class="k">O grupo já provou</span><span class="rg-n">'+STAR+fmt1(m)+'</span></div><ul>'+
       notas.map(e=>'<li><span>'+esc([e.venueName,e.author].filter(Boolean).join(' · '))+'</span><b>'+fmtNota((e.ratings&&e.ratings.drinkGeral)||0)+'</b></li>').join('')+
       '</ul></div>':'')+
-    '<section class="r-sec"><h3>Ingredientes</h3><ul class="ings">'+(r.ingredientes||[]).map(ingLine).join('')+'</ul></section>'+
+    '<section class="r-sec"><div class="r-porc"><h3>Ingredientes</h3>'+
+      '<div class="porc" role="group" aria-label="Para quantas pessoas"><button type="button" onclick="setPorcoes(-1)" aria-label="Menos uma pessoa">−</button>'+
+      '<span id="porc-n" aria-live="polite"></span><button type="button" onclick="setPorcoes(1)" aria-label="Mais uma pessoa">+</button></div></div>'+
+      '<ul class="ings" id="r-ings"></ul><p class="porc-dica" id="porc-dica" hidden></p></section>'+
     '<section class="r-sec"><h3>Preparo</h3><p class="r-prep">'+esc(r.preparo||'')+'</p></section>'+
     (kv.length?'<div class="kv info">'+kv.map(x=>'<span class="k">'+x[0]+'</span><span>'+esc(x[1])+'</span>').join('')+'</div>':'')+
     '<section class="r-sec"><h3>Perfil</h3>'+
@@ -328,12 +331,33 @@ function renderRecipeSheet(r){
     (variacoes.length?'<section class="r-sec"><h3>'+(variacoes.length===1?'1 variação':variacoes.length+' variações')+'</h3><div class="rlist">'+variacoes.map(r=>recipeCard(r)).join('')+'</div></section>':'')+
     (credito.length?'<p class="r-credit">'+credito.join(' · ')+'</p>':'')+
     '<div class="r-actions">'+
-      (r.arquivado?'':'<button class="btn btn-primary btn-block" onclick="rateFromRecipe()">Avaliar este drink</button>')+
+      (r.arquivado||!AVALIACOES_ON?'':'<button class="btn btn-primary btn-block" onclick="rateFromRecipe()">Avaliar este drink</button>')+
       '<button class="btn btn-secondary btn-block" onclick="editRecipe()">Editar receita</button>'+
       (isFounder()?(r.arquivado?'<button class="btn btn-ghost btn-block" onclick="setArchived(false)">Desarquivar</button>'
         :'<button class="btn btn-ghost btn-block" id="r-arch" onclick="askArchive(this)">Arquivar</button>'):'')+
     '</div>';
+  renderIngs(r);
 }
+/* As receitas são de uma dose. "Para N pessoas" multiplica as medidas na tela; nada é salvo. */
+let porcoes=1;
+function escala(l,n){
+  if(l.qtd==null||n===1) return l;
+  let q=l.qtd*n;
+  let unid=l.unid;
+  if(unid==='colher de chá'&&q>=6){ unid='colher de sopa'; q=q/3; }   // 3 de chá = 1 de sopa
+  q=unid==='ml'&&q>=100?Math.round(q/5)*5:Math.round(q*2)/2||Math.round(q*100)/100;   // 487 ml vira 485; colheres de meia em meia
+  return Object.assign({},l,{qtd:q,unid:unid});
+}
+function renderIngs(r){
+  const ul=document.getElementById('r-ings'); if(!ul) return;
+  ul.innerHTML=(r.ingredientes||[]).map(l=>ingLine(escala(l,porcoes))).join('');
+  document.getElementById('porc-n').textContent=porcoes===1?'1 pessoa':porcoes+' pessoas';
+  document.querySelector('.porc button').disabled=porcoes<=1;
+  const dica=document.getElementById('porc-dica');
+  dica.hidden=porcoes===1;
+  if(porcoes>1) dica.textContent='Medidas para '+porcoes+' copos. Numa jarra, misture tudo menos o gelo e o que tem gás, e complete cada copo na hora.';
+}
+function setPorcoes(d){ porcoes=Math.min(50,Math.max(1,porcoes+d)); const r=currentRecipe(); if(r) renderIngs(r); }
 function closeRecipe(viaBack){hideRecipe(); if(!viaBack) dropLayer('recipe');}
 function hideRecipe(){document.getElementById('ov-recipe').classList.remove('active'); openRecipeId=null;}
 function currentRecipe(){return recipes.find(x=>x.id===openRecipeId);}

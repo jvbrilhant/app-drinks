@@ -650,3 +650,16 @@ input,textarea,select{font-weight:500;font-stretch:90%;}
 .rf-web[hidden]{display:none;}
 .rf-web-fora{display:block;margin-top:8px;}
 #web-list .rcard[aria-busy="true"]{opacity:.6;}
+
+/* ---------- Para quantas pessoas (ficha da receita) ---------- */
+.r-porc{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px;}
+.r-porc h3{margin:0;}
+.porc{display:flex;align-items:center;gap:4px;}
+.porc button{width:44px;height:44px;border:1px solid var(--line-strong);border-radius:var(--radius-pill);background:var(--surface);
+  color:var(--action);font:inherit;font-size:22px;font-weight:700;line-height:1;cursor:pointer;}
+.porc button:disabled{opacity:.35;cursor:default;}
+#porc-n{min-width:84px;text-align:center;font-size:14px;line-height:20px;font-weight:700;font-variant-numeric:tabular-nums;}
+.porc-dica{margin:8px 0 0;font-size:14px;line-height:20px;color:var(--ink-muted);}
+.porc-dica[hidden]{display:none;}
+/* Avaliações fora do menu por enquanto (AVALIACOES_ON em js/app.js) */
+.sem-avaliacoes .tabbar button[data-area="notes"]{display:none;}

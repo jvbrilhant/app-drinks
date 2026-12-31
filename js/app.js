@@ -25,6 +25,10 @@ function showSetupWarning(){
    Cada tela e cada janela aberta ocupa uma entrada no histórico do navegador.
    O gesto de voltar fecha a de cima em vez de sair do app. Fechar pelos botões
    tira a entrada também, sem disparar outro fechamento. */
+/* Avaliações fora do menu por enquanto (pedido do João, 31/12/2026: festa e a
+   área ainda não está pronta). Nada é apagado: voltar a true traz a aba de volta. */
+const AVALIACOES_ON=false;
+const INICIO=AVALIACOES_ON?'home':'recipes';
 let popSkip=0;
 function layerNow(){return (history.state&&history.state.nd)||null;}
 function pushLayer(k){history.pushState({nd:k},'');}
@@ -42,7 +46,7 @@ window.addEventListener('popstate',()=>{
   if(isOpen('ov-rform')) return rfPickerOpen() ? closePicker(true) : closeRecipeForm(true);
   if(isOpen('ov-casa')) return closeCasaPick(true);
   if(isOpen('ov-recipe')) return closeRecipe(true);
-  if(!isOpen('s-home')) go('home',true);
+  if(!isOpen('s-'+INICIO)) go(INICIO,true);
 });
 
 async function boot(){
@@ -53,6 +57,7 @@ async function boot(){
   if(user){ document.getElementById('gate').style.display='none'; document.getElementById('hi-name').textContent=user; }
   if(!dbReady){ showSetupWarning(); }
   loadCatalog();   // as receitas carregam em paralelo; a tela delas espera se precisar
+  if(!AVALIACOES_ON){ document.body.classList.add('sem-avaliacoes'); go('recipes',true); }
   await loadEntries();
   renderFeed();
 }
@@ -117,9 +122,10 @@ async function saveEntries(entry){
 }
 
 async function go(s,semHistorico){
+  if(!AVALIACOES_ON&&['home','feed','retro'].indexOf(s)>=0) s='recipes';
   if(!semHistorico){
     const agora=layerNow();
-    if(s==='home'){ if(agora==='screen') dropLayer('screen'); }
+    if(s===INICIO){ if(agora==='screen') dropLayer('screen'); }
     else if(agora!=='screen') pushLayer('screen');
   }
   ['home','feed','retro','recipes','casa'].forEach(x=>document.getElementById('s-'+x).classList.toggle('active',x===s));
