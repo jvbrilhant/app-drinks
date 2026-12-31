@@ -629,3 +629,14 @@ input,textarea,select{font-weight:500;font-stretch:90%;}
 .chip-faz{margin-right:8px;}
 .retro-actions[hidden],#s-retro .note[hidden]{display:none;}
 #recipe .sheet-head{align-items:flex-start;}
+
+/* ---------- Geladeira: lista de compras (registro Biblioteca: card com borda line) ---------- */
+.compras{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-lg);padding:4px 16px 8px;margin-bottom:8px;}
+.compras-l{list-style:none;margin:0;padding:0;}
+.compra{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);}
+.compra-txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px;}
+.compra-nome{font-size:18px;line-height:24px;font-weight:800;font-stretch:110%;overflow-wrap:anywhere;}
+.compra-libera{font-size:14px;line-height:20px;font-weight:500;font-stretch:90%;color:var(--ink-muted);}
+.compra .btn{flex:none;}
+.compras-pe{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 16px;}
+.compras-pe .link-btn{margin-top:0;}

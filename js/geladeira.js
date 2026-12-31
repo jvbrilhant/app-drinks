@@ -133,13 +133,10 @@ function renderCasa(){
     return;
   }
   const c=casaContas(a);
-  // qual ingrediente, comprado, libera mais drinks
-  const conta={}; c.um.forEach(x=>{conta[x.falta]=(conta[x.falta]||0)+1;});
-  const top=Object.keys(conta).sort((x,y)=>conta[y]-conta[x]||byNome(ingById[x]||{nome:x},ingById[y]||{nome:y}))[0];
   let h='<div class="casa-panel"><p class="casa-k">Em casa · '+a.length+(a.length===1?' ingrediente':' ingredientes')+'</p>'+
     '<p class="casa-ings">'+esc(nomesIngs(a,8))+'</p>'+
-    (top&&conta[top]>1?'<p class="casa-dica">Com <b>'+esc(ingById[top]?ingById[top].nome:top)+'</b>, você faz mais '+conta[top]+'.</p>':'')+
     '<button class="btn btn-secondary btn-block" onclick="openCasaPick()">Mudar ingredientes</button></div>';
+  h+=listaCompras(c.um);
   if(!c.agora.length&&!c.um.length){
     h+='<div class="empty"><p>Com o que você marcou ainda não sai nenhum drink. Limão, açúcar e um destilado já abrem muitas receitas.</p>'+
       '<button class="btn btn-primary" onclick="openCasaPick()">Marcar mais ingredientes</button></div>';
@@ -151,6 +148,47 @@ function renderCasa(){
   if(c.um.length) h+='<h3 class="r-count">Falta 1 ingrediente · '+c.um.length+'</h3><div class="rlist">'+
     c.um.map(x=>recipeCard(x.r,{falta:nomeIng(x.falta),trocas:x.trocas})).join('')+'</div>';
   box.innerHTML=h;
+}
+
+/* ---------- lista de compras ----------
+   Sai do "Falta 1": cada ingrediente que falta, com quantos drinks ele libera.
+   Os que liberam mais vêm primeiro; três à vista, o resto num toque. */
+let comprasTodas=false;
+function comprasDe(um){
+  const g={};
+  um.forEach(x=>{ (g[x.falta]=g[x.falta]||[]).push(x.r.nome); });
+  return Object.keys(g).map(id=>({id,nome:nomeIng(id),drinks:g[id].sort((p,q)=>p.localeCompare(q,'pt-BR'))}))
+    .sort((p,q)=>q.drinks.length-p.drinks.length||p.nome.localeCompare(q.nome,'pt-BR'));
+}
+function juntaNomes(n,max){
+  if(n.length>max) return n.slice(0,max).join(', ')+' e mais '+(n.length-max);
+  return n.length>1?n.slice(0,-1).join(', ')+' e '+n[n.length-1]:n[0];
+}
+function listaCompras(um){
+  const l=comprasDe(um); if(!l.length) return '';
+  const vis=comprasTodas?l:l.slice(0,3);
+  return '<h3 class="r-count">Para comprar</h3><div class="compras">'+
+    '<ul class="compras-l">'+vis.map(x=>'<li class="compra">'+
+      '<div class="compra-txt"><span class="compra-nome">'+esc(x.nome)+'</span>'+
+      '<span class="compra-libera">'+(x.drinks.length===1?'Libera 1 drink: ':'Libera '+x.drinks.length+' drinks: ')+esc(juntaNomes(x.drinks,3))+'</span></div>'+
+      '<button type="button" class="btn btn-secondary btn-sm" data-id="'+esc(x.id)+'" onclick="jaTenho(this.dataset.id)" aria-label="Tenho '+esc(x.nome)+'">Tenho</button>'+
+    '</li>').join('')+'</ul>'+
+    '<div class="compras-pe">'+
+      (l.length>3?'<button type="button" class="link-btn" onclick="comprasTodas=!comprasTodas;renderCasa()">'+(comprasTodas?'Mostrar só 3':'Ver a lista toda ('+l.length+')')+'</button>':'')+
+      '<button type="button" class="link-btn" onclick="mandaCompras()">Mandar a lista</button>'+
+    '</div></div>';
+}
+/* "Tenho": comprou (ou já tinha e não marcou). Entra na geladeira e a tela recalcula. */
+function jaTenho(id){
+  const a=armario(); if(a.indexOf(id)<0) setArmario(a.concat(id));
+  showToast(nomeIng(id)+' entrou na geladeira');
+  renderCasa();
+}
+function mandaCompras(){
+  const c=casaContas(armario()), l=comprasDe(c.um);
+  if(!l.length) return;
+  const t='🛒 Para comprar\n\n'+l.map(x=>'• '+x.nome+' (libera '+x.drinks.length+': '+juntaNomes(x.drinks,3)+')').join('\n');
+  shareText(t);
 }
 
 /* ---------- marcar o que tem ----------

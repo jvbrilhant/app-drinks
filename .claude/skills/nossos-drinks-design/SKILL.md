@@ -165,6 +165,10 @@ desliga a flutuação.
 - **Seletor de ingrediente** — campo que só oferece o que existe; lista de 44 de
   altura com caixa de seleção. Criar ingrediente novo é a **última** linha, com
   rótulo explícito. Precisa **aceitar itens já marcados vindos de fora**.
+- **Lista de compras da Geladeira** — card `surface` com borda `line`, uma linha
+  por ingrediente: nome em `subtitle`, "Libera N drinks: …" em `small`
+  `ink-muted`, botão secundário pequeno "Tenho" à direita. Três à vista; o
+  resto atrás de um link. Fica entre o painel e "Você faz agora".
 - **Linha da geladeira** — igual ao card de drink, mais indicador à direita.
   Dois grupos: "Você faz agora" e "Falta 1 ingrediente", este último com o que
   falta em `negroni` abaixo do nome. O painel usa `margarita-soft`.

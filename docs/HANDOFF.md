@@ -135,6 +135,13 @@ conversa de 16/11/2026, depois que a pasta original no Mac se perdeu.
     com código cru, campos sem limite (`maxlength`; no banco ainda não),
     retrospectiva vazia com botões ativos, título longo (20 px acima de 30 letras).
   - Filtro **"Você faz"** na lista de Receitas, da comparação com o mercado.
+- **Lista de compras na Geladeira** (31/12/2026, pedido do João). Bloco "Para
+  comprar" entre o painel e "Você faz agora", no lugar da dica única. Sai do
+  "Falta 1": cada ingrediente que falta, com quantos e quais drinks libera, os
+  que liberam mais primeiro. Três à vista, "Ver a lista toda (N)" mostra o
+  resto. "Tenho" marca o ingrediente na geladeira e a tela recalcula. "Mandar a
+  lista" abre o compartilhamento do celular com o texto pronto. Não é uma lista
+  à parte: ela se refaz sozinha a partir do que está marcado.
 
 **Esperando o João:**
 0. **Rodar `docs/catalogo.sql` no Supabase** (SQL Editor → New query → colar
@@ -149,7 +156,7 @@ conversa de 16/11/2026, depois que a pasta original no Mac se perdeu.
 3. As reações (🔥 😍 👏 🤤 😬) continuam emoji. Falta dizer se viram ilustração.
 4. Confirmar no iPhone que o Instagram aparece no compartilhamento dos Stories.
 5. **Revisão de interface:** sobram os textos da parte 2 marcados ⏳ e os
-   itens 1, 2, 4 e 5 do mercado (lista de compras, "quero provar", falta 2)
+   itens 2, 4 e 5 do mercado ("quero provar", falta 2, sugestão pelas notas)
    em `docs/revisao-interface.md`.
 6. **Novos modelos de Stories.** O João não está 100% satisfeito com os quatro
    atuais. Prompt para outra IA desenhar as referências em

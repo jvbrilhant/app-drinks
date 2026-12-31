@@ -209,7 +209,7 @@ os clássicos brasileiros e diz em texto qual substituição está fazendo, cois
 que os outros só prometem.
 
 **O que mudar, mais importante primeiro:**
-1. **Lista de compras na Geladeira:** em vez de uma dica só, as três garrafas
+1. ✅ **Lista de compras na Geladeira** (feita em 31/12/2026: bloco "Para comprar", com "Tenho" e "Mandar a lista"): em vez de uma dica só, as três garrafas
    que mais liberam drinks ("Rum branco · +3", "Vodka · +2"…), com um toque
    para marcar quando comprar. É o padrão de quase todos e o próximo passo
    natural do "Falta 1".
