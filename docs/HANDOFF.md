@@ -144,8 +144,9 @@ conversa de 16/11/2026, depois que a pasta original no Mac se perdeu.
   à parte: ela se refaz sozinha a partir do que está marcado.
 
 **Esperando o João:**
-0. **Rodar `docs/catalogo.sql` no Supabase** (SQL Editor → New query → colar
-   → Run). Sem isso, criar e editar receita não salva.
+0. ~~Rodar `docs/catalogo.sql` no Supabase~~ — feito pelo João em 31/12/2026;
+   a tabela responde. O armário marcado antes disso sobe sozinho na próxima
+   vez que o app abre.
 1. **Revisar o lote 1** (`catalogo/revisao-lote-01.html`, também publicado como
    artefato "Catálogo · Lote 1"): cinco decisões que valem para o catálogo
    inteiro e doze drinks com dúvida marcada. As correções viram a régua para

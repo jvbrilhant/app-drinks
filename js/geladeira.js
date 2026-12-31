@@ -69,6 +69,10 @@ async function syncArmario(){
 function recebeArmarios(rows){   // chamado pelo mergeCatalog
   armRemoto={};
   rows.forEach(r=>{ if(r.tipo==='armario'&&r.dados&&r.dados.pessoa) armRemoto[r.dados.pessoa]=r.dados; });
+  // marcado quando a tabela ainda não existia (ou sem internet): o do aparelho é mais novo, sobe agora
+  if(!user) return;
+  const a=armario(), r=armRemoto[user];
+  if(a.length&&(!r||(r.ts||0)<(armCache.ts||0))) syncArmario();
 }
 
 /* ---------- o que falta para cada drink ---------- */
