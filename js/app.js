@@ -33,11 +33,13 @@ function swapLayer(de,para){ if(layerNow()===de) history.replaceState({nd:para},
 function isOpen(id){return document.getElementById(id).classList.contains('active');}
 window.addEventListener('popstate',()=>{
   if(popSkip){ popSkip--; return; }
-  if(isOpen('ov-discard')){ keepWizard(); pushLayer('wizard'); return; }
+  if(isOpen('ov-discard')){ keepDiscard(); pushLayer(discardCtx); return; }
   if(isOpen('ov-story')) return closeStoryPicker(true);
   if(isOpen('ov-saved')) return closeSaved(true);
   if(isOpen('ov-wizard')) return closeWizard(true);
   if(isOpen('ov-detail')) return closeDetail(true);
+  if(isOpen('ov-rform')) return rfPickerOpen() ? closePicker(true) : closeRecipeForm(true);
+  if(isOpen('ov-recipe')) return closeRecipe(true);
   if(!isOpen('s-home')) go('home',true);
 });
 
@@ -48,6 +50,7 @@ async function boot(){
   user = getP(K_USER);
   if(user){ document.getElementById('gate').style.display='none'; document.getElementById('hi-name').textContent=user; }
   if(!dbReady){ showSetupWarning(); }
+  loadCatalog();   // as receitas carregam em paralelo; a tela delas espera se precisar
   await loadEntries();
   renderFeed();
 }
@@ -117,8 +120,14 @@ async function go(s,semHistorico){
     if(s==='home'){ if(agora==='screen') dropLayer('screen'); }
     else if(agora!=='screen') pushLayer('screen');
   }
-  ['home','feed','retro'].forEach(x=>document.getElementById('s-'+x).classList.toggle('active',x===s));
+  ['home','feed','retro','recipes'].forEach(x=>document.getElementById('s-'+x).classList.toggle('active',x===s));
+  // abas do pé: Receitas acesa só na tela de receitas; o resto é da área de avaliações
+  document.querySelectorAll('.tabbar button').forEach(b=>{
+    const on=(b.dataset.area==='recipes')===(s==='recipes');
+    if(on) b.setAttribute('aria-current','page'); else b.removeAttribute('aria-current');
+  });
   window.scrollTo(0,0);
+  if(s==='recipes'){ showRecipes(); return; }
   if(s==='feed'||s==='retro'){
     // enquanto carrega, a tela diz o que está acontecendo em vez de ficar em branco
     const box=document.getElementById(s==='feed'?'feed':'retro-stats');
@@ -289,7 +298,7 @@ function pickVenue(i){
 }
 
 /* ---------- wizard ---------- */
-function openWizard(){
+function openWizard(drinkName){
   editingId=null;
   ['f-venue','f-link','f-vphoto','f-drink','f-dphoto','f-notes','f-city'].forEach(id=>document.getElementById(id).value='');
   setVish(false);
@@ -298,9 +307,11 @@ function openWizard(){
   chosenAddress='';
   document.getElementById('venue-suggests').innerHTML='';
   document.getElementById('venue-hint').textContent='Digite e espere um instante — eu procuro o endereço.';
+  if(typeof drinkName==='string') document.getElementById('f-drink').value=drinkName;   // vindo de uma receita
   renderStars(); toStep(1);
   document.getElementById('ov-wizard').classList.add('active');
-  wizardStart=wizardSnapshot(); pushLayer('wizard');
+  // aberto da ficha de uma receita, o cadastro toma o lugar dela no histórico
+  wizardStart=wizardSnapshot(); swapLayer('recipe','wizard');
 }
 /* Fechar o cadastro (X, Cancelar ou o voltar do celular) pergunta antes de jogar fora o que foi preenchido. */
 let wizardStart='';
@@ -312,22 +323,28 @@ function wizardSnapshot(){
 function closeWizard(viaBack){
   if(isOpen('ov-wizard') && wizardSnapshot()!==wizardStart){
     if(viaBack) pushLayer('wizard');   // o voltar já tirou o cadastro do histórico: devolve enquanto a pessoa decide
-    openDiscard(); return;
+    openDiscard('wizard',!!editingId); return;
   }
   hideWizard(); if(!viaBack) dropLayer('wizard');
 }
 function hideWizard(){document.getElementById('ov-wizard').classList.remove('active');}
-function openDiscard(){
-  const ed=!!editingId;
-  document.getElementById('discard-title').textContent=ed?'Sair sem salvar?':'Descartar este drink?';
+/* A mesma pergunta serve ao cadastro de avaliação (wizard) e ao de receita (rform). */
+let discardCtx='wizard';
+function openDiscard(ctx,ed){
+  discardCtx=ctx;
+  document.getElementById('discard-title').textContent=ed?'Sair sem salvar?':(ctx==='rform'?'Descartar esta receita?':'Descartar este drink?');
   document.getElementById('discard-line').textContent=ed?'As alterações que você fez vão se perder.':'O que você preencheu até aqui vai se perder.';
   document.getElementById('discard-keep').textContent=ed?'Continuar editando':'Continuar preenchendo';
   document.getElementById('discard-go').textContent=ed?'Sair sem salvar':'Descartar';
   document.getElementById('ov-discard').classList.add('active');
   document.getElementById('discard-keep').focus();
 }
-function keepWizard(){document.getElementById('ov-discard').classList.remove('active');}
-function discardWizard(){keepWizard(); hideWizard(); dropLayer('wizard');}
+function keepDiscard(){document.getElementById('ov-discard').classList.remove('active');}
+function confirmDiscard(){
+  keepDiscard();
+  if(discardCtx==='rform') hideRecipeForm(); else hideWizard();
+  dropLayer(discardCtx);
+}
 
 /* quadro de foto: mostra a imagem escolhida (ou a já salva, na edição) */
 function setPhotoPreview(inputId,src){
@@ -449,7 +466,8 @@ function closeSaved(viaBack){
   document.getElementById('ov-saved').classList.remove('active');
   hideWizard();
   if(viaBack) return;   // voltar do celular: fica na tela onde a pessoa estava
-  if(isOpen('s-feed')) dropLayer('saved'); else swapLayer('saved','screen');
+  // se a pessoa já estava fora da tela inicial, a entrada de tela existe embaixo
+  if(!isOpen('s-home')) dropLayer('saved'); else swapLayer('saved','screen');
   go('feed',true);
 }
 
@@ -1139,4 +1157,5 @@ function showToast(m){
   setTimeout(()=>t.classList.remove('show'),2300);
 }
 
-boot();
+// começa depois que todos os scripts carregaram (receitas.js vem depois deste arquivo)
+window.addEventListener('DOMContentLoaded',boot);

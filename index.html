@@ -23,6 +23,9 @@
   <symbol id="i-back" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M19 12H5M11 6l-6 6 6 6"/></symbol>
   <symbol id="i-plus" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" d="M12 5v14M5 12h14"/></symbol>
   <symbol id="i-star" viewBox="0 0 16 16"><path fill="currentColor" d="M8 1.2l2.03 4.3 4.67.6-3.43 3.24.87 4.66L8 11.7 3.86 14l.87-4.66L1.3 6.1l4.67-.6z"/></symbol>
+  <symbol id="i-tab-notas" viewBox="0 0 24 24"><path style="fill:var(--tab-fill,none)" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1.1 5.9L12 16.9l-5.3 2.8 1.1-5.9-4.3-4.1 5.9-.8z"/></symbol>
+  <symbol id="i-tab-receitas" viewBox="0 0 24 24"><path style="fill:var(--tab-fill,none)" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M12 6.5C10 5 7 4.5 4 5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V5c-3-.5-6 0-8 1.5zM12 6.5v13"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM20 20l-4.8-4.8"/></symbol>
   <symbol id="i-instagram" viewBox="0 0 24 24"><path fill="currentColor" d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></symbol>
 </svg>
 
@@ -52,10 +55,10 @@
     <div class="home-actions">
       <button class="btn btn-primary btn-block" onclick="openWizard()">Adicionar drink</button>
       <button class="btn btn-secondary btn-block" onclick="go('feed')">Ver os avaliados</button>
-      <button class="btn btn-ghost btn-block" onclick="go('retro')">Retrospectiva do ano</button>
     </div>
 
-    <div class="home-foot">Não é você? <button onclick="openGate()">Trocar de pessoa</button></div>
+    <!-- a retrospectiva é de uso anual: link discreto no rodapé, não botão do mesmo peso -->
+    <div class="home-foot"><button onclick="go('retro')">Retrospectiva do ano</button><span aria-hidden="true"> · </span>Não é você? <button onclick="openGate()">Trocar de pessoa</button></div>
   </div>
 </div>
 
@@ -89,6 +92,28 @@
     <p class="note">O WhatsApp abre com o texto já escrito — você confere e toca em enviar. As fotos não vão no texto; elas ficam no PDF.</p>
   </div>
 </div>
+
+<!-- RECEITAS -->
+<div class="screen" id="s-recipes">
+  <div class="wrap lib">
+    <div class="topbar"><span class="tb-gap"></span><h2>Receitas</h2><span class="tb-gap"></span></div>
+    <label class="rsearch">
+      <svg aria-hidden="true"><use href="#i-search"/></svg>
+      <input type="search" id="r-q" placeholder="Drink ou ingrediente" aria-label="Buscar receita por drink ou ingrediente" enterkeyhint="search" autocomplete="off" oninput="renderRecipes()">
+    </label>
+    <div class="chips" id="r-flavors" role="group" aria-label="Sabor"></div>
+    <p class="order-lbl" id="r-cx-lbl">Complexidade</p>
+    <div class="seg" id="r-cx" role="radiogroup" aria-labelledby="r-cx-lbl"></div>
+    <div id="recipes"></div>
+    <button class="fab" onclick="openRecipeForm()" aria-label="Nova receita"><svg aria-hidden="true"><use href="#i-plus"/></svg></button>
+  </div>
+</div>
+
+<!-- ABAS: as duas áreas do app -->
+<nav class="tabbar" aria-label="Áreas do app">
+  <button type="button" data-area="notes" aria-current="page" onclick="go('home')"><svg aria-hidden="true"><use href="#i-tab-notas"/></svg>Avaliações</button>
+  <button type="button" data-area="recipes" onclick="go('recipes')"><svg aria-hidden="true"><use href="#i-tab-receitas"/></svg>Receitas</button>
+</nav>
 
 <!-- WIZARD -->
 <div class="overlay" id="ov-wizard">
@@ -180,16 +205,6 @@
   </div>
 </div>
 
-<!-- DESCARTAR: confirma antes de fechar um cadastro preenchido -->
-<div class="overlay" id="ov-discard" role="alertdialog" aria-modal="true" aria-labelledby="discard-title" aria-describedby="discard-line">
-  <div class="sheet" style="text-align:center;">
-    <h2 id="discard-title" style="margin-bottom:8px;">Descartar este drink?</h2>
-    <p id="discard-line" style="color:var(--ink-muted);font-size:16px;line-height:24px;margin:0 0 20px;"></p>
-    <button class="btn btn-primary btn-block" id="discard-keep" onclick="keepWizard()">Continuar preenchendo</button>
-    <button class="btn btn-ghost btn-block" id="discard-go" style="margin-top:12px;" onclick="discardWizard()">Descartar</button>
-  </div>
-</div>
-
 <!-- SAVED -->
 <div class="overlay" id="ov-saved">
   <div class="sheet" style="text-align:center;">
@@ -216,8 +231,98 @@
 <!-- DETAIL -->
 <div class="overlay" id="ov-detail"><div class="sheet" id="detail"></div></div>
 
+<!-- RECEITA: a ficha -->
+<div class="overlay" id="ov-recipe" role="dialog" aria-modal="true" aria-labelledby="recipe-title"><div class="sheet" id="recipe"></div></div>
+
+<!-- RECEITA: cadastrar e editar. Três vistas na mesma folha: busca, formulário e escolha de ingrediente -->
+<div class="overlay" id="ov-rform" role="dialog" aria-modal="true" aria-labelledby="rf-title">
+  <div class="sheet">
+    <!-- 1. o cadastro começa pela busca, para não duplicar drink -->
+    <div id="rf-find">
+      <div class="sheet-head"><h2 id="rf-title">Nova receita</h2><button class="x" onclick="closeRecipeForm()" aria-label="Fechar"><svg aria-hidden="true"><use href="#i-close"/></svg></button></div>
+      <div class="field">
+        <label for="rf-find-q">Qual é o drink?</label>
+        <input type="text" id="rf-find-q" placeholder="Ex.: Negroni" autocomplete="off" enterkeyhint="next" oninput="renderFind()">
+        <div class="hint">Antes de cadastrar, eu confiro se ele já está nas receitas.</div>
+      </div>
+      <div id="rf-find-list"></div>
+    </div>
+
+    <!-- 2. o formulário -->
+    <div id="rf-form" hidden>
+      <div class="sheet-head"><h2 id="rf-form-title">Nova receita</h2><button class="x" onclick="closeRecipeForm()" aria-label="Fechar"><svg aria-hidden="true"><use href="#i-close"/></svg></button></div>
+      <div class="field"><label for="rf-nome">Nome</label><input type="text" id="rf-nome" autocomplete="off"></div>
+
+      <div class="field">
+        <span class="lbl" id="rf-ings-lbl">Ingredientes</span>
+        <div id="rf-ings" aria-labelledby="rf-ings-lbl"></div>
+        <button type="button" class="btn btn-secondary btn-block" onclick="openPicker()">Adicionar ingrediente</button>
+      </div>
+
+      <div class="field"><label for="rf-preparo">Preparo</label><textarea id="rf-preparo" placeholder="Num copo baixo com gelo, coloque… Mexa…"></textarea></div>
+      <div class="field"><label for="rf-copo">Copo</label><input type="text" id="rf-copo" list="rf-copos" autocomplete="off" placeholder="Ex.: Copo baixo (old fashioned)"><datalist id="rf-copos"></datalist></div>
+      <div class="field"><label for="rf-guarn">Guarnição</label><input type="text" id="rf-guarn" autocomplete="off" placeholder="Ex.: Casca de laranja"></div>
+
+      <h3 class="rf-sec">Classificação</h3>
+      <p class="rf-sec-hint">É o que faz o drink aparecer nos filtros.</p>
+      <div class="field"><span class="lbl" id="rf-s1-lbl">Sabor principal</span><div class="chips wrap-ok" id="rf-s1" role="radiogroup" aria-labelledby="rf-s1-lbl"></div></div>
+      <div class="field"><span class="lbl" id="rf-s2-lbl">Sabor secundário <i>(opcional)</i></span><div class="chips wrap-ok" id="rf-s2" role="radiogroup" aria-labelledby="rf-s2-lbl"></div></div>
+      <div class="field"><span class="lbl" id="rf-cx-lbl">Complexidade</span><div class="seg" id="rf-cx" role="radiogroup" aria-labelledby="rf-cx-lbl"></div><div class="hint" id="rf-cx-hint"></div></div>
+      <div class="field"><span class="lbl" id="rf-doc-lbl">Doçura</span><div class="seg" id="rf-doc" role="radiogroup" aria-labelledby="rf-doc-lbl"></div></div>
+      <div class="field"><span class="lbl" id="rf-tec-lbl">Técnica <i>(uma ou mais)</i></span><div class="chips wrap-ok" id="rf-tec" role="group" aria-labelledby="rf-tec-lbl"></div></div>
+      <div class="field"><span class="lbl" id="rf-dest-lbl">Destilado base</span><div class="chips wrap-ok" id="rf-dest" role="radiogroup" aria-labelledby="rf-dest-lbl"></div></div>
+      <div class="field">
+        <label for="rf-alc">Álcool</label>
+        <select id="rf-alc" onchange="rfAlcool(this.value)"></select>
+        <div class="hint" id="rf-alc-hint"></div>
+      </div>
+      <div class="field"><label for="rf-tempo">Tempo de preparo, em minutos</label><input type="text" id="rf-tempo" inputmode="numeric" autocomplete="off" placeholder="3"></div>
+
+      <h3 class="rf-sec">Mais</h3>
+      <div class="field"><label for="rf-var">É variação de outro drink?</label><select id="rf-var"></select></div>
+      <div class="field"><label for="rf-obs">Observações</label><textarea id="rf-obs" placeholder="História, versões, dicas"></textarea></div>
+      <div class="field">
+        <label for="rf-foto">Foto</label>
+        <label class="photo-drop" id="pd-rfoto">
+          <input type="file" accept="image/*" id="rf-foto" onchange="previewPhoto(this)">
+          <span class="ph-empty"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Toque para adicionar uma foto</span>
+          <img alt=""><span class="swap">Trocar foto</span>
+        </label>
+      </div>
+
+      <div class="sheet-actions">
+        <p class="rf-err" id="rf-err" role="alert" hidden></p>
+        <button class="btn btn-ghost" onclick="closeRecipeForm()">Cancelar</button>
+        <button class="btn btn-primary btn-block" id="rf-save" onclick="saveRecipe()">Salvar receita</button>
+      </div>
+    </div>
+
+    <!-- 3. escolher ingredientes: só o que existe na lista -->
+    <div id="rf-pick" hidden>
+      <div class="sheet-head"><button class="back" onclick="closePicker()" aria-label="Voltar ao formulário"><svg aria-hidden="true"><use href="#i-back"/></svg></button><h2 class="pick-title">Ingredientes</h2><span class="tb-gap"></span></div>
+      <label class="rsearch">
+        <svg aria-hidden="true"><use href="#i-search"/></svg>
+        <input type="search" id="pick-q" placeholder="Buscar ingrediente" aria-label="Buscar ingrediente" autocomplete="off" enterkeyhint="search" oninput="renderPicker()">
+      </label>
+      <div id="pick-list" class="pick-list"></div>
+      <div class="sheet-actions"><button class="btn btn-primary btn-block" id="pick-done" onclick="pickerDone()">Pronto</button></div>
+    </div>
+  </div>
+</div>
+
+<!-- DESCARTAR: confirma antes de fechar um cadastro preenchido -->
+<div class="overlay" id="ov-discard" role="alertdialog" aria-modal="true" aria-labelledby="discard-title" aria-describedby="discard-line">
+  <div class="sheet" style="text-align:center;">
+    <h2 id="discard-title" style="margin-bottom:8px;">Descartar este drink?</h2>
+    <p id="discard-line" style="color:var(--ink-muted);font-size:16px;line-height:24px;margin:0 0 20px;"></p>
+    <button class="btn btn-primary btn-block" id="discard-keep" onclick="keepDiscard()">Continuar preenchendo</button>
+    <button class="btn btn-ghost btn-block" id="discard-go" style="margin-top:12px;" onclick="confirmDiscard()">Descartar</button>
+  </div>
+</div>
+
 <div class="toast" id="toast"></div>
 
 <script src="js/app.js"></script>
+<script src="js/receitas.js"></script>
 </body>
 </html>

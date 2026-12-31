@@ -50,7 +50,30 @@ conversa de 16/11/2026, depois que a pasta original no Mac se perdeu.
   cores antigas, aviso técnico quando as bibliotecas não carregam, rótulos das
   estrelas encostando nelas em telas de 320 px.
 
+- **Duas áreas, Avaliações e Receitas** (31/12/2026, pedido do João):
+  - Abas fixas no pé da tela (escolha do João, em vez dos cards na home).
+    Avaliações é a home de antes; a retrospectiva virou link no rodapé dela.
+  - Receitas (`js/receitas.js`): lista com busca por drink ou ingrediente
+    (apelidos incluídos), chips de sabor e seletor de complexidade; ficha com
+    ingredientes, preparo, copo, guarnição, medidores de complexidade, doçura e
+    álcool, e as notas que o grupo já deu para aquele drink (pelo nome).
+    "Avaliar este drink" abre o cadastro de avaliação com o nome preenchido.
+  - Começa com as 20 do lote 1 (escolha do João: já, sem esperar a revisão).
+  - Criar e editar já nesta versão: o cadastro começa pela busca ("É um
+    destes?"); ingrediente só da lista, criar novo é a última linha; sabor
+    principal, complexidade, doçura, técnica e destilado obrigatórios; álcool
+    calculado no app com a mesma regra do `catalogo/alcool.py` (conferido nos
+    20), com ajuste à mão. Variação de outro drink, observações e foto
+    opcionais. Selo "Do grupo", quem criou e quem editou por último.
+  - Não existe excluir: fundador arquiva (dois toques); arquivadas ficam num
+    link no fim da lista. Botão "Exportar todas as receitas" (JSON).
+  - Banco: tabela nova `catalogo` (SQL em `docs/catalogo.sql`). Sem ela, a
+    lista funciona com as 20 do arquivo e salvar avisa que falta a tabela.
+  - O `boot()` agora roda no `DOMContentLoaded`, depois de todos os scripts.
+
 **Esperando o João:**
+0. **Rodar `docs/catalogo.sql` no Supabase** (SQL Editor → New query → colar
+   → Run). Sem isso, criar e editar receita não salva.
 1. **Revisar o lote 1** (`catalogo/revisao-lote-01.html`, também publicado como
    artefato "Catálogo · Lote 1"): cinco decisões que valem para o catálogo
    inteiro e doze drinks com dúvida marcada. As correções viram a régua para

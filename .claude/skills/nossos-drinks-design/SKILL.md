@@ -174,9 +174,14 @@ Dar o mesmo peso aos dois faz a tela pedir duas decisões quando só uma importa
 
 ## Home
 
-Passa de três botões a quatro áreas. Ilustração e saudação no topo; abaixo, as
-quatro áreas em cards de mesmo peso, avaliações primeiro. A retrospectiva deixa
-de ser botão de mesmo nível e vira link discreto no rodapé: é de uso anual.
+**Decidido em 31/12/2026:** as áreas ficam em **abas fixas no pé da tela**
+(Avaliações primeiro, depois Receitas), não em cards na home. A aba aberta tem
+o rótulo em `action` e o ícone preenchido em `mint`, para a cor não carregar o
+sentido sozinha. Geladeira e Aleatório, quando vierem, entram como abas novas
+(até cinco). A home é a tela de Avaliações: ilustração, saudação, "Adicionar
+drink" e "Ver os avaliados". A retrospectiva é link discreto no rodapé: é de
+uso anual. A ilustração cede altura em tela baixa para os botões caberem sem
+rolar acima das abas.
 
 ## Regras que não podem ser quebradas
 
