@@ -39,6 +39,7 @@ window.addEventListener('popstate',()=>{
   if(isOpen('ov-wizard')) return closeWizard(true);
   if(isOpen('ov-detail')) return closeDetail(true);
   if(isOpen('ov-rform')) return rfPickerOpen() ? closePicker(true) : closeRecipeForm(true);
+  if(isOpen('ov-casa')) return closeCasaPick(true);
   if(isOpen('ov-recipe')) return closeRecipe(true);
   if(!isOpen('s-home')) go('home',true);
 });
@@ -120,14 +121,16 @@ async function go(s,semHistorico){
     if(s==='home'){ if(agora==='screen') dropLayer('screen'); }
     else if(agora!=='screen') pushLayer('screen');
   }
-  ['home','feed','retro','recipes'].forEach(x=>document.getElementById('s-'+x).classList.toggle('active',x===s));
-  // abas do pé: Receitas acesa só na tela de receitas; o resto é da área de avaliações
+  ['home','feed','retro','recipes','casa'].forEach(x=>document.getElementById('s-'+x).classList.toggle('active',x===s));
+  // abas do pé: Receitas e Geladeira têm uma tela cada; o resto é da área de avaliações
+  const area={recipes:'recipes',casa:'casa'}[s]||'notes';
   document.querySelectorAll('.tabbar button').forEach(b=>{
-    const on=(b.dataset.area==='recipes')===(s==='recipes');
+    const on=b.dataset.area===area;
     if(on) b.setAttribute('aria-current','page'); else b.removeAttribute('aria-current');
   });
   window.scrollTo(0,0);
   if(s==='recipes'){ showRecipes(); return; }
+  if(s==='casa'){ showCasa(); return; }
   if(s==='feed'||s==='retro'){
     // enquanto carrega, a tela diz o que está acontecendo em vez de ficar em branco
     const box=document.getElementById(s==='feed'?'feed':'retro-stats');

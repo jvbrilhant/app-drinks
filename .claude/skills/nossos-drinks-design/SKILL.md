@@ -157,6 +157,8 @@ desliga a flutuação.
 - **Linha da geladeira** — igual ao card de drink, mais indicador à direita.
   Dois grupos: "Você faz agora" e "Falta 1 ingrediente", este último com o que
   falta em `negroni` abaixo do nome. O painel usa `margarita-soft`.
+  (Na paleta menta atual: o que falta em `action`, painel em `surface-2`, e o
+  selo "Você faz" em `mint` nos cards da lista de Receitas.)
 - **Sorteio** — o momento do Aleatório usa `butter`.
 - **Selo do grupo** — pílula `caption`, fundo `negroni-soft`, texto `ink`.
 - **Medidor de escala** — complexidade, doçura e álcool: traços de 24×4,
@@ -177,8 +179,8 @@ Dar o mesmo peso aos dois faz a tela pedir duas decisões quando só uma importa
 **Decidido em 31/12/2026:** as áreas ficam em **abas fixas no pé da tela**
 (Avaliações primeiro, depois Receitas), não em cards na home. A aba aberta tem
 o rótulo em `action` e o ícone preenchido em `mint`, para a cor não carregar o
-sentido sozinha. Geladeira e Aleatório, quando vierem, entram como abas novas
-(até cinco). A home é a tela de Avaliações: ilustração, saudação, "Adicionar
+sentido sozinha. A Geladeira entrou como terceira aba em 31/12/2026; o
+Aleatório, quando vier, entra como aba nova (até cinco). A home é a tela de Avaliações: ilustração, saudação, "Adicionar
 drink" e "Ver os avaliados". A retrospectiva é link discreto no rodapé: é de
 uso anual. A ilustração cede altura em tela baixa para os botões caberem sem
 rolar acima das abas.

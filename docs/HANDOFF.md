@@ -93,6 +93,23 @@ conversa de 16/11/2026, depois que a pasta original no Mac se perdeu.
   - Gerado por script; os dados ficam em `catalogo/drinks-lote-02.json`, e o
     app lê a lista `LOTES` em `js/receitas.js`.
 
+- **Geladeira, terceira aba** (31/12/2026, pedido do João: "escolher os
+  ingredientes que eu tenho e ele me dá a lista de drinks"). `js/geladeira.js`.
+  - A pessoa marca o que tem (só ingredientes que aparecem em alguma receita,
+    agrupados por tipo, com busca por apelido). A tela mostra "Você faz agora"
+    e "Falta 1 ingrediente", com o que falta em destaque no card, e a dica de
+    qual ingrediente comprado libera mais drinks.
+  - Regras do que conta: água sempre; açúcar vale pelo xarope simples;
+    ingrediente opcional não conta; alternativa (bourbon ou rye) basta uma.
+  - É o armário de cada pessoa: fica no aparelho e, com a tabela `catalogo`
+    criada, também no banco (linha `armario:<pessoa>`), para valer em outro
+    aparelho. Sem a tabela, funciona só no aparelho, sem aviso.
+  - A lista de Receitas marca "Você faz" nos drinks que a pessoa já consegue
+    fazer.
+  - A folha de marcar aceita lista pré-marcada vinda de fora
+    (`openCasaPick(lista)`): é o encaixe para a foto da geladeira, que segue
+    fora (seção 10).
+
 **Esperando o João:**
 0. **Rodar `docs/catalogo.sql` no Supabase** (SQL Editor → New query → colar
    → Run). Sem isso, criar e editar receita não salva.
@@ -427,7 +444,7 @@ pior que nome em inglês.
 
 ---
 
-## 10. Pendente: Geladeira
+## 10. Geladeira (seleção manual feita em 31/12/2026; foto pendente)
 
 Ordem de construção: **seleção manual primeiro, foto depois.**
 

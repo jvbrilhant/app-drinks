@@ -83,6 +83,7 @@ function mergeCatalog(rows){
     if(r.tipo==='ingrediente') ings[d.id]=d;
     else if(r.tipo==='drink') drinks[d.id]=d;
   });
+  recebeArmarios(rows);   // o armário de cada pessoa, para a geladeira (geladeira.js)
   ingById=ings; ingList=Object.values(ings).sort(byNome); recipes=Object.values(drinks);
 }
 async function upsertCat(tipo,obj){
@@ -200,13 +201,16 @@ function renderRFilters(){
 function setRFilter(k,v){rFilter[k]=v;renderRFilters();renderRecipes();}
 function clearRFilters(){rFilter={sabor:'',cx:''};renderRFilters();renderRecipes();}
 function toggleArchived(){showArchived=!showArchived;renderRecipes();}
-function recipeCard(r){
-  const m=mediaGrupo(notasDoGrupo(r));
+/* falta: na geladeira, o ingrediente que falta, em destaque abaixo do nome.
+   semSelo: no grupo "Você faz agora" da geladeira o selo "Você faz" seria repetição. */
+function recipeCard(r,falta,semSelo){
+  const m=mediaGrupo(notasDoGrupo(r)), faz=!falta&&!semSelo&&!r.arquivado&&voceFaz(r);
   const thumb=r.foto?'<img class="rthumb" src="'+esc(r.foto)+'" alt="" loading="lazy">'
     :'<span class="rthumb ph" aria-hidden="true">'+esc(initialOf(r.nome))+'</span>';
   return '<button type="button" class="rcard" data-id="'+esc(r.id)+'" onclick="openRecipe(this.dataset.id)">'+thumb+
-    '<span class="rbody"><span class="rname">'+esc(r.nome)+'</span><span class="rmeta">'+esc(metaLine(r))+'</span>'+
-    (r.origem==='app'||r.arquivado?'<span class="selos">'+(r.origem==='app'?'<span class="selo">Do grupo</span>':'')+
+    '<span class="rbody"><span class="rname">'+esc(r.nome)+'</span>'+
+    (falta?'<span class="rfalta">Falta: '+esc(falta)+'</span>':'')+'<span class="rmeta">'+esc(metaLine(r))+'</span>'+
+    (r.origem==='app'||r.arquivado||faz?'<span class="selos">'+(faz?'<span class="selo casa">Você faz</span>':'')+(r.origem==='app'?'<span class="selo">Do grupo</span>':'')+
       (r.arquivado?'<span class="selo arq">Arquivada</span>':'')+'</span>':'')+'</span>'+
     // sem nota, não mostra nada: "sem avaliação" em toda linha polui a lista
     (m!=null?'<span class="rscore"><span class="sr-only">Nota do grupo </span>'+STAR+fmt1(m)+'</span>':'')+
@@ -227,18 +231,19 @@ function renderRecipes(){
     (!rFilter.cx||r.complexidade===rFilter.cx)).sort(byNome);
   const filtrando=!!(q||rFilter.sabor||rFilter.cx);
   let h='<p class="r-count" role="status">'+(filtrando?list.length+' de '+ativos.length:ativos.length)+' receitas</p>';
-  if(list.length) h+='<div class="rlist">'+list.map(recipeCard).join('')+'</div>';
+  if(list.length) h+='<div class="rlist">'+list.map(r=>recipeCard(r)).join('')+'</div>';
   else if(q&&porTexto.length) h+='<div class="empty"><p>Com esses filtros nenhuma aparece. Tire os filtros para ver '+
     (porTexto.length===1?'a receita que achei':'as '+porTexto.length+' que achei')+'.</p><button class="btn btn-primary" onclick="clearRFilters()">Limpar filtros</button></div>';
   else if(raw) h+='<div class="empty"><p>“'+esc(raw)+'” ainda não está nas receitas. Cadastre e ele fica para todo mundo.</p>'+
     '<button class="btn btn-primary" onclick="openRecipeForm(document.getElementById(\'r-q\').value.trim())">Cadastrar “'+esc(raw)+'”</button></div>';
   else h+='<div class="empty"><p>Tire um dos filtros para ver mais receitas.</p><button class="btn btn-primary" onclick="clearRFilters()">Limpar filtros</button></div>';
   const arq=recipes.filter(r=>r.arquivado);
-  if(showArchived&&arq.length) h+='<p class="r-count">Arquivadas</p><div class="rlist">'+arq.sort(byNome).map(recipeCard).join('')+'</div>';
+  if(showArchived&&arq.length) h+='<p class="r-count">Arquivadas</p><div class="rlist">'+arq.sort(byNome).map(r=>recipeCard(r)).join('')+'</div>';
   h+='<div class="r-foot">'+
     (arq.length?'<button class="link-btn" onclick="toggleArchived()">'+(showArchived?'Esconder as arquivadas':'Ver as arquivadas ('+arq.length+')')+'</button>':'')+
     '<button class="link-btn" onclick="exportCatalog()">Exportar todas as receitas</button></div>';
   box.innerHTML=h;
+  if(isOpen('s-casa')) renderCasa();   // receita salva ou arquivada muda o que dá para fazer
 }
 /* Com o catálogo editável, o acervo não é mais reimportável: o arquivo é a cópia de segurança. */
 function exportCatalog(){
@@ -297,7 +302,7 @@ function renderRecipeSheet(r){
       meter('Complexidade',r.complexidade,COMPLEX)+meter('Doçura',r.docura,DOCURAS)+meter('Álcool',r.alcool,['leve','médio','forte'])+
     '</section>'+
     (r.observacoes?'<div class="quote r-obs">'+esc(r.observacoes)+'</div>':'')+
-    (variacoes.length?'<section class="r-sec"><h3>'+(variacoes.length===1?'1 variação':variacoes.length+' variações')+'</h3><div class="rlist">'+variacoes.map(recipeCard).join('')+'</div></section>':'')+
+    (variacoes.length?'<section class="r-sec"><h3>'+(variacoes.length===1?'1 variação':variacoes.length+' variações')+'</h3><div class="rlist">'+variacoes.map(r=>recipeCard(r)).join('')+'</div></section>':'')+
     (credito.length?'<p class="r-credit">'+credito.join(' · ')+'</p>':'')+
     '<div class="r-actions">'+
       (r.arquivado?'':'<button class="btn btn-primary btn-block" onclick="rateFromRecipe()">Avaliar este drink</button>')+
@@ -388,7 +393,7 @@ function renderFind(){
   if(!q){ box.innerHTML=''; return; }
   const achados=recipes.filter(r=>norm(r.nome).indexOf(q)>=0)
     .sort((a,b)=>(norm(b.nome).indexOf(q)===0)-(norm(a.nome).indexOf(q)===0)||byNome(a,b)).slice(0,6);
-  box.innerHTML=(achados.length?'<p class="r-count">É um destes?</p><div class="rlist">'+achados.map(recipeCard).join('')+'</div>':'')+
+  box.innerHTML=(achados.length?'<p class="r-count">É um destes?</p><div class="rlist">'+achados.map(r=>recipeCard(r)).join('')+'</div>':'')+
     '<button class="btn btn-primary btn-block find-go" onclick="rfToForm(document.getElementById(\'rf-find-q\').value.trim())">'+
     (achados.length?'É outro: cadastrar “'+esc(raw)+'”':'Cadastrar “'+esc(raw)+'”')+'</button>';
 }

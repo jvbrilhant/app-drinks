@@ -1,0 +1,194 @@
+/* ==========================================================
+   GELADEIRA — a terceira área: "o que dá para fazer com o que tenho em casa".
+   Script clássico, funções globais (os onclick do index.html chamam por elas).
+   Usa de receitas.js: recipes, ingById, ingList, loadCatalog, catState,
+   catTableMissing, recipeCard, norm, cap, byNome, matchIng, CATEGORIAS_ING.
+   Usa de app.js: db, dbReady, user, esc, slug, showToast, pushLayer, dropLayer, isOpen.
+
+   O que cada pessoa marca é o armário dela: fica no aparelho e, com a tabela
+   "catalogo" criada, também no banco (linha tipo "armario"), para valer no
+   celular e no computador. O mesmo drink pode estar disponível para o LG e
+   não para o Rene, e essa é a resposta certa.
+
+   A tela de marcar nasce aceitando uma lista pré-marcada vinda de fora
+   (openCasaPick(lista)): quando a foto da geladeira existir, ela só pré-marca
+   e a pessoa confirma antes de ver qualquer sugestão.
+   ========================================================== */
+
+const K_ARM='nossosdrinks-armario:';
+const SEMPRE=['agua'];                    // ninguém precisa marcar água
+const VALE_POR={'xarope-simples':['acucar']};   // com açúcar e água, o xarope sai na hora
+
+let armCache=null, armRemoto={}, casaSel=null;
+
+/* ---------- o armário de quem está usando ---------- */
+function armario(){
+  if(!user) return [];
+  if(!armCache||armCache.pessoa!==user){
+    let c=null;
+    try{ c=JSON.parse(localStorage.getItem(K_ARM+user)); }catch(e){}
+    armCache=(c&&Array.isArray(c.ings))?c:{pessoa:user,ings:[],ts:0};
+    armCache.pessoa=user;
+  }
+  // o banco vale quando é mais novo: marcou no computador, aparece no celular
+  const r=armRemoto[user];
+  if(r&&Array.isArray(r.ings)&&(r.ts||0)>(armCache.ts||0)){ armCache={pessoa:user,ings:r.ings.slice(),ts:r.ts}; guardaLocal(); }
+  return armCache.ings;
+}
+function guardaLocal(){ try{ localStorage.setItem(K_ARM+user,JSON.stringify(armCache)); }catch(e){} }
+function setArmario(ings){
+  armCache={pessoa:user,ings:ings.slice(),ts:Date.now()};
+  armRemoto[user]=null;
+  guardaLocal(); syncArmario();
+}
+/* grava no banco em silêncio: sem a tabela ou sem internet, fica só neste aparelho */
+async function syncArmario(){
+  if(!dbReady||!user||catTableMissing) return;
+  const c=armCache;
+  try{
+    const {error}=await db.from('catalogo').upsert({id:'armario:'+slug(user),tipo:'armario',
+      dados:{id:slug(user),pessoa:user,ings:c.ings,ts:c.ts},autor:user,ts:c.ts});
+    if(error) console.warn(error);
+  }catch(e){ console.warn(e); }
+}
+function recebeArmarios(rows){   // chamado pelo mergeCatalog
+  armRemoto={};
+  rows.forEach(r=>{ if(r.tipo==='armario'&&r.dados&&r.dados.pessoa) armRemoto[r.dados.pessoa]=r.dados; });
+}
+
+/* ---------- o que falta para cada drink ---------- */
+function temIng(id,set){ return set.has(id)||SEMPRE.indexOf(id)>=0||(VALE_POR[id]||[]).some(x=>set.has(x)); }
+function faltando(r,set){
+  const f=[];
+  (r.ingredientes||[]).forEach(l=>{
+    if(l.opcional) return;
+    if(temIng(l.ing,set)||(l.alt||[]).some(a=>temIng(a,set))) return;
+    if(f.indexOf(l.ing)<0) f.push(l.ing);
+  });
+  return f;
+}
+function casaContas(lista){
+  const set=new Set(lista||armario()), agora=[], um=[];
+  recipes.filter(r=>!r.arquivado).forEach(r=>{
+    const f=faltando(r,set);
+    if(!f.length) agora.push(r); else if(f.length===1) um.push({r:r,falta:f[0]});
+  });
+  return {agora:agora.sort(byNome), um:um.sort((a,b)=>byNome(a.r,b.r))};
+}
+/* para a lista de receitas: "você faz" no card, sem entrar na geladeira */
+function voceFaz(r){
+  const a=armario(); if(!a.length) return false;
+  return !faltando(r,new Set(a)).length;
+}
+
+/* ---------- a tela ---------- */
+async function showCasa(){
+  const box=document.getElementById('casa');
+  if(catState!=='ok'){
+    box.innerHTML='<p class="loading" role="status">Carregando as receitas…</p>';
+    await loadCatalog();
+  }
+  renderCasa();
+}
+function nomesIngs(ids,max){
+  const n=ids.map(id=>(ingById[id]&&ingById[id].nome)||id).sort((a,b)=>a.localeCompare(b,'pt-BR'));
+  if(n.length<=max) return n.length>1?n.slice(0,-1).join(', ')+' e '+n[n.length-1]:n[0];
+  return n.slice(0,max).join(', ')+' e mais '+(n.length-max);
+}
+function renderCasa(){
+  const box=document.getElementById('casa'); if(!box) return;
+  if(catState==='error'){
+    box.innerHTML='<div class="empty" role="alert"><p>'+falhaRede('Não consegui carregar as receitas.')+'</p>'+
+      '<button class="btn btn-primary" onclick="retryCatalog()">Tentar de novo</button></div>';
+    return;
+  }
+  if(catState!=='ok') return;
+  const a=armario();
+  if(!a.length){
+    box.innerHTML='<div class="empty casa-empty"><p>Marque o que você tem em casa e eu mostro os drinks que dá para fazer agora, e os que estão a um ingrediente de distância.</p>'+
+      '<button class="btn btn-primary" onclick="openCasaPick()">Marcar ingredientes</button></div>';
+    return;
+  }
+  const c=casaContas(a);
+  // qual ingrediente, comprado, libera mais drinks
+  const conta={}; c.um.forEach(x=>{conta[x.falta]=(conta[x.falta]||0)+1;});
+  const top=Object.keys(conta).sort((x,y)=>conta[y]-conta[x]||byNome(ingById[x]||{nome:x},ingById[y]||{nome:y}))[0];
+  let h='<div class="casa-panel"><p class="casa-k">Em casa · '+a.length+(a.length===1?' ingrediente':' ingredientes')+'</p>'+
+    '<p class="casa-ings">'+esc(nomesIngs(a,8))+'</p>'+
+    (top&&conta[top]>1?'<p class="casa-dica">Com <b>'+esc(ingById[top]?ingById[top].nome:top)+'</b>, você faz mais '+conta[top]+'.</p>':'')+
+    '<button class="btn btn-secondary btn-block" onclick="openCasaPick()">Mudar ingredientes</button></div>';
+  if(!c.agora.length&&!c.um.length){
+    h+='<div class="empty"><p>Com o que você marcou ainda não sai nenhum drink. Limão, açúcar e um destilado já abrem muitas receitas.</p>'+
+      '<button class="btn btn-primary" onclick="openCasaPick()">Marcar mais ingredientes</button></div>';
+    box.innerHTML=h; return;
+  }
+  h+='<h3 class="r-count" role="status">Você faz agora · '+c.agora.length+'</h3>';
+  h+=c.agora.length?'<div class="rlist">'+c.agora.map(r=>recipeCard(r,null,true)).join('')+'</div>'
+    :'<p class="casa-nada">Nenhum ainda com tudo o que você marcou. Veja abaixo os que estão quase.</p>';
+  if(c.um.length) h+='<h3 class="r-count">Falta 1 ingrediente · '+c.um.length+'</h3><div class="rlist">'+
+    c.um.map(x=>recipeCard(x.r,ingById[x.falta]?ingById[x.falta].nome:x.falta)).join('')+'</div>';
+  box.innerHTML=h;
+}
+
+/* ---------- marcar o que tem ----------
+   lista: ingredientes pré-marcados vindos de fora (a foto, quando existir).
+   Somam ao que a pessoa já tinha; nada é decidido sem ela confirmar. */
+function openCasaPick(lista){
+  casaSel=armario().slice();
+  (lista||[]).forEach(id=>{ if(ingById[id]&&casaSel.indexOf(id)<0) casaSel.push(id); });
+  document.getElementById('casa-q').value='';
+  document.getElementById('ov-casa').classList.add('active');
+  const clr=document.getElementById('casa-clear'); delete clr.dataset.armed; clr.textContent='Limpar';
+  renderCasaPick(); pushLayer('casa');
+}
+/* fechar sempre guarda: é uma lista de preferência, não um cadastro */
+function closeCasaPick(viaBack){
+  if(!casaSel) return;
+  setArmario(casaSel); casaSel=null;
+  document.getElementById('ov-casa').classList.remove('active');
+  if(!viaBack) dropLayer('casa');
+  if(isOpen('s-casa')) renderCasa();
+  if(isOpen('s-recipes')) renderRecipes();
+}
+function casaDone(){ closeCasaPick(); window.scrollTo(0,0); }
+function casaToggle(id,on){
+  const i=casaSel.indexOf(id);
+  if(on&&i<0) casaSel.push(id); if(!on&&i>=0) casaSel.splice(i,1);
+  updateCasaDone();
+}
+/* limpar apaga tudo de uma vez: pede um segundo toque */
+function clearCasaPick(btn){
+  if(!casaSel.length) return;
+  if(!btn.dataset.armed){
+    btn.dataset.armed='1'; btn.textContent='Limpar tudo?';
+    setTimeout(()=>{ if(btn.isConnected){ delete btn.dataset.armed; btn.textContent='Limpar'; } },4000);
+    return;
+  }
+  delete btn.dataset.armed; btn.textContent='Limpar';
+  casaSel=[]; renderCasaPick();
+}
+function updateCasaDone(){
+  const n=casaContas(casaSel).agora.length;
+  document.getElementById('casa-done').textContent=casaSel.length?(n?'Ver '+n+(n===1?' drink':' drinks'):'Ver drinks'):'Pronto';
+  document.getElementById('casa-n').textContent=casaSel.length?casaSel.length+(casaSel.length===1?' marcado':' marcados'):'';
+}
+/* só oferece o que aparece em alguma receita: o resto não muda resultado */
+function ingsDasReceitas(){
+  const usados=new Set();
+  recipes.filter(r=>!r.arquivado).forEach(r=>(r.ingredientes||[]).forEach(l=>{usados.add(l.ing);(l.alt||[]).forEach(a=>usados.add(a));}));
+  return ingList.filter(i=>usados.has(i.id)&&SEMPRE.indexOf(i.id)<0);
+}
+function renderCasaPick(){
+  const raw=document.getElementById('casa-q').value.trim(), q=norm(raw);
+  const list=ingsDasReceitas().filter(i=>matchIng(i,q));
+  const row=i=>'<label class="pick-row"><input type="checkbox"'+(casaSel.indexOf(i.id)>=0?' checked':'')+
+    ' onchange="casaToggle(\''+esc(i.id)+'\',this.checked)"><span>'+esc(i.nome)+'</span>'+(q?'<small>'+esc(i.categoria)+'</small>':'')+'</label>';
+  let h='';
+  if(q) h=list.length?list.map(row).join(''):'<p class="casa-nada">Nenhuma receita usa “'+esc(raw)+'”.</p>';
+  else CATEGORIAS_ING.forEach(c=>{
+    const g=list.filter(i=>(i.categoria||'outro')===c||(c==='outro'&&CATEGORIAS_ING.indexOf(i.categoria)<0));
+    if(g.length) h+='<p class="pick-cat">'+esc(cap(c))+'</p>'+g.map(row).join('');
+  });
+  document.getElementById('casa-list').innerHTML=h;
+  updateCasaDone();
+}
