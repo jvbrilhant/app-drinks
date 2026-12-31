@@ -18,6 +18,21 @@
 const K_ARM='nossosdrinks-armario:';
 const SEMPRE=['agua'];                    // ninguém precisa marcar água
 const VALE_POR={'xarope-simples':['acucar']};   // com açúcar e água, o xarope sai na hora
+/* Parecido, não igual: o drink sai, mas muda um pouco. Aparece como substituição,
+   com o texto da troca, nunca escondido no "você faz". Ordem = preferência. */
+const TROCAS={
+  'limao-siciliano':['limao'], 'limao':['limao-siciliano'],
+  'bourbon':['whiskey-rye','whisky-irlandes','whisky-escoces'], 'whiskey-rye':['bourbon','whisky-irlandes'],
+  'whisky-escoces':['whisky-irlandes','bourbon'], 'whisky-irlandes':['whisky-escoces','bourbon'],
+  'rum-branco':['rum-envelhecido'], 'rum-envelhecido':['rum-escuro','rum-branco'], 'rum-escuro':['rum-envelhecido'],
+  'tequila':['mezcal'], 'mezcal':['tequila'], 'gabriela':['cachaca'],
+  'ginger-beer':['ginger-ale'], 'ginger-ale':['ginger-beer'],
+  'groselha':['granadina'], 'granadina':['groselha'],
+  'peychauds':['angostura'], 'angostura':['peychauds'],
+  'licor-framboesa':['licor-amora','licor-cassis'], 'licor-amora':['licor-cassis','licor-framboesa'], 'licor-cassis':['licor-amora','licor-framboesa'],
+  'xarope-agave':['mel','acucar'], 'mel':['xarope-agave','acucar'], 'xarope-orgeat':[],
+  'lillet':['vermute-seco'], 'vinho-branco':['espumante'], 'creme-de-leite':['leite'],
+};
 
 let armCache=null, armRemoto={}, casaSel=null;
 
@@ -58,27 +73,35 @@ function recebeArmarios(rows){   // chamado pelo mergeCatalog
 
 /* ---------- o que falta para cada drink ---------- */
 function temIng(id,set){ return set.has(id)||SEMPRE.indexOf(id)>=0||(VALE_POR[id]||[]).some(x=>set.has(x)); }
+/* devolve o que falta e as trocas possíveis ({de, por}); faltando(r,set).length segue valendo */
 function faltando(r,set){
-  const f=[];
+  const f=[]; f.trocas=[];
   (r.ingredientes||[]).forEach(l=>{
     if(l.opcional) return;
     if(temIng(l.ing,set)||(l.alt||[]).some(a=>temIng(a,set))) return;
+    const por=(TROCAS[l.ing]||[]).find(x=>set.has(x));
+    if(por){ if(!f.trocas.some(t=>t.de===l.ing)) f.trocas.push({de:l.ing,por:por}); return; }
     if(f.indexOf(l.ing)<0) f.push(l.ing);
   });
   return f;
 }
+function trocaTxt(t){ return t.map(x=>nomeIng(x.por)+' no lugar de '+nomeIng(x.de).toLowerCase()).join('; '); }
+function nomeIng(id){ return (ingById[id]&&ingById[id].nome)||id; }
 function casaContas(lista){
   const set=new Set(lista||armario()), agora=[], um=[];
   recipes.filter(r=>!r.arquivado).forEach(r=>{
     const f=faltando(r,set);
-    if(!f.length) agora.push(r); else if(f.length===1) um.push({r:r,falta:f[0]});
+    if(!f.length) agora.push({r:r,trocas:f.trocas}); else if(f.length===1) um.push({r:r,falta:f[0],trocas:f.trocas});
   });
-  return {agora:agora.sort(byNome), um:um.sort((a,b)=>byNome(a.r,b.r))};
+  // no "você faz agora", os exatos primeiro; os que pedem troca depois
+  agora.sort((a,b)=>(a.trocas.length?1:0)-(b.trocas.length?1:0)||byNome(a.r,b.r));
+  return {agora:agora, um:um.sort((a,b)=>byNome(a.r,b.r))};
 }
 /* para a lista de receitas: "você faz" no card, sem entrar na geladeira */
 function voceFaz(r){
   const a=armario(); if(!a.length) return false;
-  return !faltando(r,new Set(a)).length;
+  const f=faltando(r,new Set(a));
+  return f.length?false:(f.trocas.length?'troca':'faz');
 }
 
 /* ---------- a tela ---------- */
@@ -123,10 +146,10 @@ function renderCasa(){
     box.innerHTML=h; return;
   }
   h+='<h3 class="r-count" role="status">Você faz agora · '+c.agora.length+'</h3>';
-  h+=c.agora.length?'<div class="rlist">'+c.agora.map(r=>recipeCard(r,null,true)).join('')+'</div>'
+  h+=c.agora.length?'<div class="rlist">'+c.agora.map(x=>recipeCard(x.r,{trocas:x.trocas,semSelo:true})).join('')+'</div>'
     :'<p class="casa-nada">Nenhum ainda com tudo o que você marcou. Veja abaixo os que estão quase.</p>';
   if(c.um.length) h+='<h3 class="r-count">Falta 1 ingrediente · '+c.um.length+'</h3><div class="rlist">'+
-    c.um.map(x=>recipeCard(x.r,ingById[x.falta]?ingById[x.falta].nome:x.falta)).join('')+'</div>';
+    c.um.map(x=>recipeCard(x.r,{falta:nomeIng(x.falta),trocas:x.trocas})).join('')+'</div>';
   box.innerHTML=h;
 }
 

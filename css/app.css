@@ -11,6 +11,7 @@
   --ink:#16302B;
   --ink-muted:#4A635D;
   --line:#B5DDCD;
+  --line-strong:#5E8E7C; /* borda que sozinha desenha um campo: 3:1 sobre branco e sobre o fundo */
   /* verdes */
   --action:#0A564F;      /* botão, link, foco, borda de campo */
   --brand:#00B48A;       /* botão +, etapa concluída; texto em cima é ink */
@@ -565,3 +566,54 @@ body:has(.overlay.active) .toast{top:calc(16px + env(safe-area-inset-top));botto
 .casa-hint{margin:-4px 0 12px;font-size:14px;line-height:20px;color:var(--ink-muted);}
 .casa-n{font-weight:800;color:var(--ink);}
 #casa-list .casa-nada{padding:16px;}
+.rtroca{font-size:14px;line-height:20px;color:var(--ink);}
+.selo.troca{background:var(--tint-lugar);}
+
+/* ==========================================================
+   POLIMENTO 31/12/2026: uma escala de texto, alvos de 44, um seletor segmentado
+   ========================================================== */
+/* Escala (Anybody; largura e peso fazem a hierarquia):
+   display 36–48/1 900 150% caixa alta · score 32/36 900 130% · título 24/28 800 115%
+   (barra de tela: 22/28 800 100%, para caber com os dois botões) · subtítulo 18/24 800 110%
+   · corpo 16/24 500 90% · pequeno 14/20 500 90% · legenda 12/16 500 90%
+   · rótulo = legenda 700 75% caixa alta 0,12em · botão 16/24 800 100% caixa alta · selo 12/16 700 90% */
+input,textarea,select{font-weight:500;font-stretch:90%;}
+.saved-title{margin-bottom:8px;font-weight:800;font-stretch:115%;}
+.rmeta,.rtroca,.kv,.casa-hint,.models-hint{font-weight:500;font-stretch:90%;}
+.selo{font-stretch:90%;}
+.home-foot button{font:inherit;text-decoration:underline;}
+/* iniciais sem foto: mesmo peso e largura no feed e nas receitas; o tamanho acompanha a caixa */
+.thumb.ph{font-size:32px;line-height:36px;font-weight:900;font-stretch:120%;}
+/* links de texto: um estilo só */
+.link-btn{font-size:16px;line-height:24px;font-stretch:100%;}
+/* seletor segmentado: rótulo em caixa alta, igual aos outros rótulos */
+.seg button{font-stretch:75%;letter-spacing:0.12em;}
+
+/* ---------- alvos de toque: 44 no mínimo ---------- */
+.home-foot button{padding:16px 0;margin:-16px 0;}
+.venue-title a,.kv a,.r-credit a,.acc-credit a{display:inline-block;padding:12px 8px;margin:-12px -8px;line-height:20px;}
+.seg button{position:relative;}
+.seg button::after{content:"";position:absolute;left:0;right:0;top:-4px;bottom:-4px;}
+
+/* ---------- ordenar o feed: o mesmo seletor segmentado da complexidade, em tamanho maior ---------- */
+.order{background:var(--surface-2);border:none;border-radius:var(--radius-sm);}
+.order button{min-height:44px;border:1px solid transparent;border-radius:4px;font-stretch:90%;}
+.order button[aria-checked="true"]{background:var(--surface);border-color:var(--line);color:var(--ink);font-weight:800;}
+
+/* ---------- campos desenhados só pela borda: 3:1 ---------- */
+.rsearch input{border-color:var(--line-strong);}
+.rsearch input:focus{border-color:var(--action);}
+
+/* ---------- barra do feed: atualizar vira ícone, o título fica no centro ---------- */
+.topbar .back svg{width:20px;height:20px;}
+
+/* ---------- detalhe: nome só no título; lugar e autor na linha de baixo ---------- */
+.sheet-head .sh-txt{min-width:0;}
+.sh-sub{margin:4px 0 0;font-size:14px;line-height:20px;color:var(--ink-muted);}
+.acc-n{display:inline-flex;align-items:center;gap:4px;font-size:18px;line-height:24px;font-weight:900;font-stretch:130%;letter-spacing:0;text-transform:none;}
+.acc-n .i-star{width:16px;height:16px;}
+#detail .sheet-head{align-items:flex-start;}
+.acc-n .i-star{color:currentColor;}
+.saved-title{line-height:28px;}
+.ph-empty{font-size:12px;line-height:16px;letter-spacing:0.12em;}
+.rfalta{font-stretch:90%;}

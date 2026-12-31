@@ -136,15 +136,19 @@ function destLabel(r){
   if(r.destilado&&r.destilado!=='outro'&&r.destilado!=='nenhum') return r.destilado;
   // sem destilado base, mostra o primeiro ingrediente alcoólico (Aperol, Campari…)
   const l=(r.ingredientes||[]).find(x=>{const i=ingById[x.ing];return i&&i.teor>0;});
-  return l?ingNome(l.ing):'sem álcool';
+  return l?minusc(ingNome(l.ing)):'sem álcool';
+}
+// no meio da linha de metadado, nome comum vai em minúscula (cognac, rum branco); marca fica como é
+const MARCA=/^(Campari|Aperol|Cynar|Angostura|Peychaud|Bénédictine|Chartreuse|Drambuie|Amaro|Fernet|Lillet)/;
+function minusc(n){ return !n||MARCA.test(n)?n:n[0].toLowerCase()+n.slice(1);
 }
 function tecLabel(r){
   const t=(r.tecnica||[]).map(x=>x==='montado'?'montado':x);
   return t.length>1?t.slice(0,-1).join(', ')+' e '+t[t.length-1]:(t[0]||'');
 }
 function metaLine(r){
-  return [r.sabor&&cap(r.sabor.principal), destLabel(r), tecLabel(r), r.tempo?r.tempo+' min':'']
-    .filter(Boolean).join(' · ');
+  return cap([r.sabor&&r.sabor.principal, destLabel(r), tecLabel(r), r.tempo?r.tempo+' min':'']
+    .filter(Boolean).join(' · '));
 }
 function qtdTxt(l){
   if(l.unid==='completar') return 'Completar';
@@ -201,16 +205,20 @@ function renderRFilters(){
 function setRFilter(k,v){rFilter[k]=v;renderRFilters();renderRecipes();}
 function clearRFilters(){rFilter={sabor:'',cx:''};renderRFilters();renderRecipes();}
 function toggleArchived(){showArchived=!showArchived;renderRecipes();}
-/* falta: na geladeira, o ingrediente que falta, em destaque abaixo do nome.
-   semSelo: no grupo "Você faz agora" da geladeira o selo "Você faz" seria repetição. */
-function recipeCard(r,falta,semSelo){
-  const m=mediaGrupo(notasDoGrupo(r)), faz=!falta&&!semSelo&&!r.arquivado&&voceFaz(r);
+/* o: opções da geladeira. falta = o ingrediente que falta, em destaque abaixo do nome;
+   trocas = substituições possíveis ({de, por}); semSelo = no "Você faz agora" o selo seria repetição. */
+function recipeCard(r,o){
+  o=o||{};
+  const falta=o.falta, trocas=o.trocas||[];
+  const m=mediaGrupo(notasDoGrupo(r)), faz=!falta&&!o.semSelo&&!r.arquivado&&voceFaz(r);   // 'faz', 'troca' ou false
   const thumb=r.foto?'<img class="rthumb" src="'+esc(r.foto)+'" alt="" loading="lazy">'
     :'<span class="rthumb ph" aria-hidden="true">'+esc(initialOf(r.nome))+'</span>';
   return '<button type="button" class="rcard" data-id="'+esc(r.id)+'" onclick="openRecipe(this.dataset.id)">'+thumb+
     '<span class="rbody"><span class="rname">'+esc(r.nome)+'</span>'+
-    (falta?'<span class="rfalta">Falta: '+esc(falta)+'</span>':'')+'<span class="rmeta">'+esc(metaLine(r))+'</span>'+
-    (r.origem==='app'||r.arquivado||faz?'<span class="selos">'+(faz?'<span class="selo casa">Você faz</span>':'')+(r.origem==='app'?'<span class="selo">Do grupo</span>':'')+
+    (falta?'<span class="rfalta">Falta: '+esc(falta)+'</span>':'')+
+    (trocas.length?'<span class="rtroca">'+esc(trocaTxt(trocas))+'</span>':'')+'<span class="rmeta">'+esc(metaLine(r))+'</span>'+
+    (r.origem==='app'||r.arquivado||faz||trocas.length?'<span class="selos">'+(faz==='faz'?'<span class="selo casa">Você faz</span>':'')+
+      (trocas.length||faz==='troca'?'<span class="selo troca">'+(faz==='troca'?'Você faz com substituição':'Com substituição')+'</span>':'')+(r.origem==='app'?'<span class="selo">Do grupo</span>':'')+
       (r.arquivado?'<span class="selo arq">Arquivada</span>':'')+'</span>':'')+'</span>'+
     // sem nota, não mostra nada: "sem avaliação" em toda linha polui a lista
     (m!=null?'<span class="rscore"><span class="sr-only">Nota do grupo </span>'+STAR+fmt1(m)+'</span>':'')+
@@ -290,7 +298,7 @@ function renderRecipeSheet(r){
     '<div class="sheet-head"><h2 id="recipe-title">'+esc(r.nome)+'</h2><button class="x" onclick="closeRecipe()" aria-label="Fechar"><svg aria-hidden="true"><use href="#i-close"/></svg></button></div>'+
     (r.foto?'<img class="r-photo" src="'+esc(r.foto)+'" alt="'+esc(r.nome)+'">':'')+
     (tags.length?'<div class="r-tags">'+tags.join('')+'</div>':'')+
-    '<p class="r-lead">'+esc([sabor,destLabel(r)].filter(Boolean).join(' · '))+'</p>'+
+    '<p class="r-lead">'+esc(cap([sabor,destLabel(r)].filter(Boolean).join(' · ')))+'</p>'+
     (mae?'<p class="r-var">Variação de <button class="link-btn" data-id="'+esc(mae.id)+'" onclick="openRecipe(this.dataset.id)">'+esc(mae.nome)+'</button></p>':'')+
     (notas.length?'<div class="r-group"><div class="rg-head"><span class="k">O grupo já provou</span><span class="rg-n">'+STAR+fmt1(m)+'</span></div><ul>'+
       notas.map(e=>'<li><span>'+esc([e.venueName,e.author].filter(Boolean).join(' · '))+'</span><b>'+fmtNota((e.ratings&&e.ratings.drinkGeral)||0)+'</b></li>').join('')+

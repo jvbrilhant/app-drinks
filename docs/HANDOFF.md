@@ -110,6 +110,28 @@ conversa de 16/11/2026, depois que a pasta original no Mac se perdeu.
     (`openCasaPick(lista)`): é o encaixe para a foto da geladeira, que segue
     fora (seção 10).
 
+  - Substituições (31/12/2026): ingrediente equivalente conta e aparece como
+    texto no card ("Limão no lugar de limão siciliano") e no selo "Com
+    substituição". A tabela `TROCAS` em `js/geladeira.js` diz o que vale por
+    quê; rum por cachaça ficou de fora de propósito.
+- **Revisão de interface e polimento** (31/12/2026). Relatório completo em
+  `docs/revisao-interface.md`: hierarquia de texto, revisão de UX/UI, polimento,
+  pior caso e comparação com o mercado. Aplicado:
+  - uma escala de texto (54 estilos viraram 33, quase todos variações de número),
+    registrada na skill de design;
+  - alvos de 44 nos links "abrir", "fonte", crédito da foto, rodapé da tela
+    inicial e seletores segmentados;
+  - ordenar o feed usa o mesmo seletor segmentado da complexidade;
+  - "Atualizar" virou ícone na barra do feed;
+  - detalhe da avaliação: o nome do drink só no título, lugar e autor logo
+    abaixo, e os acordeões "Drink" e "Lugar" mostram a nota fechados;
+  - borda dos campos de busca com 3:1 (`--line-strong`);
+  - metadado das receitas em minúscula no meio da linha (cognac, rum branco),
+    marca continua com maiúscula (Campari);
+  - títulos que quebravam em duas linhas: "Qual drink?" e "O que você tem?".
+  - O pior caso (break-ui) achou oito problemas. **Não foram corrigidos**:
+    esperam o João escolher (relatório, parte 4).
+
 **Esperando o João:**
 0. **Rodar `docs/catalogo.sql` no Supabase** (SQL Editor → New query → colar
    → Run). Sem isso, criar e editar receita não salva.
@@ -122,10 +144,12 @@ conversa de 16/11/2026, depois que a pasta original no Mac se perdeu.
    só no tema Claro. A skill de design foi reescrita com ela.
 3. As reações (🔥 😍 👏 🤤 😬) continuam emoji. Falta dizer se viram ilustração.
 4. Confirmar no iPhone que o Instagram aparece no compartilhamento dos Stories.
-5. **Novos modelos de Stories.** O João não está 100% satisfeito com os quatro
+5. **Revisão de interface:** escolher o que corrigir do pior caso e da
+   comparação com o mercado (`docs/revisao-interface.md`, partes 4 e 5).
+6. **Novos modelos de Stories.** O João não está 100% satisfeito com os quatro
    atuais. Prompt para outra IA desenhar as referências em
    `docs/prompt-modelos-stories.md`; depois, redesenhar no canvas.
-6. **Retrospectiva no estilo Spotify Wrapped** — apresentação em telas, para
+7. **Retrospectiva no estilo Spotify Wrapped** — apresentação em telas, para
    depois.
 
 **Publicação:** o site sai do `main` deste repositório desde dezembro de

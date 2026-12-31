@@ -5,7 +5,7 @@ const K_PHONE = 'nossosdrinks-phone';
 const CATS = ['aparencia','aroma','sabor','equilibrio','drinkGeral','atmosfera','servico','ambienteGeral'];
 
 let user=null, entries=[], ratings={}, editingId=null, step=1;
-const TITLES={1:'Onde foi?',2:'O que você bebeu?',3:'Dê as notas'};
+const TITLES={1:'Onde foi?',2:'Qual drink?',3:'Dê as notas'};
 
 let db=null, dbReady=false;
 function initDB(){
@@ -478,16 +478,19 @@ function closeSaved(viaBack){
 function openDetail(id){
   const e=entries.find(x=>x.id===id); if(!e) return;
   document.getElementById('detail').innerHTML=
-    '<div class="sheet-head"><h2>'+esc(e.drinkName)+'</h2><button class="x" onclick="closeDetail()" aria-label="Fechar"><svg aria-hidden="true"><use href="#i-close"/></svg></button></div>'+
-    noteAccordion('d', e.drinkName, e.drinkPhoto, 'Nota do drink', e.ratings.drinkGeral,
+    // o nome do drink fica só no título; o lugar e quem avaliou vêm logo abaixo, numa linha
+    '<div class="sheet-head"><div class="sh-txt"><h2>'+esc(e.drinkName)+'</h2>'+
+      '<p class="sh-sub">'+esc([e.venueName,'por '+e.author].filter(Boolean).join(' · '))+'</p></div>'+
+      '<button class="x" onclick="closeDetail()" aria-label="Fechar"><svg aria-hidden="true"><use href="#i-close"/></svg></button></div>'+
+    noteAccordion('d', 'Drink', e.drinkPhoto, 'Nota do drink', e.ratings.drinkGeral,
       [['Aparência','aparencia'],['Aroma','aroma'],['Sabor','sabor'],['Equilíbrio','equilibrio']], e.ratings)+
     // O lugar só aparece quando foi preenchido.
-    (e.venueName ? noteAccordion('a', e.venueName, venueCover(e), 'Nota do lugar', e.ratings.ambienteGeral,
+    (e.venueName ? noteAccordion('a', 'Lugar', venueCover(e), 'Nota do lugar', e.ratings.ambienteGeral,
       [['Atmosfera','atmosfera'],['Serviço','servico']], e.ratings) : '')+
-    '<div class="kv info"><span class="k">Quem avaliou</span><span>'+esc(e.author)+'</span>'+
+    (e.venueAddress||e.venueLink?'<div class="kv info">'+
     (e.venueAddress?'<span class="k">Endereço</span><span>'+esc(e.venueAddress)+'</span>':'')+
     (e.venueLink?'<span class="k">Link</span><span><a href="'+esc(e.venueLink)+'" target="_blank" rel="noopener">abrir</a></span>':'')+
-    '</div>'+
+    '</div>':'')+
     (e.notes?'<div class="quote">'+esc(e.notes)+'</div>':'')+
     reactionBar(e)+
     commentBlock(e)+
@@ -505,7 +508,8 @@ function noteAccordion(kind,title,photo,totalLabel,total,rows,r){
   return '<details class="acc '+kind+'">'+
     '<summary>'+(photo?'<img class="acc-photo" src="'+photo+'" alt="">':'')+
       '<span class="acc-title">'+esc(title)+'</span>'+
-      '<span class="acc-meta">Notas<svg class="acc-chev" viewBox="0 0 16 16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" d="M4 6l4 4 4-4"/></svg></span>'+
+      // fechado, o acordeão já mostra a nota; abrir dá os critérios
+      '<span class="acc-meta"><span class="acc-n" aria-hidden="true">'+STAR+fmtNota(total)+'</span><span class="sr-only">'+totalLabel+': '+fmtNota(total)+' de 5. Ver os critérios</span><svg class="acc-chev" viewBox="0 0 16 16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" d="M4 6l4 4 4-4"/></svg></span>'+
     '</summary>'+
     '<div class="acc-body">'+
       '<div class="acc-total"><span class="k">'+totalLabel+'</span><span class="n">'+fmtNota(total)+'<small>/5</small></span></div>'+

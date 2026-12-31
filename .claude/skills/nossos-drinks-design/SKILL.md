@@ -80,17 +80,26 @@ cheia e a nota do grupo. Não vira fundo decorativo.
 
 ### Tipografia
 
-Uma família: **DM Sans** (Google Fonts), pesos 400, 500, 600 e 700.
+Uma família: **Anybody** (variável em peso e em largura). Largura e peso fazem a
+hierarquia; a cor fica com `ink` e `ink-muted`. Escala revisada em 31/12/2026 (eram
+54 estilos soltos; agora estes, mais as variações de número):
 
-| Estilo | Uso | Tamanho / linha | Peso |
+| Estilo | Uso | Tamanho / linha | Peso · largura |
 |---|---|---|---|
-| `display` | topo da retrospectiva e do Stories | 40 / 44 | 700 |
-| `score` | número de nota | 32 / 36 | 700 |
-| `title` | título de tela e de folha | 24 / 28 | 700 |
-| `subtitle` | nome de drink, nome de lugar | 18 / 24 | 600 |
-| `body` | corpo, campo | 16 / 24 | 400 |
-| `small` | lista, rótulo, comentário | 14 / 20 | 400 |
-| `caption` | metadado, pílula, selo | 12 / 16 | 500 |
+| `display` | nome do app na tela inicial | 36–48 / 1 | 900 · 150%, caixa alta |
+| `score` | número de nota grande | 32 / 36 | 900 · 130% |
+| `title` | título de folha | 24 / 28 | 800 · 115% |
+| `title-bar` | título de tela, entre os dois botões da barra | 22 / 28 | 800 · 100% |
+| `subtitle` | nome de drink, nome de lugar | 18 / 24 | 800 · 110% |
+| `body` | corpo, campo, link de texto | 16 / 24 | 500 · 90% (link 700 · 100%) |
+| `small` | metadado do card, dica, comentário | 14 / 20 | 500 · 90% |
+| `caption` | crédito, rodapé | 12 / 16 | 500 · 90% |
+| `label` | rótulo de campo e de seção, aba, seletor segmentado | 12 / 16 | 700 · 75%, caixa alta, 0,12em |
+| `button` | botão | 16 / 24 (pequeno 14 / 20) | 800 · 100%, caixa alta, 0,03em |
+| `selo` | pílula de selo | 12 / 16 | 700 · 90% |
+
+Título de folha com mais de uma linha é aceito, mas o texto do app evita: "O que
+você tem?", "Qual drink?". Nota pequena (card, acordeão) usa 14–18 em 900 · 130%.
 
 Campo de texto com fonte 16 no mínimo: abaixo disso o iPhone dá zoom ao tocar.
 
@@ -150,7 +159,9 @@ desliga a flutuação.
   texto `ink-muted`. Ativo: fundo `negroni-soft`, texto `ink`. Sem cor por sabor.
   Rola na horizontal, nunca quebra linha. Alvo de toque esticado a 44.
 - **Seletor segmentado** — para **complexidade**, que é filtro secundário e tem
-  peso menor que sabor: `caption`, dentro de uma moldura `surface-2` com `radius-sm`.
+  peso menor que sabor: `label`, dentro de uma moldura `surface-2` com `radius-sm`;
+  o escolhido fica em `surface` com borda `line`. Ordenar o feed usa o mesmo
+  componente, em 44 de altura e texto `small` 700. Alvo esticado a 44.
 - **Seletor de ingrediente** — campo que só oferece o que existe; lista de 44 de
   altura com caixa de seleção. Criar ingrediente novo é a **última** linha, com
   rótulo explícito. Precisa **aceitar itens já marcados vindos de fora**.
