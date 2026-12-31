@@ -1000,5 +1000,594 @@
    "fanta laranja",
    "soda laranjinha"
   ]
+ },
+ {
+  "id": "saque",
+  "nome": "Saquê",
+  "categoria": "vinho",
+  "teor": 15,
+  "apelidos": [
+   "sake",
+   "saké",
+   "saquê seco"
+  ]
+ },
+ {
+  "id": "vinho-tinto",
+  "nome": "Vinho tinto",
+  "categoria": "vinho",
+  "teor": 12,
+  "apelidos": [
+   "red wine",
+   "vinho tinto suave",
+   "vinho tinto seco",
+   "vinho de mesa",
+   "vinho suave"
+  ]
+ },
+ {
+  "id": "vinho-rose",
+  "nome": "Vinho rosé",
+  "categoria": "vinho",
+  "teor": 12,
+  "apelidos": [
+   "rosé",
+   "rose wine",
+   "vinho rose"
+  ]
+ },
+ {
+  "id": "goiaba",
+  "nome": "Goiaba",
+  "categoria": "fruta",
+  "teor": 0,
+  "apelidos": [
+   "guava",
+   "suco de goiaba",
+   "polpa de goiaba",
+   "néctar de goiaba"
+  ]
+ },
+ {
+  "id": "morango",
+  "nome": "Morango",
+  "categoria": "fruta",
+  "teor": 0,
+  "apelidos": [
+   "strawberry",
+   "strawberries",
+   "morangos",
+   "suco de morango",
+   "polpa de morango"
+  ]
+ },
+ {
+  "id": "melancia",
+  "nome": "Melancia",
+  "categoria": "fruta",
+  "teor": 0,
+  "apelidos": [
+   "watermelon",
+   "suco de melancia"
+  ]
+ },
+ {
+  "id": "manga",
+  "nome": "Manga",
+  "categoria": "fruta",
+  "teor": 0,
+  "apelidos": [
+   "mango",
+   "suco de manga",
+   "polpa de manga",
+   "néctar de manga"
+  ]
+ },
+ {
+  "id": "uva",
+  "nome": "Uva",
+  "categoria": "fruta",
+  "teor": 0,
+  "apelidos": [
+   "grape",
+   "grapes",
+   "uvas",
+   "uva verde",
+   "uva itália",
+   "uva roxa",
+   "suco de uva",
+   "suco de uva integral"
+  ]
+ },
+ {
+  "id": "maca",
+  "nome": "Maçã",
+  "categoria": "fruta",
+  "teor": 0,
+  "apelidos": [
+   "apple",
+   "maçã verde",
+   "maçã fuji",
+   "suco de maçã",
+   "maca"
+  ]
+ },
+ {
+  "id": "tangerina",
+  "nome": "Tangerina",
+  "categoria": "fruta",
+  "teor": 0,
+  "apelidos": [
+   "mexerica",
+   "bergamota",
+   "ponkan",
+   "laranja-cravo",
+   "suco de tangerina",
+   "mandarina"
+  ]
+ },
+ {
+  "id": "acerola",
+  "nome": "Acerola",
+  "categoria": "fruta",
+  "teor": 0,
+  "apelidos": [
+   "suco de acerola",
+   "polpa de acerola",
+   "cereja-das-antilhas"
+  ]
+ },
+ {
+  "id": "kiwi",
+  "nome": "Kiwi",
+  "categoria": "fruta",
+  "teor": 0,
+  "apelidos": [
+   "kiwis"
+  ]
+ },
+ {
+  "id": "lichia",
+  "nome": "Lichia",
+  "categoria": "fruta",
+  "teor": 0,
+  "apelidos": [
+   "lychee",
+   "litchi",
+   "lichia em calda",
+   "lichia em conserva"
+  ]
+ },
+ {
+  "id": "caja",
+  "nome": "Cajá",
+  "categoria": "fruta",
+  "teor": 0,
+  "apelidos": [
+   "taperebá",
+   "polpa de cajá",
+   "suco de cajá",
+   "cajá-mirim"
+  ]
+ },
+ {
+  "id": "cupuacu",
+  "nome": "Cupuaçu",
+  "categoria": "fruta",
+  "teor": 0,
+  "apelidos": [
+   "polpa de cupuaçu",
+   "suco de cupuaçu"
+  ]
+ },
+ {
+  "id": "acai",
+  "nome": "Açaí",
+  "categoria": "fruta",
+  "teor": 0,
+  "apelidos": [
+   "polpa de açaí",
+   "acai"
+  ]
+ },
+ {
+  "id": "graviola",
+  "nome": "Graviola",
+  "categoria": "fruta",
+  "teor": 0,
+  "apelidos": [
+   "soursop",
+   "polpa de graviola",
+   "suco de graviola"
+  ]
+ },
+ {
+  "id": "jabuticaba",
+  "nome": "Jabuticaba",
+  "categoria": "fruta",
+  "teor": 0,
+  "apelidos": [
+   "suco de jabuticaba"
+  ]
+ },
+ {
+  "id": "pitanga",
+  "nome": "Pitanga",
+  "categoria": "fruta",
+  "teor": 0,
+  "apelidos": [
+   "polpa de pitanga",
+   "suco de pitanga"
+  ]
+ },
+ {
+  "id": "caqui",
+  "nome": "Caqui",
+  "categoria": "fruta",
+  "teor": 0,
+  "apelidos": [
+   "persimmon"
+  ]
+ },
+ {
+  "id": "banana",
+  "nome": "Banana",
+  "categoria": "fruta",
+  "teor": 0,
+  "apelidos": [
+   "banana prata",
+   "banana nanica"
+  ]
+ },
+ {
+  "id": "mamao",
+  "nome": "Mamão",
+  "categoria": "fruta",
+  "teor": 0,
+  "apelidos": [
+   "papaya",
+   "mamão papaia",
+   "suco de mamão"
+  ]
+ },
+ {
+  "id": "melao",
+  "nome": "Melão",
+  "categoria": "fruta",
+  "teor": 0,
+  "apelidos": [
+   "melon",
+   "melão amarelo",
+   "suco de melão"
+  ]
+ },
+ {
+  "id": "pera",
+  "nome": "Pera",
+  "categoria": "fruta",
+  "teor": 0,
+  "apelidos": [
+   "pear",
+   "pêra",
+   "suco de pera"
+  ]
+ },
+ {
+  "id": "tamarindo",
+  "nome": "Tamarindo",
+  "categoria": "fruta",
+  "teor": 0,
+  "apelidos": [
+   "tamarind",
+   "polpa de tamarindo",
+   "suco de tamarindo"
+  ]
+ },
+ {
+  "id": "umbu",
+  "nome": "Umbu",
+  "categoria": "fruta",
+  "teor": 0,
+  "apelidos": [
+   "imbu",
+   "polpa de umbu",
+   "umbuzada"
+  ]
+ },
+ {
+  "id": "seriguela",
+  "nome": "Seriguela",
+  "categoria": "fruta",
+  "teor": 0,
+  "apelidos": [
+   "siriguela",
+   "ciriguela"
+  ]
+ },
+ {
+  "id": "carambola",
+  "nome": "Carambola",
+  "categoria": "fruta",
+  "teor": 0,
+  "apelidos": [
+   "star fruit"
+  ]
+ },
+ {
+  "id": "pitaya",
+  "nome": "Pitaya",
+  "categoria": "fruta",
+  "teor": 0,
+  "apelidos": [
+   "pitaia",
+   "fruta-do-dragão",
+   "dragon fruit"
+  ]
+ },
+ {
+  "id": "roma",
+  "nome": "Romã",
+  "categoria": "fruta",
+  "teor": 0,
+  "apelidos": [
+   "pomegranate",
+   "suco de romã"
+  ]
+ },
+ {
+  "id": "amora",
+  "nome": "Amora",
+  "categoria": "fruta",
+  "teor": 0,
+  "apelidos": [
+   "blackberry",
+   "blackberries",
+   "amoras"
+  ]
+ },
+ {
+  "id": "mirtilo",
+  "nome": "Mirtilo",
+  "categoria": "fruta",
+  "teor": 0,
+  "apelidos": [
+   "blueberry",
+   "blueberries"
+  ]
+ },
+ {
+  "id": "frutas-vermelhas",
+  "nome": "Frutas vermelhas",
+  "categoria": "fruta",
+  "teor": 0,
+  "apelidos": [
+   "mix de frutas vermelhas",
+   "frutas vermelhas congeladas",
+   "berries",
+   "polpa de frutas vermelhas"
+  ]
+ },
+ {
+  "id": "limao-cravo",
+  "nome": "Limão-cravo",
+  "categoria": "fruta",
+  "teor": 0,
+  "apelidos": [
+   "limão rosa",
+   "limão-rosa",
+   "limão capeta",
+   "limão vermelho"
+  ]
+ },
+ {
+  "id": "coco",
+  "nome": "Coco",
+  "categoria": "fruta",
+  "teor": 0,
+  "apelidos": [
+   "coco ralado",
+   "coco fresco",
+   "coco em flocos"
+  ]
+ },
+ {
+  "id": "guarana",
+  "nome": "Guaraná",
+  "categoria": "misturador",
+  "teor": 0,
+  "apelidos": [
+   "refrigerante de guaraná",
+   "guaraná antarctica",
+   "guaraná zero",
+   "soda guaraná"
+  ]
+ },
+ {
+  "id": "energetico",
+  "nome": "Energético",
+  "categoria": "misturador",
+  "teor": 0,
+  "apelidos": [
+   "energy drink",
+   "red bull",
+   "monster",
+   "energético de melancia",
+   "energético tropical",
+   "energético de maçã verde"
+  ]
+ },
+ {
+  "id": "refrigerante-limao",
+  "nome": "Refrigerante de limão",
+  "categoria": "misturador",
+  "teor": 0,
+  "apelidos": [
+   "sprite",
+   "soda limonada",
+   "refrigerante de lima-limão",
+   "h2oh",
+   "h2oh limoneto",
+   "7up",
+   "lemon soda"
+  ]
+ },
+ {
+  "id": "agua-de-coco",
+  "nome": "Água de coco",
+  "categoria": "misturador",
+  "teor": 0,
+  "apelidos": [
+   "coconut water"
+  ]
+ },
+ {
+  "id": "cha-mate",
+  "nome": "Chá-mate",
+  "categoria": "misturador",
+  "teor": 0,
+  "apelidos": [
+   "mate gelado",
+   "mate",
+   "matte",
+   "chá mate"
+  ]
+ },
+ {
+  "id": "cha-preto",
+  "nome": "Chá preto",
+  "categoria": "misturador",
+  "teor": 0,
+  "apelidos": [
+   "black tea",
+   "chá gelado"
+  ]
+ },
+ {
+  "id": "manjericao",
+  "nome": "Manjericão",
+  "categoria": "erva",
+  "teor": 0,
+  "apelidos": [
+   "basil",
+   "manjericão fresco"
+  ]
+ },
+ {
+  "id": "alecrim",
+  "nome": "Alecrim",
+  "categoria": "erva",
+  "teor": 0,
+  "apelidos": [
+   "rosemary"
+  ]
+ },
+ {
+  "id": "capim-santo",
+  "nome": "Capim-santo",
+  "categoria": "erva",
+  "teor": 0,
+  "apelidos": [
+   "capim-limão",
+   "capim limão",
+   "capim-cidreira",
+   "erva-cidreira",
+   "lemongrass"
+  ]
+ },
+ {
+  "id": "hibisco",
+  "nome": "Hibisco",
+  "categoria": "erva",
+  "teor": 0,
+  "apelidos": [
+   "hibiscus",
+   "chá de hibisco",
+   "flor de hibisco",
+   "xarope de hibisco"
+  ]
+ },
+ {
+  "id": "pimenta-dedo-de-moca",
+  "nome": "Pimenta dedo-de-moça",
+  "categoria": "aromatizante",
+  "teor": 0,
+  "apelidos": [
+   "dedo-de-moça",
+   "pimenta vermelha",
+   "chili"
+  ]
+ },
+ {
+  "id": "pimenta-rosa",
+  "nome": "Pimenta-rosa",
+  "categoria": "aromatizante",
+  "teor": 0,
+  "apelidos": [
+   "aroeira",
+   "pink pepper",
+   "pimenta rosa"
+  ]
+ },
+ {
+  "id": "guarana-em-po",
+  "nome": "Guaraná em pó",
+  "categoria": "aromatizante",
+  "teor": 0,
+  "apelidos": [
+   "pó de guaraná"
+  ]
+ },
+ {
+  "id": "rapadura",
+  "nome": "Rapadura",
+  "categoria": "adoçante",
+  "teor": 0,
+  "apelidos": [
+   "rapadura ralada",
+   "açúcar de rapadura"
+  ]
+ },
+ {
+  "id": "acucar-mascavo",
+  "nome": "Açúcar mascavo",
+  "categoria": "adoçante",
+  "teor": 0,
+  "apelidos": [
+   "açúcar demerara",
+   "demerara",
+   "brown sugar",
+   "mascavo",
+   "açúcar orgânico"
+  ]
+ },
+ {
+  "id": "doce-de-leite",
+  "nome": "Doce de leite",
+  "categoria": "laticínio e ovo",
+  "teor": 0,
+  "apelidos": [
+   "dulce de leche"
+  ]
+ },
+ {
+  "id": "amendoim",
+  "nome": "Amendoim",
+  "categoria": "outro",
+  "teor": 0,
+  "apelidos": [
+   "amendoim torrado",
+   "peanut",
+   "peanuts"
+  ]
+ },
+ {
+  "id": "pacoca",
+  "nome": "Paçoca",
+  "categoria": "outro",
+  "teor": 0,
+  "apelidos": [
+   "paçoquinha",
+   "paçoca de rolha"
+  ]
  }
 ]

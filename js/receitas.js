@@ -20,8 +20,11 @@ const DOCURAS=['seco','equilibrado','doce'];
 const ALCOOIS=['sem álcool','leve','médio','forte'];
 const DESTILADOS=['gin','vodka','rum','whisky','tequila','cachaça','outro','nenhum'];
 const TECNICAS=[['batido','Batido'],['mexido','Mexido'],['montado','Montado no copo'],['macerado','Macerado']];
-const UNIDADES=['ml','dash','gotas','colher de bar','colher de chá','cubo','unidade','fatia','ramos','folhas','pitada','splash','completar'];
+const UNIDADES=['ml','g','dash','gotas','colher de bar','colher de chá','colher de sopa','cubo','unidade','fatia','ramos','folhas','pitada','splash','completar'];
 const UNID_SEM_QTD=['splash','completar'];
+/* nome que aparece na tela; o valor guardado continua o mesmo */
+const CAT_NOME={'fruta':'Frutas e sucos','misturador':'Refrigerantes e misturadores','erva':'Ervas','adoçante':'Adoçantes','laticínio e ovo':'Laticínios e ovo','aromatizante':'Temperos e aromas','destilado':'Destilados','licor':'Licores','aperitivo':'Aperitivos','vinho':'Vinhos e fermentados','bitter':'Bitters','outro':'Outros'};
+function catNome(c){ return CAT_NOME[c]||cap(c||'outro'); }
 const CATEGORIAS_ING=['destilado','licor','aperitivo','vinho','bitter','fruta','erva','adoçante','misturador','laticínio e ovo','aromatizante','outro'];
 const CX_HINT={
   'fácil':'Montado ou mexido no próprio copo. Sem coar, sem medida fina.',
@@ -43,7 +46,7 @@ function isFounder(){return NAMES.indexOf(user)>=0;}
 function tableMissing(e){return !!e&&(e.code==='PGRST205'||e.code==='42P01'||/does not exist|schema cache/i.test(e.message||''));}
 
 /* ---------- carregar ---------- */
-const LOTES=['catalogo/drinks-lote-01.json','catalogo/drinks-lote-02.json'];
+const LOTES=['catalogo/drinks-lote-01.json','catalogo/drinks-lote-02.json','catalogo/drinks-lote-03.json'];
 async function fetchJSON(url){
   const r=await fetch(url); if(!r.ok) throw new Error(url+' '+r.status);
   return r.json();
@@ -105,8 +108,8 @@ function putRecipe(r){
 }
 
 /* ---------- cálculo do álcool (mesma regra de catalogo/alcool.py) ---------- */
-const UNID_ML={'ml':1,'dash':0.8,'gotas':0.05,'colher de bar':5,'colher de chá':5,'cubo':2,'ramos':0,'folhas':0,'pitada':0,'fatia':0,'completar':90,'splash':20};
-const UNID_POR_ING={'limao':30,'limao-siciliano':40,'ovo':30};
+const UNID_ML={'ml':1,'dash':0.8,'gotas':0.05,'colher de bar':5,'colher de chá':5,'colher de sopa':15,'g':1,'cubo':2,'ramos':0,'folhas':0,'pitada':0,'fatia':0,'completar':90,'splash':20};
+const UNID_POR_ING={'limao':30,'limao-siciliano':40,'ovo':30,'limao-cravo':30,'maracuja':30,'kiwi':40,'morango':10,'tangerina':8,'lichia':8,'uva':5};
 const DILUICAO={'liquidificador':1.6,'batido':1.5,'mexido':1.3,'macerado':1.2,'montado':1.15};
 function faixaAlcool(t){ if(t===0) return 'sem álcool'; if(t<11) return 'leve'; if(t<=22) return 'médio'; return 'forte'; }
 function volumeIng(l){
@@ -156,7 +159,7 @@ function qtdTxt(l){
   if(l.qtd==null&&l.unid==='gotas') return 'Algumas gotas';
   const n=l.qtd, um=n===1, q=n!=null?fmtNum(n):'';
   const u={'ml':'ml','dash':um?'dash':'dashes','gotas':um?'gota':'gotas','colher de bar':um?'colher de bar':'colheres de bar',
-    'colher de chá':um?'colher de chá':'colheres de chá','cubo':um?'cubo':'cubos','unidade':'','fatia':um?'fatia':'fatias','ramos':um?'ramo':'ramos','folhas':um?'folha':'folhas','pitada':um?'pitada':'pitadas'}[l.unid];
+    'colher de chá':um?'colher de chá':'colheres de chá','colher de sopa':um?'colher de sopa':'colheres de sopa','g':'g','cubo':um?'cubo':'cubos','unidade':'','fatia':um?'fatia':'fatias','ramos':um?'ramo':'ramos','folhas':um?'folha':'folhas','pitada':um?'pitada':'pitadas'}[l.unid];
   return (q+' '+(u==null?l.unid:u)).trim();
 }
 function ingLine(l){
@@ -541,12 +544,12 @@ function renderPicker(){
   const raw=document.getElementById('pick-q').value.trim(), q=norm(raw);
   const list=ingList.filter(i=>matchIng(i,q));
   const row=i=>'<label class="pick-row"><input type="checkbox"'+(pick.sel.indexOf(i.id)>=0?' checked':'')+
-    ' onchange="pickToggle(\''+esc(i.id)+'\',this.checked)"><span>'+esc(i.nome)+'</span>'+(q?'<small>'+esc(i.categoria)+'</small>':'')+'</label>';
+    ' onchange="pickToggle(\''+esc(i.id)+'\',this.checked)"><span>'+esc(i.nome)+'</span>'+(q?'<small>'+esc(catNome(i.categoria))+'</small>':'')+'</label>';
   let h='';
   if(q) h=list.map(row).join('');
   else CATEGORIAS_ING.forEach(c=>{   // sem busca, agrupado por tipo
     const g=list.filter(i=>(i.categoria||'outro')===c||(c==='outro'&&CATEGORIAS_ING.indexOf(i.categoria)<0));
-    if(g.length) h+='<p class="pick-cat">'+esc(cap(c))+'</p>'+g.map(row).join('');
+    if(g.length) h+='<p class="pick-cat">'+esc(catNome(c))+'</p>'+g.map(row).join('');
   });
   if(pick.novo) h+=newIngForm();
   else h+='<button type="button" class="pick-new" onclick="startNewIng()">'+
@@ -563,7 +566,7 @@ function newIngForm(){
   const n=pick.novo;
   return '<div class="new-ing"><p class="vish-q">Ingrediente novo</p>'+
     '<div class="field"><label for="ni-nome">Nome</label><input type="text" id="ni-nome" value="'+esc(n.nome)+'" autocomplete="off" placeholder="Ex.: Licor Beirão"></div>'+
-    '<div class="field"><label for="ni-cat">Tipo</label><select id="ni-cat">'+CATEGORIAS_ING.map(c=>'<option value="'+c+'">'+cap(c)+'</option>').join('')+'</select></div>'+
+    '<div class="field"><label for="ni-cat">Tipo</label><select id="ni-cat">'+CATEGORIAS_ING.map(c=>'<option value="'+c+'">'+catNome(c)+'</option>').join('')+'</select></div>'+
     '<div class="field"><label for="ni-teor">Teor alcoólico, em %</label><input type="text" id="ni-teor" inputmode="decimal" autocomplete="off" placeholder="0">'+
       '<div class="hint">0 para quem não tem álcool. Gin e vodka têm 40; vermute, uns 16.</div></div>'+
     '<div class="field"><label for="ni-apel">Outros nomes <i>(opcional)</i></label><input type="text" id="ni-apel" autocomplete="off" placeholder="Separe por vírgula: lime, suco de limão">'+

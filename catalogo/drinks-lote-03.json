@@ -1,0 +1,1616 @@
+[
+ {
+  "id": "samba-em-berlim",
+  "nome": "Samba em Berlim",
+  "fonte": "https://www.tudogostoso.com.br/noticias/cuba-libre-brasileira-descubra-a-historia-do-drink-samba-em-berlim-e-como-fazer-em-casa-a11410.htm",
+  "ingredientes": [
+   {
+    "ing": "cachaca",
+    "unid": "ml",
+    "qtd": 50
+   },
+   {
+    "ing": "refrigerante-cola",
+    "unid": "completar",
+    "completa": true
+   },
+   {
+    "ing": "limao",
+    "unid": "fatia",
+    "qtd": 3
+   }
+  ],
+  "preparo": "Encha um copo alto de gelo e coloque as rodelas de limão. Junte a cachaça e complete com Coca-Cola gelada. Mexa uma vez, de baixo para cima.",
+  "guarnicao": null,
+  "copo": "Copo alto (highball)",
+  "observacoes": "É a Cuba Libre com cachaça no lugar do rum. Conta a história que nasceu com os pracinhas brasileiros na Segunda Guerra.",
+  "variacao_de": "cuba-libre",
+  "sabor": {
+   "principal": "doce",
+   "secundario": "cítrico"
+  },
+  "complexidade": "fácil",
+  "docura": "doce",
+  "destilado": "cachaça",
+  "tecnica": [
+   "montado"
+  ],
+  "tempo": 1,
+  "alcool_calc": 13.6,
+  "alcool": "médio"
+ },
+ {
+  "id": "capeta",
+  "nome": "Capeta",
+  "fonte": "https://baressp.com.br/drink/capeta",
+  "ingredientes": [
+   {
+    "ing": "vodka",
+    "unid": "ml",
+    "qtd": 50
+   },
+   {
+    "ing": "leite-condensado",
+    "unid": "ml",
+    "qtd": 30
+   },
+   {
+    "ing": "guarana-em-po",
+    "unid": "colher de chá",
+    "qtd": 1
+   },
+   {
+    "ing": "canela",
+    "unid": "pitada",
+    "qtd": 1,
+    "como": "em pó"
+   }
+  ],
+  "preparo": "Na coqueteleira com gelo (ou no liquidificador), coloque a vodka, o leite condensado, o guaraná em pó e a canela. Bata bem, até o guaraná dissolver, e sirva num copo baixo com gelo.",
+  "guarnicao": "Canela em pó por cima.",
+  "copo": "Copo baixo (old fashioned)",
+  "observacoes": "Explodiu no carnaval da Bahia nos anos 80. Há versões com cachaça e conhaque no lugar da vodka, e com fruta macerada no fundo.",
+  "sabor": {
+   "principal": "cremoso",
+   "secundario": "doce"
+  },
+  "complexidade": "média",
+  "docura": "doce",
+  "destilado": "vodka",
+  "tecnica": [
+   "batido"
+  ],
+  "tempo": 3,
+  "alcool_calc": 15.7,
+  "alcool": "médio"
+ },
+ {
+  "id": "batida-de-amendoim",
+  "nome": "Batida de amendoim",
+  "fonte": "https://www.receiteria.com.br/receita/batida-de-amendoim/",
+  "ingredientes": [
+   {
+    "ing": "cachaca",
+    "unid": "ml",
+    "qtd": 50
+   },
+   {
+    "ing": "amendoim",
+    "unid": "colher de sopa",
+    "qtd": 2,
+    "como": "torrado, sem pele",
+    "alt": [
+     "pacoca"
+    ]
+   },
+   {
+    "ing": "leite-condensado",
+    "unid": "ml",
+    "qtd": 40
+   },
+   {
+    "ing": "creme-de-leite",
+    "unid": "ml",
+    "qtd": 20,
+    "opcional": true
+   }
+  ],
+  "preparo": "No liquidificador, bata a cachaça com o amendoim até ele virar uma pasta fina. Junte o leite condensado, o creme de leite e um copo de gelo e bata de novo até ficar cremoso.",
+  "guarnicao": "Paçoca esfarelada por cima (opcional).",
+  "copo": "Copo baixo (old fashioned)",
+  "observacoes": "Clássico de festa junina. Uma paçoquinha substitui o amendoim. Para uma jarra: 1 lata de leite condensado, 200 ml de cachaça e 150 g de amendoim.",
+  "liquidificador": true,
+  "sabor": {
+   "principal": "cremoso",
+   "secundario": "doce"
+  },
+  "complexidade": "média",
+  "docura": "doce",
+  "destilado": "cachaça",
+  "tecnica": [
+   "batido"
+  ],
+  "tempo": 4,
+  "alcool_calc": 10.4,
+  "alcool": "leve"
+ },
+ {
+  "id": "batida-de-morango",
+  "nome": "Batida de morango",
+  "fonte": "https://www.tudogostoso.com.br/receita/12056-batida-de-morango.html",
+  "ingredientes": [
+   {
+    "ing": "cachaca",
+    "unid": "ml",
+    "qtd": 50
+   },
+   {
+    "ing": "morango",
+    "unid": "unidade",
+    "qtd": 5
+   },
+   {
+    "ing": "leite-condensado",
+    "unid": "ml",
+    "qtd": 40
+   }
+  ],
+  "preparo": "Lave os morangos e tire as folhas. Bata no liquidificador com a cachaça e o leite condensado, junte um copo de gelo e bata mais um pouco.",
+  "guarnicao": "Meio morango na borda.",
+  "copo": "Copo alto (collins)",
+  "variacao_de": "batida-de-maracuja",
+  "liquidificador": true,
+  "sabor": {
+   "principal": "frutado",
+   "secundario": "cremoso"
+  },
+  "complexidade": "média",
+  "docura": "doce",
+  "destilado": "cachaça",
+  "tecnica": [
+   "batido"
+  ],
+  "tempo": 4,
+  "alcool_calc": 8.9,
+  "alcool": "leve"
+ },
+ {
+  "id": "batida-de-doce-de-leite",
+  "nome": "Batida de doce de leite",
+  "fonte": "https://instagram.com/reels/DF3J4_ZuSqe",
+  "ingredientes": [
+   {
+    "ing": "cachaca",
+    "unid": "ml",
+    "qtd": 50
+   },
+   {
+    "ing": "doce-de-leite",
+    "unid": "colher de sopa",
+    "qtd": 3
+   },
+   {
+    "ing": "creme-de-leite",
+    "unid": "ml",
+    "qtd": 30
+   },
+   {
+    "ing": "extrato-baunilha",
+    "unid": "gotas",
+    "opcional": true
+   }
+  ],
+  "preparo": "No liquidificador, bata a cachaça, o doce de leite, o creme de leite e a baunilha com um pouco de água gelada até ficar liso. Junte gelo, bata de novo e sirva bem gelado.",
+  "guarnicao": null,
+  "copo": "Copo baixo (old fashioned)",
+  "observacoes": "Receita de lote do bartender Juninho Correa (@jnodrinks): 400 g de doce de leite, 200 g de creme de leite, 300 ml de água e 300 ml de cachaça. Aqui, reduzida para um copo.",
+  "liquidificador": true,
+  "sabor": {
+   "principal": "cremoso",
+   "secundario": "doce"
+  },
+  "complexidade": "média",
+  "docura": "doce",
+  "destilado": "cachaça",
+  "tecnica": [
+   "batido"
+  ],
+  "tempo": 4,
+  "alcool_calc": 10.0,
+  "alcool": "leve"
+ },
+ {
+  "id": "espanhola",
+  "nome": "Espanhola",
+  "fonte": "https://www.receiteria.com.br/receita/espanhola/",
+  "ingredientes": [
+   {
+    "ing": "vinho-tinto",
+    "unid": "ml",
+    "qtd": 120,
+    "nota": "suave"
+   },
+   {
+    "ing": "leite-condensado",
+    "unid": "ml",
+    "qtd": 30
+   },
+   {
+    "ing": "abacaxi",
+    "unid": "fatia",
+    "qtd": 2,
+    "como": "sem casca e sem miolo"
+   }
+  ],
+  "preparo": "Bata o abacaxi no liquidificador até triturar. Junte o vinho e o leite condensado e bata de novo. Sirva num copo com gelo.",
+  "guarnicao": null,
+  "copo": "Copo alto (collins)",
+  "observacoes": "Batida de vinho de festa. Com vinho meio seco fica menos doce. Há versões com morango ou pêssego em calda no lugar do abacaxi.",
+  "liquidificador": true,
+  "sabor": {
+   "principal": "frutado",
+   "secundario": "doce"
+  },
+  "complexidade": "fácil",
+  "docura": "doce",
+  "destilado": "nenhum",
+  "tecnica": [
+   "batido"
+  ],
+  "tempo": 4,
+  "alcool_calc": 6.0,
+  "alcool": "leve"
+ },
+ {
+  "id": "vinho-quente",
+  "nome": "Vinho quente",
+  "fonte": "https://www.receiteria.com.br/receita/vinho-quente/",
+  "ingredientes": [
+   {
+    "ing": "vinho-tinto",
+    "unid": "ml",
+    "qtd": 150
+   },
+   {
+    "ing": "agua",
+    "unid": "ml",
+    "qtd": 50
+   },
+   {
+    "ing": "acucar",
+    "unid": "colher de chá",
+    "qtd": 3
+   },
+   {
+    "ing": "cravo",
+    "unid": "unidade",
+    "qtd": 3
+   },
+   {
+    "ing": "canela",
+    "unid": "unidade",
+    "qtd": 1,
+    "como": "em pau"
+   },
+   {
+    "ing": "maca",
+    "unid": "fatia",
+    "qtd": 3
+   },
+   {
+    "ing": "laranja",
+    "unid": "fatia",
+    "qtd": 1,
+    "como": "casca",
+    "opcional": true
+   },
+   {
+    "ing": "gengibre",
+    "unid": "fatia",
+    "qtd": 1,
+    "opcional": true
+   }
+  ],
+  "preparo": "Numa panela, derreta o açúcar com o cravo e a canela até começar a caramelizar. Junte a água, o vinho, a maçã e a casca de laranja e deixe esquentar em fogo baixo por uns 8 minutos, sem ferver forte. Sirva quente, numa caneca, com os pedaços de maçã.",
+  "guarnicao": null,
+  "copo": "Caneca",
+  "observacoes": "O outro lado do quentão na festa junina. Medidas para uma caneca; numa panela grande vale 1 garrafa de vinho para 300 ml de água.",
+  "sabor": {
+   "principal": "frutado",
+   "secundario": "doce"
+  },
+  "complexidade": "difícil",
+  "docura": "doce",
+  "destilado": "nenhum",
+  "tecnica": [
+   "montado"
+  ],
+  "tempo": 15,
+  "alcool_calc": 7.3,
+  "alcool": "leve"
+ },
+ {
+  "id": "raspadinha-de-melancia",
+  "nome": "Raspadinha de melancia",
+  "fonte": "https://www.guiadasemana.com.br/restaurantes/galeria/drinks-com-cachaca-para-fazer-em-casa",
+  "ingredientes": [
+   {
+    "ing": "cachaca",
+    "unid": "ml",
+    "qtd": 50
+   },
+   {
+    "ing": "melancia",
+    "unid": "g",
+    "qtd": 150,
+    "como": "em pedaços, sem caroço"
+   },
+   {
+    "ing": "leite-condensado",
+    "unid": "ml",
+    "qtd": 30
+   }
+  ],
+  "preparo": "No liquidificador, bata a melancia com a cachaça e o leite condensado até ficar homogêneo. Encha um copo de gelo picado e despeje por cima. Se quiser, termine com um fio de leite condensado.",
+  "guarnicao": null,
+  "copo": "Copo alto (collins)",
+  "liquidificador": true,
+  "sabor": {
+   "principal": "frutado",
+   "secundario": "doce"
+  },
+  "complexidade": "fácil",
+  "docura": "doce",
+  "destilado": "cachaça",
+  "tecnica": [
+   "batido"
+  ],
+  "tempo": 3,
+  "alcool_calc": 5.4,
+  "alcool": "leve"
+ },
+ {
+  "id": "cachaca-com-hibisco",
+  "nome": "Cachaça com hibisco",
+  "fonte": "https://www.guiadasemana.com.br/restaurantes/galeria/drinks-com-cachaca-para-fazer-em-casa",
+  "ingredientes": [
+   {
+    "ing": "cachaca",
+    "unid": "ml",
+    "qtd": 50
+   },
+   {
+    "ing": "hibisco",
+    "unid": "ml",
+    "qtd": 25,
+    "como": "chá bem concentrado ou xarope"
+   },
+   {
+    "ing": "limao-siciliano",
+    "unid": "unidade",
+    "qtd": 0.5,
+    "como": "em cubos"
+   }
+  ],
+  "preparo": "Na coqueteleira com gelo, coloque a cachaça, o hibisco e os cubos de limão siciliano. Bata bem e sirva sem coar num copo alto com gelo.",
+  "guarnicao": null,
+  "copo": "Copo alto (highball)",
+  "observacoes": "Azedinho, para quem não gosta de drink doce. Com chá (sem açúcar) fica seco; com xarope de hibisco, equilibrado.",
+  "sabor": {
+   "principal": "cítrico",
+   "secundario": "herbal"
+  },
+  "complexidade": "média",
+  "docura": "seco",
+  "destilado": "cachaça",
+  "tecnica": [
+   "batido"
+  ],
+  "tempo": 3,
+  "alcool_calc": 14.0,
+  "alcool": "médio"
+ },
+ {
+  "id": "cachaca-com-acai",
+  "nome": "Cachaça com açaí e laranja",
+  "fonte": "https://www.guiadasemana.com.br/restaurantes/galeria/drinks-com-cachaca-para-fazer-em-casa",
+  "ingredientes": [
+   {
+    "ing": "cachaca",
+    "unid": "ml",
+    "qtd": 60
+   },
+   {
+    "ing": "acai",
+    "unid": "colher de sopa",
+    "qtd": 2,
+    "como": "polpa"
+   },
+   {
+    "ing": "laranja",
+    "unid": "fatia",
+    "qtd": 1
+   }
+  ],
+  "preparo": "Encha um copo baixo de gelo. Junte a polpa de açaí, a fatia de laranja e a cachaça e mexa bem até misturar.",
+  "guarnicao": null,
+  "copo": "Copo baixo (old fashioned)",
+  "observacoes": "Com açaí sem açúcar fica bem seco; quem preferir mais doce, use polpa adoçada ou uma colher de açúcar.",
+  "sabor": {
+   "principal": "frutado",
+   "secundario": null
+  },
+  "complexidade": "fácil",
+  "docura": "seco",
+  "destilado": "cachaça",
+  "tecnica": [
+   "montado"
+  ],
+  "tempo": 2,
+  "alcool_calc": 23.2,
+  "alcool": "forte"
+ },
+ {
+  "id": "pinga-com-mel",
+  "nome": "Pinga com mel",
+  "fonte": "https://reddit.com/r/brasil/comments/12vly4s/a_sua_receita_de_caipirinha",
+  "ingredientes": [
+   {
+    "ing": "cachaca",
+    "unid": "ml",
+    "qtd": 50
+   },
+   {
+    "ing": "mel",
+    "unid": "ml",
+    "qtd": 15
+   },
+   {
+    "ing": "limao",
+    "unid": "ml",
+    "qtd": 20,
+    "como": "suco"
+   }
+  ],
+  "preparo": "No copo baixo, misture o mel com o suco de limão até dissolver. Junte a cachaça e gelo e mexa.",
+  "guarnicao": null,
+  "copo": "Copo baixo (old fashioned)",
+  "observacoes": "A avó da caipirinha: cachaça, mel e limão era remédio caseiro para gripe, e com o tempo o mel virou açúcar. Também se toma morna, sem gelo.",
+  "sabor": {
+   "principal": "doce",
+   "secundario": "cítrico"
+  },
+  "complexidade": "fácil",
+  "docura": "equilibrado",
+  "destilado": "cachaça",
+  "tecnica": [
+   "montado"
+  ],
+  "tempo": 2,
+  "alcool_calc": 20.5,
+  "alcool": "médio"
+ },
+ {
+  "id": "limonada-suica-com-cachaca",
+  "nome": "Limonada suíça com cachaça",
+  "fonte": "https://facebook.com/LuxFood/videos/mojito-brazilian-lemonade-a-refreshing-twist-on-a-classic-mojito-by-thesocialsip/2140974356233789",
+  "ingredientes": [
+   {
+    "ing": "limao",
+    "unid": "unidade",
+    "qtd": 1,
+    "como": "inteiro, com casca"
+   },
+   {
+    "ing": "agua",
+    "unid": "ml",
+    "qtd": 150
+   },
+   {
+    "ing": "leite-condensado",
+    "unid": "ml",
+    "qtd": 30
+   },
+   {
+    "ing": "cachaca",
+    "unid": "ml",
+    "qtd": 50
+   }
+  ],
+  "preparo": "Corte as pontas do limão e divida em quatro. Bata com a água no liquidificador por só 10 segundos (mais que isso amarga) e coe. Volte o líquido ao liquidificador com o leite condensado, a cachaça e gelo e bata até ficar cremoso.",
+  "guarnicao": "Rodela de limão e folhas de hortelã (opcional).",
+  "copo": "Copo alto (collins)",
+  "observacoes": "A limonada suíça de padaria, com álcool. Também fica boa com rum branco.",
+  "liquidificador": true,
+  "sabor": {
+   "principal": "cítrico",
+   "secundario": "cremoso"
+  },
+  "complexidade": "média",
+  "docura": "doce",
+  "destilado": "cachaça",
+  "tecnica": [
+   "batido"
+  ],
+  "tempo": 5,
+  "alcool_calc": 4.8,
+  "alcool": "leve"
+ },
+ {
+  "id": "ponche-de-frutas",
+  "nome": "Ponche de frutas",
+  "fonte": "https://tiktok.com/@foodmakersbr/video/7314673394941791494",
+  "ingredientes": [
+   {
+    "ing": "vinho-rose",
+    "unid": "ml",
+    "qtd": 90
+   },
+   {
+    "ing": "gin",
+    "unid": "ml",
+    "qtd": 15
+   },
+   {
+    "ing": "laranja",
+    "unid": "ml",
+    "qtd": 30,
+    "como": "suco"
+   },
+   {
+    "ing": "maracuja",
+    "unid": "ml",
+    "qtd": 15,
+    "como": "polpa"
+   },
+   {
+    "ing": "guarana",
+    "unid": "completar",
+    "completa": true
+   },
+   {
+    "ing": "morango",
+    "unid": "unidade",
+    "qtd": 2,
+    "como": "picado",
+    "opcional": true
+   },
+   {
+    "ing": "abacaxi",
+    "unid": "fatia",
+    "qtd": 1,
+    "como": "em cubos",
+    "opcional": true
+   },
+   {
+    "ing": "maca",
+    "unid": "fatia",
+    "qtd": 2,
+    "opcional": true
+   },
+   {
+    "ing": "uva",
+    "unid": "unidade",
+    "qtd": 4,
+    "opcional": true
+   },
+   {
+    "ing": "hortela",
+    "unid": "folhas",
+    "qtd": 4,
+    "opcional": true
+   }
+  ],
+  "preparo": "Num copo grande ou taça, coloque as frutas picadas e gelo. Junte o vinho rosé, o gin, o suco de laranja e a polpa de maracujá, complete com guaraná e mexa de leve.",
+  "guarnicao": null,
+  "copo": "Taça de vinho",
+  "observacoes": "Ponche de Natal e de festa, feito em jarra. Para uma jarra: 1 garrafa de vinho rosé, 1 dose de gin, 1 copo de suco de laranja, a polpa de 1 maracujá e guaraná a gosto. As frutas são as que tiver.",
+  "sabor": {
+   "principal": "frutado",
+   "secundario": "doce"
+  },
+  "complexidade": "fácil",
+  "docura": "doce",
+  "destilado": "nenhum",
+  "tecnica": [
+   "montado"
+  ],
+  "tempo": 5,
+  "alcool_calc": 6.4,
+  "alcool": "leve"
+ },
+ {
+  "id": "clericot",
+  "nome": "Clericot",
+  "fonte": "https://www.receiteria.com.br/receita/clericot-receita-original/",
+  "ingredientes": [
+   {
+    "ing": "vinho-branco",
+    "unid": "ml",
+    "qtd": 120
+   },
+   {
+    "ing": "triple-sec",
+    "unid": "ml",
+    "qtd": 15,
+    "opcional": true
+   },
+   {
+    "ing": "maca",
+    "unid": "fatia",
+    "qtd": 2,
+    "como": "em cubos"
+   },
+   {
+    "ing": "morango",
+    "unid": "unidade",
+    "qtd": 2,
+    "como": "picado",
+    "opcional": true
+   },
+   {
+    "ing": "uva",
+    "unid": "unidade",
+    "qtd": 4,
+    "opcional": true
+   },
+   {
+    "ing": "laranja",
+    "unid": "fatia",
+    "qtd": 1,
+    "opcional": true
+   },
+   {
+    "ing": "refrigerante-limao",
+    "unid": "completar",
+    "completa": true,
+    "opcional": true
+   }
+  ],
+  "preparo": "Coloque as frutas picadas numa taça e cubra com um pouco do vinho. Deixe descansar na geladeira por pelo menos meia hora. Na hora de servir, junte gelo, o resto do vinho e o licor de laranja. Para ficar mais leve, complete com refrigerante de limão.",
+  "guarnicao": null,
+  "copo": "Taça de vinho",
+  "observacoes": "Vem do Uruguai e virou bebida de verão no Sul do Brasil. Em jarra, a fruta pode descansar no vinho por duas horas.",
+  "sabor": {
+   "principal": "frutado",
+   "secundario": null
+  },
+  "complexidade": "fácil",
+  "docura": "equilibrado",
+  "destilado": "nenhum",
+  "tecnica": [
+   "montado"
+  ],
+  "tempo": 35,
+  "alcool_calc": 10.4,
+  "alcool": "leve"
+ },
+ {
+  "id": "uva-verde-com-vinho-branco",
+  "nome": "Drink de uva verde",
+  "fonte": "https://x.com/vantaevil/status/2125282997356105829",
+  "ingredientes": [
+   {
+    "ing": "vinho-branco",
+    "unid": "ml",
+    "qtd": 100
+   },
+   {
+    "ing": "uva",
+    "unid": "unidade",
+    "qtd": 8,
+    "como": "verde, cortada ao meio"
+   },
+   {
+    "ing": "limao",
+    "unid": "fatia",
+    "qtd": 2
+   },
+   {
+    "ing": "hortela",
+    "unid": "folhas",
+    "qtd": 6
+   },
+   {
+    "ing": "refrigerante-limao",
+    "unid": "completar",
+    "completa": true
+   }
+  ],
+  "preparo": "No copo, amasse de leve as uvas, as rodelas de limão e a hortelã, só para soltar o aroma. Encha de gelo, junte o vinho branco e complete com refrigerante de limão. Mexa uma vez.",
+  "guarnicao": "Uvas congeladas no lugar de parte do gelo.",
+  "copo": "Copo alto (collins)",
+  "observacoes": "Viralizou no X em novembro de 2026, com mais de 700 mil visualizações. Usar uva congelada deixa o drink gelado sem aguar.",
+  "sabor": {
+   "principal": "frutado",
+   "secundario": "cítrico"
+  },
+  "complexidade": "fácil",
+  "docura": "equilibrado",
+  "destilado": "nenhum",
+  "tecnica": [
+   "macerado",
+   "montado"
+  ],
+  "tempo": 3,
+  "alcool_calc": 4.7,
+  "alcool": "leve"
+ },
+ {
+  "id": "caipirinha-de-rapadura",
+  "nome": "Caipirinha de rapadura",
+  "fonte": "https://www.itatiaia.com.br/gastronomia/receita-de-caipirinha-de-rapadura-com-tres-limoes/",
+  "ingredientes": [
+   {
+    "ing": "cachaca",
+    "unid": "ml",
+    "qtd": 60
+   },
+   {
+    "ing": "limao",
+    "unid": "unidade",
+    "qtd": 0.5,
+    "como": "em cubos"
+   },
+   {
+    "ing": "limao-siciliano",
+    "unid": "ml",
+    "qtd": 10,
+    "como": "suco"
+   },
+   {
+    "ing": "rapadura",
+    "unid": "colher de bar",
+    "qtd": 2,
+    "como": "ralada"
+   }
+  ],
+  "preparo": "No copo baixo, coloque os cubos de limão, o suco de limão siciliano e a rapadura ralada. Macere até a rapadura dissolver no suco. Encha de gelo, junte a cachaça e mexa.",
+  "guarnicao": null,
+  "copo": "Copo baixo duplo",
+  "observacoes": "A rapadura dá um doce de melado que o açúcar branco não tem. A versão mineira usa três limões: taiti, cravo e siciliano.",
+  "variacao_de": "caipirinha",
+  "sabor": {
+   "principal": "cítrico",
+   "secundario": "doce"
+  },
+  "complexidade": "fácil",
+  "docura": "equilibrado",
+  "destilado": "cachaça",
+  "tecnica": [
+   "macerado",
+   "montado"
+  ],
+  "tempo": 3,
+  "alcool_calc": 21.1,
+  "alcool": "médio"
+ },
+ {
+  "id": "caipirinha-de-limao-cravo",
+  "nome": "Caipirinha de limão-cravo",
+  "fonte": "https://www.receiteria.com.br/receita/caipirinha-de-limao-cravo/",
+  "ingredientes": [
+   {
+    "ing": "cachaca",
+    "unid": "ml",
+    "qtd": 50
+   },
+   {
+    "ing": "limao-cravo",
+    "unid": "unidade",
+    "qtd": 1,
+    "como": "em gomos"
+   },
+   {
+    "ing": "acucar",
+    "unid": "colher de chá",
+    "qtd": 3
+   }
+  ],
+  "preparo": "Corte o limão-cravo em gomos, tire o miolo branco e as sementes, e coloque no copo baixo com o açúcar. Macere com delicadeza, encha de gelo, junte a cachaça e mexa.",
+  "guarnicao": null,
+  "copo": "Copo baixo duplo",
+  "observacoes": "O limão-cravo (ou limão rosa) é menos ácido e mais perfumado que o taiti; pede menos açúcar.",
+  "variacao_de": "caipirinha",
+  "sabor": {
+   "principal": "cítrico",
+   "secundario": null
+  },
+  "complexidade": "fácil",
+  "docura": "equilibrado",
+  "destilado": "cachaça",
+  "tecnica": [
+   "macerado",
+   "montado"
+  ],
+  "tempo": 3,
+  "alcool_calc": 17.5,
+  "alcool": "médio"
+ },
+ {
+  "id": "caipirinha-de-tangerina",
+  "nome": "Caipirinha de tangerina",
+  "fonte": "https://www.guiadasemana.com.br/receitas/galeria/9-receitas-diferentes-de-caipirinha",
+  "ingredientes": [
+   {
+    "ing": "cachaca",
+    "unid": "ml",
+    "qtd": 50
+   },
+   {
+    "ing": "tangerina",
+    "unid": "unidade",
+    "qtd": 5,
+    "como": "gomos"
+   },
+   {
+    "ing": "acucar",
+    "unid": "colher de chá",
+    "qtd": 2
+   },
+   {
+    "ing": "pimenta-rosa",
+    "unid": "colher de chá",
+    "qtd": 0.5,
+    "opcional": true
+   }
+  ],
+  "preparo": "No copo baixo, macere os gomos de tangerina com o açúcar e a pimenta-rosa até soltar o suco. Encha de gelo, junte a cachaça e mexa.",
+  "guarnicao": null,
+  "copo": "Copo baixo duplo",
+  "observacoes": "Também se faz com mexerica ou bergamota. Tire as sementes antes de macerar, senão amarga.",
+  "variacao_de": "caipirinha",
+  "sabor": {
+   "principal": "cítrico",
+   "secundario": "frutado"
+  },
+  "complexidade": "fácil",
+  "docura": "equilibrado",
+  "destilado": "cachaça",
+  "tecnica": [
+   "macerado",
+   "montado"
+  ],
+  "tempo": 3,
+  "alcool_calc": 16.7,
+  "alcool": "médio"
+ },
+ {
+  "id": "caipirinha-de-abacaxi",
+  "nome": "Caipirinha de abacaxi com capim-santo",
+  "fonte": "https://www.guiadasemana.com.br/receitas/galeria/9-receitas-diferentes-de-caipirinha",
+  "ingredientes": [
+   {
+    "ing": "cachaca",
+    "unid": "ml",
+    "qtd": 50,
+    "alt": [
+     "vodka"
+    ]
+   },
+   {
+    "ing": "abacaxi",
+    "unid": "g",
+    "qtd": 60,
+    "como": "em cubos"
+   },
+   {
+    "ing": "capim-santo",
+    "unid": "ramos",
+    "qtd": 1,
+    "como": "um talo picado"
+   },
+   {
+    "ing": "gengibre",
+    "unid": "fatia",
+    "qtd": 2,
+    "opcional": true
+   },
+   {
+    "ing": "acucar",
+    "unid": "colher de chá",
+    "qtd": 2
+   }
+  ],
+  "preparo": "No copo baixo, macere o abacaxi, o capim-santo, o gengibre e o açúcar até soltar o suco. Encha de gelo, junte a cachaça e mexa.",
+  "guarnicao": null,
+  "copo": "Copo baixo duplo",
+  "observacoes": "Sem capim-santo, use folhas de hortelã: vira a caipirinha de abacaxi com hortelã dos quiosques de praia.",
+  "variacao_de": "caipirinha",
+  "sabor": {
+   "principal": "frutado",
+   "secundario": "herbal"
+  },
+  "complexidade": "fácil",
+  "docura": "equilibrado",
+  "destilado": "cachaça",
+  "tecnica": [
+   "macerado",
+   "montado"
+  ],
+  "tempo": 4,
+  "alcool_calc": 13.9,
+  "alcool": "médio"
+ },
+ {
+  "id": "caipiroska-de-manga",
+  "nome": "Caipiroska de manga com pimenta",
+  "fonte": "https://www.guiadasemana.com.br/receitas/galeria/9-receitas-diferentes-de-caipirinha",
+  "ingredientes": [
+   {
+    "ing": "vodka",
+    "unid": "ml",
+    "qtd": 50
+   },
+   {
+    "ing": "manga",
+    "unid": "g",
+    "qtd": 50,
+    "como": "em cubos"
+   },
+   {
+    "ing": "pimenta-dedo-de-moca",
+    "unid": "unidade",
+    "qtd": 0.5,
+    "como": "sem sementes, em pedaços"
+   },
+   {
+    "ing": "acucar",
+    "unid": "colher de chá",
+    "qtd": 2
+   }
+  ],
+  "preparo": "No copo baixo, macere a manga, a pimenta e o açúcar até soltar o suco. Encha de gelo, junte a vodka e mexa.",
+  "guarnicao": null,
+  "copo": "Copo baixo duplo",
+  "observacoes": "Comece com meia pimenta e prove: a dedo-de-moça varia muito de ardência.",
+  "variacao_de": "caipiroska",
+  "sabor": {
+   "principal": "frutado",
+   "secundario": "doce"
+  },
+  "complexidade": "fácil",
+  "docura": "equilibrado",
+  "destilado": "vodka",
+  "tecnica": [
+   "macerado",
+   "montado"
+  ],
+  "tempo": 3,
+  "alcool_calc": 15.2,
+  "alcool": "médio"
+ },
+ {
+  "id": "caipirinha-de-morango",
+  "nome": "Caipirinha de morango",
+  "fonte": "https://www.tudogostoso.com.br/receita/168304-caipirinha-de-morango.html",
+  "ingredientes": [
+   {
+    "ing": "cachaca",
+    "unid": "ml",
+    "qtd": 50,
+    "alt": [
+     "vodka"
+    ]
+   },
+   {
+    "ing": "morango",
+    "unid": "unidade",
+    "qtd": 5,
+    "como": "em pedaços"
+   },
+   {
+    "ing": "acucar",
+    "unid": "colher de chá",
+    "qtd": 2
+   },
+   {
+    "ing": "limao",
+    "unid": "unidade",
+    "qtd": 0.5,
+    "como": "em gomos",
+    "opcional": true
+   }
+  ],
+  "preparo": "No copo baixo, macere os morangos (e o limão, se usar) com o açúcar até soltar o suco. Encha de gelo, junte a cachaça e mexa.",
+  "guarnicao": null,
+  "copo": "Copo baixo duplo",
+  "observacoes": "Com vodka é a caipiroska de morango, talvez a caipifruta mais pedida do Brasil.",
+  "variacao_de": "caipirinha",
+  "sabor": {
+   "principal": "frutado",
+   "secundario": "doce"
+  },
+  "complexidade": "fácil",
+  "docura": "equilibrado",
+  "destilado": "cachaça",
+  "tecnica": [
+   "macerado",
+   "montado"
+  ],
+  "tempo": 3,
+  "alcool_calc": 15.2,
+  "alcool": "médio"
+ },
+ {
+  "id": "caipirinha-de-maracuja",
+  "nome": "Caipirinha de maracujá",
+  "fonte": "https://reddit.com/r/brasil/comments/12vly4s/a_sua_receita_de_caipirinha",
+  "ingredientes": [
+   {
+    "ing": "cachaca",
+    "unid": "ml",
+    "qtd": 50,
+    "alt": [
+     "vodka"
+    ]
+   },
+   {
+    "ing": "maracuja",
+    "unid": "unidade",
+    "qtd": 1,
+    "como": "a polpa de um"
+   },
+   {
+    "ing": "acucar",
+    "unid": "colher de chá",
+    "qtd": 3
+   }
+  ],
+  "preparo": "No copo baixo, misture a polpa do maracujá com o açúcar até dissolver. Encha de gelo, junte a cachaça e mexa bem.",
+  "guarnicao": null,
+  "copo": "Copo baixo duplo",
+  "observacoes": "Maracujá não precisa macerar: só misturar bem a polpa com o açúcar.",
+  "variacao_de": "caipirinha",
+  "sabor": {
+   "principal": "frutado",
+   "secundario": "cítrico"
+  },
+  "complexidade": "fácil",
+  "docura": "equilibrado",
+  "destilado": "cachaça",
+  "tecnica": [
+   "montado"
+  ],
+  "tempo": 2,
+  "alcool_calc": 18.3,
+  "alcool": "médio"
+ },
+ {
+  "id": "caipirinha-de-caja",
+  "nome": "Caipirinha de cajá",
+  "fonte": "https://www.receiteria.com.br/receita/caipirinha-de-caja/",
+  "ingredientes": [
+   {
+    "ing": "cachaca",
+    "unid": "ml",
+    "qtd": 50
+   },
+   {
+    "ing": "caja",
+    "unid": "ml",
+    "qtd": 60,
+    "como": "polpa"
+   },
+   {
+    "ing": "acucar",
+    "unid": "colher de chá",
+    "qtd": 2
+   },
+   {
+    "ing": "limao",
+    "unid": "unidade",
+    "qtd": 0.5,
+    "como": "em gomos",
+    "opcional": true
+   }
+  ],
+  "preparo": "No copo baixo, macere o limão com o açúcar (se usar) e junte a polpa de cajá. Encha de gelo, coloque a cachaça e mexa bem.",
+  "guarnicao": null,
+  "copo": "Copo baixo duplo",
+  "observacoes": "Cajá, ou taperebá no Norte, é azedinho e perfumado. A polpa congelada funciona bem.",
+  "variacao_de": "caipirinha",
+  "sabor": {
+   "principal": "frutado",
+   "secundario": "cítrico"
+  },
+  "complexidade": "fácil",
+  "docura": "equilibrado",
+  "destilado": "cachaça",
+  "tecnica": [
+   "macerado",
+   "montado"
+  ],
+  "tempo": 3,
+  "alcool_calc": 13.9,
+  "alcool": "médio"
+ },
+ {
+  "id": "caipirinha-de-graviola",
+  "nome": "Caipirinha de graviola",
+  "fonte": "https://reddit.com/r/SpiritsofBrazil/comments/1vva2w6/soursop_cacha%C3%A7a_a_seriously_underrated_brazilian",
+  "ingredientes": [
+   {
+    "ing": "cachaca",
+    "unid": "ml",
+    "qtd": 50
+   },
+   {
+    "ing": "graviola",
+    "unid": "g",
+    "qtd": 60,
+    "como": "polpa, sem sementes"
+   },
+   {
+    "ing": "limao",
+    "unid": "ml",
+    "qtd": 15,
+    "como": "suco"
+   },
+   {
+    "ing": "xarope-simples",
+    "unid": "ml",
+    "qtd": 15
+   }
+  ],
+  "preparo": "Na coqueteleira com gelo, coloque a cachaça, a polpa de graviola, o suco de limão e o xarope. Bata bem e sirva sem coar num copo baixo com gelo.",
+  "guarnicao": null,
+  "copo": "Copo baixo duplo",
+  "observacoes": "A graviola é doce e cremosa; o limão impede que fique pesada. Com leite condensado no lugar do limão, vira batida.",
+  "variacao_de": "caipirinha",
+  "sabor": {
+   "principal": "frutado",
+   "secundario": "cremoso"
+  },
+  "complexidade": "média",
+  "docura": "equilibrado",
+  "destilado": "cachaça",
+  "tecnica": [
+   "batido"
+  ],
+  "tempo": 3,
+  "alcool_calc": 9.5,
+  "alcool": "leve"
+ },
+ {
+  "id": "caipisaque",
+  "nome": "Caipisaquê",
+  "fonte": "https://www.agazeta.com.br/hz/gastronomia/gosta-de-saque-aprenda-a-fazer-5-drinques-com-a-bebida-0422",
+  "ingredientes": [
+   {
+    "ing": "saque",
+    "unid": "ml",
+    "qtd": 60
+   },
+   {
+    "ing": "limao",
+    "unid": "unidade",
+    "qtd": 1,
+    "como": "em gomos"
+   },
+   {
+    "ing": "acucar",
+    "unid": "colher de chá",
+    "qtd": 3
+   }
+  ],
+  "preparo": "No copo baixo, macere o limão com o açúcar até soltar o suco. Encha de gelo, junte o saquê e mexa.",
+  "guarnicao": null,
+  "copo": "Copo baixo duplo",
+  "observacoes": "Nascida nos restaurantes japoneses de São Paulo. Mais leve que a de cachaça.",
+  "variacao_de": "caipirinha",
+  "sabor": {
+   "principal": "cítrico",
+   "secundario": null
+  },
+  "complexidade": "fácil",
+  "docura": "equilibrado",
+  "destilado": "outro",
+  "tecnica": [
+   "macerado",
+   "montado"
+  ],
+  "tempo": 3,
+  "alcool_calc": 7.1,
+  "alcool": "leve"
+ },
+ {
+  "id": "caipisaque-de-kiwi",
+  "nome": "Caipisaquê de kiwi",
+  "fonte": "https://www.tudogostoso.com.br/receita/75885-caipirinha-de-saque-de-kiwi.html",
+  "ingredientes": [
+   {
+    "ing": "saque",
+    "unid": "ml",
+    "qtd": 60
+   },
+   {
+    "ing": "kiwi",
+    "unid": "unidade",
+    "qtd": 1,
+    "como": "sem casca, em cubos"
+   },
+   {
+    "ing": "acucar",
+    "unid": "colher de chá",
+    "qtd": 3
+   }
+  ],
+  "preparo": "No copo baixo, macere o kiwi com o açúcar até soltar o suco. Encha de gelo, junte o saquê e mexa.",
+  "guarnicao": null,
+  "copo": "Copo baixo duplo",
+  "observacoes": "Não macere demais: as sementes do kiwi amargam quando quebradas.",
+  "variacao_de": "caipisaque",
+  "sabor": {
+   "principal": "frutado",
+   "secundario": "cítrico"
+  },
+  "complexidade": "fácil",
+  "docura": "equilibrado",
+  "destilado": "outro",
+  "tecnica": [
+   "macerado",
+   "montado"
+  ],
+  "tempo": 3,
+  "alcool_calc": 6.5,
+  "alcool": "leve"
+ },
+ {
+  "id": "caipisaque-de-lichia",
+  "nome": "Caipisaquê de lichia",
+  "fonte": "https://www.agazeta.com.br/hz/gastronomia/gosta-de-saque-aprenda-a-fazer-5-drinques-com-a-bebida-0422",
+  "ingredientes": [
+   {
+    "ing": "saque",
+    "unid": "ml",
+    "qtd": 75
+   },
+   {
+    "ing": "lichia",
+    "unid": "unidade",
+    "qtd": 6,
+    "como": "sem caroço"
+   },
+   {
+    "ing": "xarope-simples",
+    "unid": "ml",
+    "qtd": 20
+   },
+   {
+    "ing": "pitaya",
+    "unid": "fatia",
+    "qtd": 1,
+    "como": "um quarto da fruta",
+    "opcional": true
+   }
+  ],
+  "preparo": "No copo baixo, macere as lichias (e a pitaya, se usar) com o xarope até soltar o suco. Encha de gelo, junte o saquê e mexa.",
+  "guarnicao": null,
+  "copo": "Copo baixo duplo",
+  "observacoes": "Com lichia em calda, use menos xarope.",
+  "variacao_de": "caipisaque",
+  "sabor": {
+   "principal": "frutado",
+   "secundario": "doce"
+  },
+  "complexidade": "fácil",
+  "docura": "doce",
+  "destilado": "outro",
+  "tecnica": [
+   "macerado",
+   "montado"
+  ],
+  "tempo": 3,
+  "alcool_calc": 6.6,
+  "alcool": "leve"
+ },
+ {
+  "id": "caipisaque-de-frutas-vermelhas",
+  "nome": "Caipisaquê de frutas vermelhas",
+  "fonte": "https://www.receiteria.com.br/receita/caipirinha-de-frutas-vermelhas-com-saque/",
+  "ingredientes": [
+   {
+    "ing": "saque",
+    "unid": "ml",
+    "qtd": 60
+   },
+   {
+    "ing": "frutas-vermelhas",
+    "unid": "g",
+    "qtd": 50
+   },
+   {
+    "ing": "acucar",
+    "unid": "colher de chá",
+    "qtd": 3
+   },
+   {
+    "ing": "limao",
+    "unid": "unidade",
+    "qtd": 0.5,
+    "como": "em gomos",
+    "opcional": true
+   }
+  ],
+  "preparo": "No copo baixo, macere as frutas vermelhas (e o limão, se usar) com o açúcar até soltar o suco. Encha de gelo, junte o saquê e mexa.",
+  "guarnicao": null,
+  "copo": "Copo baixo duplo",
+  "observacoes": "Mix congelado funciona: deixe descongelar uns minutos antes de macerar.",
+  "variacao_de": "caipisaque",
+  "sabor": {
+   "principal": "frutado",
+   "secundario": "cítrico"
+  },
+  "complexidade": "fácil",
+  "docura": "equilibrado",
+  "destilado": "outro",
+  "tecnica": [
+   "macerado",
+   "montado"
+  ],
+  "tempo": 3,
+  "alcool_calc": 6.0,
+  "alcool": "leve"
+ },
+ {
+  "id": "gin-tonica-de-maracuja",
+  "nome": "Gin tônica de maracujá",
+  "fonte": "https://www.folhavitoria.com.br/cultura/gin-tonica-veja-10-receitas-diferentes-para-drinks-com-gin/",
+  "ingredientes": [
+   {
+    "ing": "gin",
+    "unid": "ml",
+    "qtd": 50
+   },
+   {
+    "ing": "maracuja",
+    "unid": "colher de sopa",
+    "qtd": 2,
+    "como": "polpa"
+   },
+   {
+    "ing": "agua-tonica",
+    "unid": "ml",
+    "qtd": 100,
+    "completa": true
+   }
+  ],
+  "preparo": "Encha uma taça grande de gelo. Coloque a polpa de maracujá e o gin, mexa para soltar a polpa e complete com a água tônica bem gelada, despejando devagar.",
+  "guarnicao": "Casca de limão ou folhas de hortelã.",
+  "copo": "Taça balão",
+  "observacoes": "A gin tônica mais pedida dos bares brasileiros. Uma fatia de gengibre combina.",
+  "variacao_de": "gin-tonica",
+  "sabor": {
+   "principal": "frutado",
+   "secundario": "amargo"
+  },
+  "complexidade": "fácil",
+  "docura": "equilibrado",
+  "destilado": "gin",
+  "tecnica": [
+   "montado"
+  ],
+  "tempo": 2,
+  "alcool_calc": 10.4,
+  "alcool": "leve"
+ },
+ {
+  "id": "gin-tonica-de-goiaba",
+  "nome": "Gin tônica de goiaba",
+  "fonte": "https://www.receiteria.com.br/receita/gin-tonica-com-goiaba/",
+  "ingredientes": [
+   {
+    "ing": "gin",
+    "unid": "ml",
+    "qtd": 50
+   },
+   {
+    "ing": "goiaba",
+    "unid": "ml",
+    "qtd": 50,
+    "como": "polpa ou suco"
+   },
+   {
+    "ing": "agua-tonica",
+    "unid": "completar",
+    "completa": true
+   }
+  ],
+  "preparo": "Encha uma taça grande de gelo. Coloque a goiaba e o gin, mexa e complete com água tônica gelada.",
+  "guarnicao": "Alecrim (opcional).",
+  "copo": "Taça balão",
+  "variacao_de": "gin-tonica",
+  "sabor": {
+   "principal": "frutado",
+   "secundario": "amargo"
+  },
+  "complexidade": "fácil",
+  "docura": "equilibrado",
+  "destilado": "gin",
+  "tecnica": [
+   "montado"
+  ],
+  "tempo": 2,
+  "alcool_calc": 9.8,
+  "alcool": "leve"
+ },
+ {
+  "id": "gin-tonica-de-cupuacu",
+  "nome": "Gin tônica de cupuaçu",
+  "fonte": "https://tiktok.com/@vitorporpino/video/7263483224775609605",
+  "ingredientes": [
+   {
+    "ing": "gin",
+    "unid": "ml",
+    "qtd": 50
+   },
+   {
+    "ing": "cupuacu",
+    "unid": "g",
+    "qtd": 100,
+    "como": "polpa, em pedacinhos"
+   },
+   {
+    "ing": "xarope-simples",
+    "unid": "ml",
+    "qtd": 20
+   },
+   {
+    "ing": "agua-tonica",
+    "unid": "completar",
+    "completa": true
+   }
+  ],
+  "preparo": "Na coqueteleira com gelo, bata o gin com o xarope. Coloque os pedacinhos de polpa de cupuaçu numa taça cheia de gelo, despeje o gin por cima e complete com água tônica.",
+  "guarnicao": null,
+  "copo": "Taça balão",
+  "observacoes": "Do perfil @vitorporpino. O original termina com xarope de pitaya por cima.",
+  "variacao_de": "gin-tonica",
+  "sabor": {
+   "principal": "frutado",
+   "secundario": "cremoso"
+  },
+  "complexidade": "média",
+  "docura": "equilibrado",
+  "destilado": "gin",
+  "tecnica": [
+   "batido",
+   "montado"
+  ],
+  "tempo": 4,
+  "alcool_calc": 5.8,
+  "alcool": "leve"
+ },
+ {
+  "id": "gin-com-melancia",
+  "nome": "Gin com melancia",
+  "fonte": "https://www.receiteria.com.br/receita/gin-com-melancia/",
+  "ingredientes": [
+   {
+    "ing": "gin",
+    "unid": "ml",
+    "qtd": 50
+   },
+   {
+    "ing": "melancia",
+    "unid": "ml",
+    "qtd": 100,
+    "como": "suco, sem açúcar"
+   },
+   {
+    "ing": "energetico",
+    "unid": "completar",
+    "completa": true,
+    "alt": [
+     "agua-tonica"
+    ]
+   }
+  ],
+  "preparo": "Bata a melancia sem sementes no liquidificador e coe. Num copo grande cheio de gelo, coloque o gin e o suco de melancia e complete com energético. Mexa uma vez.",
+  "guarnicao": "Triângulo de melancia.",
+  "copo": "Copo grande (copão)",
+  "observacoes": "Com tônica no lugar do energético fica menos doce.",
+  "sabor": {
+   "principal": "frutado",
+   "secundario": "doce"
+  },
+  "complexidade": "fácil",
+  "docura": "doce",
+  "destilado": "gin",
+  "tecnica": [
+   "montado"
+  ],
+  "tempo": 4,
+  "alcool_calc": 7.6,
+  "alcool": "leve"
+ },
+ {
+  "id": "copao",
+  "nome": "Copão",
+  "fonte": "https://www.receiteria.com.br/receita/gin-de-maca-verde/",
+  "ingredientes": [
+   {
+    "ing": "gin",
+    "unid": "ml",
+    "qtd": 60
+   },
+   {
+    "ing": "energetico",
+    "unid": "completar",
+    "completa": true
+   },
+   {
+    "ing": "limao",
+    "unid": "ml",
+    "qtd": 15,
+    "como": "suco",
+    "opcional": true
+   }
+  ],
+  "preparo": "Encha um copo grande de gelo (o de adega tem 700 ml). Coloque o gin e o suco de limão e complete com o energético. Mexa uma vez.",
+  "guarnicao": null,
+  "copo": "Copo grande (copão)",
+  "observacoes": "O drink das adegas e dos pancadões: gin com energético num copo de 700 ml. A graça está no gelo saborizado (de coco, maracujá, melancia, maçã verde) e no energético de sabor.",
+  "sabor": {
+   "principal": "doce",
+   "secundario": null
+  },
+  "complexidade": "fácil",
+  "docura": "doce",
+  "destilado": "gin",
+  "tecnica": [
+   "montado"
+  ],
+  "tempo": 1,
+  "alcool_calc": 15.1,
+  "alcool": "médio"
+ },
+ {
+  "id": "gela-cranio",
+  "nome": "Gela Crânio",
+  "fonte": "https://tiktok.com/@saidera_drinks/video/7299940235171925253",
+  "ingredientes": [
+   {
+    "ing": "vodka",
+    "unid": "ml",
+    "qtd": 60
+   },
+   {
+    "ing": "morango",
+    "unid": "ml",
+    "qtd": 40,
+    "como": "suco (pode ser de pó)"
+   },
+   {
+    "ing": "maracuja",
+    "unid": "ml",
+    "qtd": 40,
+    "como": "suco (pode ser de pó)"
+   },
+   {
+    "ing": "energetico",
+    "unid": "completar",
+    "completa": true,
+    "nota": "de melancia"
+   }
+  ],
+  "preparo": "Encha um copo grande de gelo. Junte a vodka e os sucos de morango e de maracujá e complete com energético. Mexa bem.",
+  "guarnicao": null,
+  "copo": "Copo grande (copão)",
+  "observacoes": "Receita do perfil @saidera_drinks: um envelope de suco em pó de cada sabor, duas doses de vodka e energético de melancia.",
+  "sabor": {
+   "principal": "frutado",
+   "secundario": "doce"
+  },
+  "complexidade": "fácil",
+  "docura": "doce",
+  "destilado": "vodka",
+  "tecnica": [
+   "montado"
+  ],
+  "tempo": 2,
+  "alcool_calc": 9.6,
+  "alcool": "leve"
+ }
+]

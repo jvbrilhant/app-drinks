@@ -238,21 +238,21 @@ function updateCasaDone(){
   document.getElementById('casa-n').textContent=casaSel.length?casaSel.length+(casaSel.length===1?' marcado':' marcados'):'';
 }
 /* só oferece o que aparece em alguma receita: o resto não muda resultado */
-function ingsDasReceitas(){
-  const usados=new Set();
-  recipes.filter(r=>!r.arquivado).forEach(r=>(r.ingredientes||[]).forEach(l=>{usados.add(l.ing);(l.alt||[]).forEach(a=>usados.add(a));}));
-  return ingList.filter(i=>usados.has(i.id)&&SEMPRE.indexOf(i.id)<0);
+/* Tudo o que está na lista de ingredientes, não só o que as receitas de hoje usam:
+   quem tem suco de goiaba marca agora, e a receita que chegar depois já aparece. */
+function ingsParaMarcar(){
+  return ingList.filter(i=>SEMPRE.indexOf(i.id)<0);
 }
 function renderCasaPick(){
   const raw=document.getElementById('casa-q').value.trim(), q=norm(raw);
-  const list=ingsDasReceitas().filter(i=>matchIng(i,q));
+  const list=ingsParaMarcar().filter(i=>matchIng(i,q));
   const row=i=>'<label class="pick-row"><input type="checkbox"'+(casaSel.indexOf(i.id)>=0?' checked':'')+
-    ' onchange="casaToggle(\''+esc(i.id)+'\',this.checked)"><span>'+esc(i.nome)+'</span>'+(q?'<small>'+esc(i.categoria)+'</small>':'')+'</label>';
+    ' onchange="casaToggle(\''+esc(i.id)+'\',this.checked)"><span>'+esc(i.nome)+'</span>'+(q?'<small>'+esc(catNome(i.categoria))+'</small>':'')+'</label>';
   let h='';
-  if(q) h=list.length?list.map(row).join(''):'<p class="casa-nada">Nenhuma receita usa “'+esc(raw)+'”.</p>';
+  if(q) h=list.length?list.map(row).join(''):'<p class="casa-nada">Nenhum ingrediente com “'+esc(raw)+'”.</p>';
   else CATEGORIAS_ING.forEach(c=>{
     const g=list.filter(i=>(i.categoria||'outro')===c||(c==='outro'&&CATEGORIAS_ING.indexOf(i.categoria)<0));
-    if(g.length) h+='<p class="pick-cat">'+esc(cap(c))+'</p>'+g.map(row).join('');
+    if(g.length) h+='<p class="pick-cat">'+esc(catNome(c))+'</p>'+g.map(row).join('');
   });
   document.getElementById('casa-list').innerHTML=h;
   updateCasaDone();

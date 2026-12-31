@@ -11,12 +11,14 @@ AQUI = pathlib.Path(__file__).parent
 # volume aproximado, em ml, de cada unidade que aparece nas receitas
 UNIDADE_ML = {
     "ml": 1, "dash": 0.8, "gotas": 0.05, "colher de bar": 5, "colher de chá": 5,
-    "cubo": 2, "ramos": 0, "folhas": 0, "pitada": 0, "fatia": 0,
+    "cubo": 2, "colher de sopa": 15, "g": 1, "ramos": 0, "folhas": 0, "pitada": 0, "fatia": 0,
     "completar": 90,   # completar um copo alto com gelo
     "splash": 20,      # "um pouco de"
 }
 # volume quando a unidade é "unidade" (uma fruta, uma clara)
-UNIDADE_POR_INGREDIENTE = {"limao": 30, "limao-siciliano": 40, "ovo": 30}
+UNIDADE_POR_INGREDIENTE = {"limao": 30, "limao-siciliano": 40, "ovo": 30,
+    # fruta macerada: o suco que ela solta
+    "limao-cravo": 30, "maracuja": 30, "kiwi": 40, "morango": 10, "tangerina": 8, "lichia": 8, "uva": 5}
 
 # água que o gelo acrescenta, por técnica (fator sobre o volume da mistura)
 DILUICAO = {"liquidificador": 1.6, "batido": 1.5, "mexido": 1.3, "macerado": 1.2, "montado": 1.15}

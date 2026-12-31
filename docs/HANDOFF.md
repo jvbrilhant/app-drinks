@@ -142,6 +142,30 @@ conversa de 16/11/2026, depois que a pasta original no Mac se perdeu.
   resto. "Tenho" marca o ingrediente na geladeira e a tela recalcula. "Mandar a
   lista" abre o compartilhamento do celular com o texto pronto. Não é uma lista
   à parte: ela se refaz sozinha a partir do que está marcado.
+- **Lote 3: 34 receitas brasileiras e 53 ingredientes** (31/12/2026, pedido do
+  João: "pelo menos 30 brasileiras", de fontes variadas, inclusive caseiras e
+  de influenciadores). Em `catalogo/drinks-lote-03.json`; total de 119
+  receitas. Batidas (amendoim, morango, doce de leite), boteco e festa (Samba
+  em Berlim, Capeta, Espanhola, Vinho quente, Raspadinha de melancia, Pinga com
+  mel, Limonada suíça com cachaça, Ponche, Clericot), 10 caipirinhas de fruta, 4
+  caipisaquês, gin tônicas de maracujá, goiaba e cupuaçu, e os de adega e rede
+  social (Copão, Gin com melancia, Gela Crânio, Drink de uva verde). Cada ficha
+  guarda a fonte: Reddit, Instagram, TikTok, Facebook, X, TudoGostoso,
+  Receiteria, Guia da Semana. Medidas de jarra reduzidas para um copo, preparo
+  reescrito. Revisar como os outros lotes.
+  - Ingredientes novos: sucos e frutas (goiaba, morango, melancia, manga, uva,
+    maçã, tangerina, acerola, cajá, cupuaçu, açaí, graviola, jabuticaba,
+    pitanga, tamarindo, umbu, frutas vermelhas e outras), saquê, vinho tinto e
+    rosé, guaraná, energético, refrigerante de limão, água de coco, chá-mate,
+    rapadura, açúcar mascavo, doce de leite, paçoca, amendoim, ervas e
+    pimentas. A fruta vale pela fruta e pelo suco ("suco de goiaba" é apelido
+    de Goiaba).
+  - **A Geladeira agora mostra todos os ingredientes da lista**, não só os que
+    alguma receita usa: quem tem suco de goiaba marca já. Grupos com nome de
+    gente ("Frutas e sucos", "Refrigerantes e misturadores"…), via `catNome()`.
+  - Unidades novas: `g` e `colher de sopa`. O cálculo de álcool passou a contar
+    o suco de fruta macerada (morango, maracujá, kiwi…), senão toda caipifruta
+    saía "forte".
 
 **Esperando o João:**
 0. ~~Rodar `docs/catalogo.sql` no Supabase~~ — feito pelo João em 31/12/2026;

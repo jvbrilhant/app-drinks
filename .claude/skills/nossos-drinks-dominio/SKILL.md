@@ -131,6 +131,10 @@ semanas o acervo tem cinco limões diferentes.
 
 Ordem: **seleção manual primeiro, foto depois.**
 
+A tela de marcar mostra **todos os ingredientes da lista**, não só os usados
+pelas receitas: a pessoa marca o que tem, e a receita que chegar depois já
+conta. Fruta e suco são o mesmo ingrediente.
+
 Duas listas, não uma:
 - "Você faz agora"
 - "Falta 1 ingrediente" ← é a parte mais viciante
@@ -187,6 +191,13 @@ Leite de onça, Macunaíma, Jorge Amado…). Para os de fora da IBA: escolher a
 versão de bar mais citada, em dose individual, guardar a fonte na ficha e
 reescrever o preparo. Sabor pode ficar em branco quando nenhuma das seis
 opções serve.
+
+O lote 3 (31/12/2026) trouxe 34 brasileiros de fontes caseiras e de rede
+social (Reddit, Instagram, TikTok, Facebook, X, sites de receita), a pedido do
+João. Mesma regra: ingrediente e medida são informação funcional; o texto é
+nosso. Receita de jarra vira dose de um copo, e a medida de jarra vai para as
+observações. Fruta que é decoração ou "a que tiver" entra como opcional, senão
+a geladeira nunca libera o drink.
 
 ### Não usar
 
