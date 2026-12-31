@@ -1,46 +1,1004 @@
 [
-  {"id":"gin","nome":"Gin","categoria":"destilado","teor":40,"apelidos":["gin","dry gin","london dry gin","gin seco"]},
-  {"id":"vodka","nome":"Vodka","categoria":"destilado","teor":40,"apelidos":["vodka","smirnoff vodka","vodca"]},
-  {"id":"rum-branco","nome":"Rum branco","categoria":"destilado","teor":40,"apelidos":["white rum","white cuban ron","cuban rum","rum cubano","ron blanco","rum prata"]},
-  {"id":"cachaca","nome":"Cachaça","categoria":"destilado","teor":40,"apelidos":["cachaça","cachaca","pinga"]},
-  {"id":"tequila","nome":"Tequila","categoria":"destilado","teor":40,"apelidos":["tequila","tequila 100% agave","100% agave tequila","tequila blanco"]},
-  {"id":"bourbon","nome":"Bourbon","categoria":"destilado","teor":43,"apelidos":["bourbon","bourbon whiskey","uísque bourbon"]},
-  {"id":"whiskey-rye","nome":"Rye whiskey","categoria":"destilado","teor":45,"apelidos":["rye whiskey","rye","whiskey de centeio","uísque de centeio"]},
-  {"id":"cognac","nome":"Cognac","categoria":"destilado","teor":40,"apelidos":["cognac","conhaque","brandy francês"]},
-  {"id":"pisco","nome":"Pisco","categoria":"destilado","teor":40,"apelidos":["pisco"]},
-  {"id":"absinto","nome":"Absinto","categoria":"destilado","teor":60,"apelidos":["absinthe","absinto","pernod","herbsaint"]},
-
-  {"id":"triple-sec","nome":"Triple sec","categoria":"licor","teor":40,"apelidos":["triple sec","cointreau","licor de laranja"]},
-  {"id":"licor-cafe","nome":"Licor de café","categoria":"licor","teor":20,"apelidos":["coffee liqueur","kahlúa","kahlua","licor de café"]},
-
-  {"id":"campari","nome":"Campari","categoria":"aperitivo","teor":25,"apelidos":["campari","bitter campari"]},
-  {"id":"aperol","nome":"Aperol","categoria":"aperitivo","teor":11,"apelidos":["aperol"]},
-  {"id":"cynar","nome":"Cynar","categoria":"aperitivo","teor":16.5,"apelidos":["cynar"]},
-  {"id":"vermute-rosso","nome":"Vermute rosso","categoria":"vinho","teor":16,"apelidos":["sweet red vermouth","sweet vermouth","sweet vermouth cinzano rosso","vermute tinto","vermute doce","vermute vermelho","cinzano rosso","martini rosso"]},
-  {"id":"vermute-seco","nome":"Vermute seco","categoria":"vinho","teor":18,"apelidos":["dry vermouth","vermute dry","vermute branco seco","martini extra dry","noilly prat"]},
-  {"id":"espumante","nome":"Espumante","categoria":"vinho","teor":12,"apelidos":["champagne","chilled champagne","prosecco","sparkling wine","brut","cava","champanhe"]},
-
-  {"id":"angostura","nome":"Angostura","categoria":"bitter","teor":44.7,"apelidos":["angostura","angostura bitters","aromatic bitters","bitter aromático"]},
-  {"id":"peychauds","nome":"Peychaud's","categoria":"bitter","teor":35,"apelidos":["peychaud's bitters","peychaud’s bitters","peychauds"]},
-
-  {"id":"limao","nome":"Limão","categoria":"fruta","teor":0,"apelidos":["lime","fresh lime","fresh lime juice","lime juice","freshly squeezed lime juice","suco de limão","limão taiti","limão tahiti"]},
-  {"id":"limao-siciliano","nome":"Limão siciliano","categoria":"fruta","teor":0,"apelidos":["lemon","fresh lemon juice","lemon juice","freshly squeezed lemon juice","suco de limão siciliano"]},
-  {"id":"abacaxi","nome":"Abacaxi","categoria":"fruta","teor":0,"apelidos":["pineapple","fresh pineapple juice","pineapple juice","suco de abacaxi"]},
-  {"id":"hortela","nome":"Hortelã","categoria":"erva","teor":0,"apelidos":["mint","mint leaves","mint sprigs","fresh mint","menta"]},
-
-  {"id":"acucar","nome":"Açúcar","categoria":"adoçante","teor":0,"apelidos":["sugar","white cane sugar","superfine sugar","sugar cube","caster sugar","açúcar refinado","açúcar cristal","açúcar em cubo"]},
-  {"id":"xarope-simples","nome":"Xarope simples","categoria":"adoçante","teor":0,"apelidos":["simple syrup","sugar syrup","xarope de açúcar","calda de açúcar"]},
-
-  {"id":"agua-com-gas","nome":"Água com gás","categoria":"misturador","teor":0,"apelidos":["soda water","club soda","soda","água gaseificada"]},
-  {"id":"refrigerante-cola","nome":"Refrigerante de cola","categoria":"misturador","teor":0,"apelidos":["cola","coca-cola","coca","pepsi"]},
-  {"id":"ginger-beer","nome":"Ginger beer","categoria":"misturador","teor":0,"apelidos":["ginger beer","cerveja de gengibre"]},
-  {"id":"agua","nome":"Água","categoria":"misturador","teor":0,"apelidos":["water","plain water","água filtrada"]},
-  {"id":"cafe","nome":"Café","categoria":"misturador","teor":0,"apelidos":["espresso","strong espresso","café espresso","coffee"]},
-
-  {"id":"ovo","nome":"Ovo","categoria":"laticínio e ovo","teor":0,"apelidos":["egg","egg white","raw whole egg white","clara de ovo","clara","egg yolk","gema"]},
-  {"id":"creme-de-leite","nome":"Creme de leite fresco","categoria":"laticínio e ovo","teor":0,"apelidos":["cream","fresh cream","heavy cream","creme de leite"]},
-  {"id":"creme-de-coco","nome":"Creme de coco","categoria":"laticínio e ovo","teor":0,"apelidos":["coconut cream","cream of coconut","coco lópez"]},
-
-  {"id":"agua-flor-laranjeira","nome":"Água de flor de laranjeira","categoria":"aromatizante","teor":0,"apelidos":["orange flower water","água de flor de laranja"]},
-  {"id":"extrato-baunilha","nome":"Extrato de baunilha","categoria":"aromatizante","teor":0,"apelidos":["vanilla extract","essência de baunilha"]}
+ {
+  "id": "gin",
+  "nome": "Gin",
+  "categoria": "destilado",
+  "teor": 40,
+  "apelidos": [
+   "gin",
+   "dry gin",
+   "london dry gin",
+   "gin seco"
+  ]
+ },
+ {
+  "id": "vodka",
+  "nome": "Vodka",
+  "categoria": "destilado",
+  "teor": 40,
+  "apelidos": [
+   "vodka",
+   "smirnoff vodka",
+   "vodca"
+  ]
+ },
+ {
+  "id": "rum-branco",
+  "nome": "Rum branco",
+  "categoria": "destilado",
+  "teor": 40,
+  "apelidos": [
+   "white rum",
+   "white cuban ron",
+   "cuban rum",
+   "rum cubano",
+   "ron blanco",
+   "rum prata"
+  ]
+ },
+ {
+  "id": "cachaca",
+  "nome": "Cachaça",
+  "categoria": "destilado",
+  "teor": 40,
+  "apelidos": [
+   "cachaça",
+   "cachaca",
+   "pinga"
+  ]
+ },
+ {
+  "id": "tequila",
+  "nome": "Tequila",
+  "categoria": "destilado",
+  "teor": 40,
+  "apelidos": [
+   "tequila",
+   "tequila 100% agave",
+   "100% agave tequila",
+   "tequila blanco"
+  ]
+ },
+ {
+  "id": "bourbon",
+  "nome": "Bourbon",
+  "categoria": "destilado",
+  "teor": 43,
+  "apelidos": [
+   "bourbon",
+   "bourbon whiskey",
+   "uísque bourbon"
+  ]
+ },
+ {
+  "id": "whiskey-rye",
+  "nome": "Rye whiskey",
+  "categoria": "destilado",
+  "teor": 45,
+  "apelidos": [
+   "rye whiskey",
+   "rye",
+   "whiskey de centeio",
+   "uísque de centeio"
+  ]
+ },
+ {
+  "id": "cognac",
+  "nome": "Cognac",
+  "categoria": "destilado",
+  "teor": 40,
+  "apelidos": [
+   "cognac",
+   "conhaque",
+   "brandy francês"
+  ]
+ },
+ {
+  "id": "pisco",
+  "nome": "Pisco",
+  "categoria": "destilado",
+  "teor": 40,
+  "apelidos": [
+   "pisco"
+  ]
+ },
+ {
+  "id": "absinto",
+  "nome": "Absinto",
+  "categoria": "destilado",
+  "teor": 60,
+  "apelidos": [
+   "absinthe",
+   "absinto",
+   "pernod",
+   "herbsaint"
+  ]
+ },
+ {
+  "id": "triple-sec",
+  "nome": "Triple sec",
+  "categoria": "licor",
+  "teor": 40,
+  "apelidos": [
+   "triple sec",
+   "cointreau",
+   "licor de laranja"
+  ]
+ },
+ {
+  "id": "licor-cafe",
+  "nome": "Licor de café",
+  "categoria": "licor",
+  "teor": 20,
+  "apelidos": [
+   "coffee liqueur",
+   "kahlúa",
+   "kahlua",
+   "licor de café"
+  ]
+ },
+ {
+  "id": "campari",
+  "nome": "Campari",
+  "categoria": "aperitivo",
+  "teor": 25,
+  "apelidos": [
+   "campari",
+   "bitter campari"
+  ]
+ },
+ {
+  "id": "aperol",
+  "nome": "Aperol",
+  "categoria": "aperitivo",
+  "teor": 11,
+  "apelidos": [
+   "aperol"
+  ]
+ },
+ {
+  "id": "cynar",
+  "nome": "Cynar",
+  "categoria": "aperitivo",
+  "teor": 16.5,
+  "apelidos": [
+   "cynar"
+  ]
+ },
+ {
+  "id": "vermute-rosso",
+  "nome": "Vermute rosso",
+  "categoria": "vinho",
+  "teor": 16,
+  "apelidos": [
+   "sweet red vermouth",
+   "sweet vermouth",
+   "sweet vermouth cinzano rosso",
+   "vermute tinto",
+   "vermute doce",
+   "vermute vermelho",
+   "cinzano rosso",
+   "martini rosso"
+  ]
+ },
+ {
+  "id": "vermute-seco",
+  "nome": "Vermute seco",
+  "categoria": "vinho",
+  "teor": 18,
+  "apelidos": [
+   "dry vermouth",
+   "vermute dry",
+   "vermute branco seco",
+   "martini extra dry",
+   "noilly prat"
+  ]
+ },
+ {
+  "id": "espumante",
+  "nome": "Espumante",
+  "categoria": "vinho",
+  "teor": 12,
+  "apelidos": [
+   "champagne",
+   "chilled champagne",
+   "prosecco",
+   "sparkling wine",
+   "brut",
+   "cava",
+   "champanhe"
+  ]
+ },
+ {
+  "id": "angostura",
+  "nome": "Angostura",
+  "categoria": "bitter",
+  "teor": 44.7,
+  "apelidos": [
+   "angostura",
+   "angostura bitters",
+   "aromatic bitters",
+   "bitter aromático"
+  ]
+ },
+ {
+  "id": "peychauds",
+  "nome": "Peychaud's",
+  "categoria": "bitter",
+  "teor": 35,
+  "apelidos": [
+   "peychaud's bitters",
+   "peychaud’s bitters",
+   "peychauds"
+  ]
+ },
+ {
+  "id": "limao",
+  "nome": "Limão",
+  "categoria": "fruta",
+  "teor": 0,
+  "apelidos": [
+   "lime",
+   "fresh lime",
+   "fresh lime juice",
+   "lime juice",
+   "freshly squeezed lime juice",
+   "suco de limão",
+   "limão taiti",
+   "limão tahiti"
+  ]
+ },
+ {
+  "id": "limao-siciliano",
+  "nome": "Limão siciliano",
+  "categoria": "fruta",
+  "teor": 0,
+  "apelidos": [
+   "lemon",
+   "fresh lemon juice",
+   "lemon juice",
+   "freshly squeezed lemon juice",
+   "suco de limão siciliano"
+  ]
+ },
+ {
+  "id": "abacaxi",
+  "nome": "Abacaxi",
+  "categoria": "fruta",
+  "teor": 0,
+  "apelidos": [
+   "pineapple",
+   "fresh pineapple juice",
+   "pineapple juice",
+   "suco de abacaxi"
+  ]
+ },
+ {
+  "id": "hortela",
+  "nome": "Hortelã",
+  "categoria": "erva",
+  "teor": 0,
+  "apelidos": [
+   "mint",
+   "mint leaves",
+   "mint sprigs",
+   "fresh mint",
+   "menta"
+  ]
+ },
+ {
+  "id": "acucar",
+  "nome": "Açúcar",
+  "categoria": "adoçante",
+  "teor": 0,
+  "apelidos": [
+   "sugar",
+   "white cane sugar",
+   "superfine sugar",
+   "sugar cube",
+   "caster sugar",
+   "açúcar refinado",
+   "açúcar cristal",
+   "açúcar em cubo"
+  ]
+ },
+ {
+  "id": "xarope-simples",
+  "nome": "Xarope simples",
+  "categoria": "adoçante",
+  "teor": 0,
+  "apelidos": [
+   "simple syrup",
+   "sugar syrup",
+   "xarope de açúcar",
+   "calda de açúcar"
+  ]
+ },
+ {
+  "id": "agua-com-gas",
+  "nome": "Água com gás",
+  "categoria": "misturador",
+  "teor": 0,
+  "apelidos": [
+   "soda water",
+   "club soda",
+   "soda",
+   "água gaseificada"
+  ]
+ },
+ {
+  "id": "refrigerante-cola",
+  "nome": "Refrigerante de cola",
+  "categoria": "misturador",
+  "teor": 0,
+  "apelidos": [
+   "cola",
+   "coca-cola",
+   "coca",
+   "pepsi"
+  ]
+ },
+ {
+  "id": "ginger-beer",
+  "nome": "Ginger beer",
+  "categoria": "misturador",
+  "teor": 0,
+  "apelidos": [
+   "ginger beer",
+   "cerveja de gengibre"
+  ]
+ },
+ {
+  "id": "agua",
+  "nome": "Água",
+  "categoria": "misturador",
+  "teor": 0,
+  "apelidos": [
+   "water",
+   "plain water",
+   "água filtrada"
+  ]
+ },
+ {
+  "id": "cafe",
+  "nome": "Café",
+  "categoria": "misturador",
+  "teor": 0,
+  "apelidos": [
+   "espresso",
+   "strong espresso",
+   "café espresso",
+   "coffee"
+  ]
+ },
+ {
+  "id": "ovo",
+  "nome": "Ovo",
+  "categoria": "laticínio e ovo",
+  "teor": 0,
+  "apelidos": [
+   "egg",
+   "egg white",
+   "raw whole egg white",
+   "clara de ovo",
+   "clara",
+   "egg yolk",
+   "gema"
+  ]
+ },
+ {
+  "id": "creme-de-leite",
+  "nome": "Creme de leite fresco",
+  "categoria": "laticínio e ovo",
+  "teor": 0,
+  "apelidos": [
+   "cream",
+   "fresh cream",
+   "heavy cream",
+   "creme de leite"
+  ]
+ },
+ {
+  "id": "creme-de-coco",
+  "nome": "Creme de coco",
+  "categoria": "laticínio e ovo",
+  "teor": 0,
+  "apelidos": [
+   "coconut cream",
+   "cream of coconut",
+   "coco lópez"
+  ]
+ },
+ {
+  "id": "agua-flor-laranjeira",
+  "nome": "Água de flor de laranjeira",
+  "categoria": "aromatizante",
+  "teor": 0,
+  "apelidos": [
+   "orange flower water",
+   "água de flor de laranja"
+  ]
+ },
+ {
+  "id": "extrato-baunilha",
+  "nome": "Extrato de baunilha",
+  "categoria": "aromatizante",
+  "teor": 0,
+  "apelidos": [
+   "vanilla extract",
+   "essência de baunilha"
+  ]
+ },
+ {
+  "id": "rum-escuro",
+  "nome": "Rum escuro",
+  "categoria": "destilado",
+  "teor": 40,
+  "apelidos": [
+   "dark rum",
+   "goslings rum",
+   "jamaican dark rum",
+   "black rum",
+   "rum preto"
+  ]
+ },
+ {
+  "id": "rum-envelhecido",
+  "nome": "Rum envelhecido",
+  "categoria": "destilado",
+  "teor": 40,
+  "apelidos": [
+   "aged rum",
+   "amber rum",
+   "gold rum",
+   "rum ouro",
+   "rum dourado",
+   "amber jamaican rum"
+  ]
+ },
+ {
+  "id": "whisky-escoces",
+  "nome": "Whisky escocês",
+  "categoria": "destilado",
+  "teor": 40,
+  "apelidos": [
+   "scotch",
+   "scotch whisky",
+   "blended scotch whisky",
+   "uísque escocês"
+  ]
+ },
+ {
+  "id": "whisky-irlandes",
+  "nome": "Whisky irlandês",
+  "categoria": "destilado",
+  "teor": 40,
+  "apelidos": [
+   "irish whiskey",
+   "uísque irlandês"
+  ]
+ },
+ {
+  "id": "mezcal",
+  "nome": "Mezcal",
+  "categoria": "destilado",
+  "teor": 40,
+  "apelidos": [
+   "mezcal",
+   "mescal"
+  ]
+ },
+ {
+  "id": "gabriela",
+  "nome": "Cachaça Gabriela (cravo e canela)",
+  "categoria": "destilado",
+  "teor": 30,
+  "apelidos": [
+   "gabriela",
+   "gabriela cravo e canela",
+   "cachaça de cravo e canela",
+   "canelinha"
+  ]
+ },
+ {
+  "id": "licor-cacau",
+  "nome": "Licor de cacau",
+  "categoria": "licor",
+  "teor": 25,
+  "apelidos": [
+   "crème de cacao",
+   "creme de cacao",
+   "creme de cacau",
+   "crème de cacao (white)",
+   "crème de cacao (brown)"
+  ]
+ },
+ {
+  "id": "licor-menta",
+  "nome": "Licor de menta",
+  "categoria": "licor",
+  "teor": 24,
+  "apelidos": [
+   "crème de menthe",
+   "creme de menthe",
+   "green crème de menthe",
+   "white crème de menthe",
+   "licor de hortelã"
+  ]
+ },
+ {
+  "id": "maraschino",
+  "nome": "Licor maraschino",
+  "categoria": "licor",
+  "teor": 32,
+  "apelidos": [
+   "maraschino",
+   "maraschino luxardo",
+   "maraschino liqueur",
+   "marrasquino"
+  ]
+ },
+ {
+  "id": "licor-violeta",
+  "nome": "Licor de violeta",
+  "categoria": "licor",
+  "teor": 16,
+  "apelidos": [
+   "crème de violette",
+   "creme de violette"
+  ]
+ },
+ {
+  "id": "licor-amora",
+  "nome": "Licor de amora",
+  "categoria": "licor",
+  "teor": 16,
+  "apelidos": [
+   "crème de mûre",
+   "creme de mure",
+   "blackberry liqueur"
+  ]
+ },
+ {
+  "id": "licor-framboesa",
+  "nome": "Licor de framboesa",
+  "categoria": "licor",
+  "teor": 16,
+  "apelidos": [
+   "raspberry liqueur",
+   "chambord"
+  ]
+ },
+ {
+  "id": "licor-cassis",
+  "nome": "Licor de cassis",
+  "categoria": "licor",
+  "teor": 16,
+  "apelidos": [
+   "crème de cassis",
+   "creme de cassis",
+   "cassis"
+  ]
+ },
+ {
+  "id": "licor-pessego",
+  "nome": "Licor de pêssego",
+  "categoria": "licor",
+  "teor": 20,
+  "apelidos": [
+   "peach schnapps",
+   "peach liqueur"
+  ]
+ },
+ {
+  "id": "licor-cereja",
+  "nome": "Licor de cereja",
+  "categoria": "licor",
+  "teor": 24,
+  "apelidos": [
+   "cherry liqueur",
+   "cherry heering",
+   "cherry brandy"
+  ]
+ },
+ {
+  "id": "benedictine",
+  "nome": "Bénédictine",
+  "categoria": "licor",
+  "teor": 40,
+  "apelidos": [
+   "bénédictine",
+   "benedictine",
+   "dom bénédictine"
+  ]
+ },
+ {
+  "id": "chartreuse-verde",
+  "nome": "Chartreuse verde",
+  "categoria": "licor",
+  "teor": 55,
+  "apelidos": [
+   "green chartreuse",
+   "chartreuse"
+  ]
+ },
+ {
+  "id": "chartreuse-amarela",
+  "nome": "Chartreuse amarela",
+  "categoria": "licor",
+  "teor": 40,
+  "apelidos": [
+   "yellow chartreuse"
+  ]
+ },
+ {
+  "id": "drambuie",
+  "nome": "Drambuie",
+  "categoria": "licor",
+  "teor": 40,
+  "apelidos": [
+   "drambuie"
+  ]
+ },
+ {
+  "id": "amaro-nonino",
+  "nome": "Amaro Nonino",
+  "categoria": "aperitivo",
+  "teor": 35,
+  "apelidos": [
+   "amaro nonino"
+  ]
+ },
+ {
+  "id": "fernet",
+  "nome": "Fernet",
+  "categoria": "aperitivo",
+  "teor": 39,
+  "apelidos": [
+   "fernet",
+   "fernet branca",
+   "fernet-branca"
+  ]
+ },
+ {
+  "id": "lillet",
+  "nome": "Lillet blanc",
+  "categoria": "vinho",
+  "teor": 17,
+  "apelidos": [
+   "lillet",
+   "lillet blanc",
+   "kina lillet"
+  ]
+ },
+ {
+  "id": "vinho-branco",
+  "nome": "Vinho branco seco",
+  "categoria": "vinho",
+  "teor": 12,
+  "apelidos": [
+   "dry white wine",
+   "white wine",
+   "vinho branco"
+  ]
+ },
+ {
+  "id": "laranja",
+  "nome": "Laranja",
+  "categoria": "fruta",
+  "teor": 0,
+  "apelidos": [
+   "orange",
+   "orange juice",
+   "fresh orange juice",
+   "suco de laranja"
+  ]
+ },
+ {
+  "id": "toranja",
+  "nome": "Toranja",
+  "categoria": "fruta",
+  "teor": 0,
+  "apelidos": [
+   "grapefruit",
+   "grapefruit juice",
+   "pink grapefruit",
+   "grapefruit rosa",
+   "pomelo"
+  ]
+ },
+ {
+  "id": "cranberry",
+  "nome": "Cranberry",
+  "categoria": "fruta",
+  "teor": 0,
+  "apelidos": [
+   "cranberry juice",
+   "suco de cranberry",
+   "oxicoco"
+  ]
+ },
+ {
+  "id": "pessego",
+  "nome": "Pêssego",
+  "categoria": "fruta",
+  "teor": 0,
+  "apelidos": [
+   "peach",
+   "white peach puree",
+   "purê de pêssego"
+  ]
+ },
+ {
+  "id": "maracuja",
+  "nome": "Maracujá",
+  "categoria": "fruta",
+  "teor": 0,
+  "apelidos": [
+   "passion fruit",
+   "polpa de maracujá",
+   "suco de maracujá"
+  ]
+ },
+ {
+  "id": "caju",
+  "nome": "Caju",
+  "categoria": "fruta",
+  "teor": 0,
+  "apelidos": [
+   "cashew fruit",
+   "suco de caju",
+   "compota de caju"
+  ]
+ },
+ {
+  "id": "framboesa",
+  "nome": "Framboesa",
+  "categoria": "fruta",
+  "teor": 0,
+  "apelidos": [
+   "raspberry",
+   "raspberries",
+   "framboesas"
+  ]
+ },
+ {
+  "id": "tomate",
+  "nome": "Suco de tomate",
+  "categoria": "fruta",
+  "teor": 0,
+  "apelidos": [
+   "tomato juice",
+   "tomate"
+  ]
+ },
+ {
+  "id": "gengibre",
+  "nome": "Gengibre",
+  "categoria": "aromatizante",
+  "teor": 0,
+  "apelidos": [
+   "ginger",
+   "fresh ginger",
+   "gengibre fresco"
+  ]
+ },
+ {
+  "id": "canela",
+  "nome": "Canela",
+  "categoria": "aromatizante",
+  "teor": 0,
+  "apelidos": [
+   "cinnamon",
+   "canela em pó",
+   "canela em pau",
+   "canela em rama"
+  ]
+ },
+ {
+  "id": "cravo",
+  "nome": "Cravo-da-índia",
+  "categoria": "aromatizante",
+  "teor": 0,
+  "apelidos": [
+   "cloves",
+   "cravo",
+   "cravinho"
+  ]
+ },
+ {
+  "id": "noz-moscada",
+  "nome": "Noz-moscada",
+  "categoria": "aromatizante",
+  "teor": 0,
+  "apelidos": [
+   "nutmeg",
+   "noz moscada"
+  ]
+ },
+ {
+  "id": "molho-ingles",
+  "nome": "Molho inglês",
+  "categoria": "aromatizante",
+  "teor": 0,
+  "apelidos": [
+   "worcestershire sauce",
+   "worcestershire",
+   "molho inglês"
+  ]
+ },
+ {
+  "id": "molho-pimenta",
+  "nome": "Molho de pimenta",
+  "categoria": "aromatizante",
+  "teor": 0,
+  "apelidos": [
+   "tabasco",
+   "hot sauce",
+   "molho tabasco"
+  ]
+ },
+ {
+  "id": "sal",
+  "nome": "Sal",
+  "categoria": "aromatizante",
+  "teor": 0,
+  "apelidos": [
+   "salt",
+   "celery salt",
+   "sal de aipo",
+   "pitada de sal"
+  ]
+ },
+ {
+  "id": "pimenta-do-reino",
+  "nome": "Pimenta-do-reino",
+  "categoria": "aromatizante",
+  "teor": 0,
+  "apelidos": [
+   "pepper",
+   "black pepper",
+   "pimenta preta"
+  ]
+ },
+ {
+  "id": "mel",
+  "nome": "Mel",
+  "categoria": "adoçante",
+  "teor": 0,
+  "apelidos": [
+   "honey",
+   "raw honey",
+   "honey syrup",
+   "xarope de mel"
+  ]
+ },
+ {
+  "id": "xarope-agave",
+  "nome": "Xarope de agave",
+  "categoria": "adoçante",
+  "teor": 0,
+  "apelidos": [
+   "agave syrup",
+   "agave nectar",
+   "néctar de agave"
+  ]
+ },
+ {
+  "id": "granadina",
+  "nome": "Granadina",
+  "categoria": "adoçante",
+  "teor": 0,
+  "apelidos": [
+   "grenadine",
+   "grenadine syrup",
+   "xarope de romã"
+  ]
+ },
+ {
+  "id": "xarope-orgeat",
+  "nome": "Xarope de orgeat",
+  "categoria": "adoçante",
+  "teor": 0,
+  "apelidos": [
+   "orgeat",
+   "orgeat syrup",
+   "xarope de amêndoas"
+  ]
+ },
+ {
+  "id": "xarope-framboesa",
+  "nome": "Xarope de framboesa",
+  "categoria": "adoçante",
+  "teor": 0,
+  "apelidos": [
+   "raspberry syrup"
+  ]
+ },
+ {
+  "id": "groselha",
+  "nome": "Xarope de groselha",
+  "categoria": "adoçante",
+  "teor": 0,
+  "apelidos": [
+   "groselha",
+   "xarope de groselha"
+  ]
+ },
+ {
+  "id": "leite-condensado",
+  "nome": "Leite condensado",
+  "categoria": "laticínio e ovo",
+  "teor": 0,
+  "apelidos": [
+   "condensed milk",
+   "sweetened condensed milk",
+   "leite moça"
+  ]
+ },
+ {
+  "id": "leite",
+  "nome": "Leite",
+  "categoria": "laticínio e ovo",
+  "teor": 0,
+  "apelidos": [
+   "milk",
+   "whole milk",
+   "leite integral"
+  ]
+ },
+ {
+  "id": "leite-de-coco",
+  "nome": "Leite de coco",
+  "categoria": "laticínio e ovo",
+  "teor": 0,
+  "apelidos": [
+   "coconut milk"
+  ]
+ },
+ {
+  "id": "agua-tonica",
+  "nome": "Água tônica",
+  "categoria": "misturador",
+  "teor": 0,
+  "apelidos": [
+   "tonic",
+   "tonic water",
+   "tônica"
+  ]
+ },
+ {
+  "id": "ginger-ale",
+  "nome": "Ginger ale",
+  "categoria": "misturador",
+  "teor": 0,
+  "apelidos": [
+   "ginger ale",
+   "refrigerante de gengibre"
+  ]
+ },
+ {
+  "id": "refrigerante-toranja",
+  "nome": "Refrigerante de toranja",
+  "categoria": "misturador",
+  "teor": 0,
+  "apelidos": [
+   "pink grapefruit soda",
+   "grapefruit soda",
+   "squirt",
+   "refrigerante de grapefruit"
+  ]
+ },
+ {
+  "id": "refrigerante-laranja",
+  "nome": "Refrigerante de laranja",
+  "categoria": "misturador",
+  "teor": 0,
+  "apelidos": [
+   "orange soda",
+   "fanta",
+   "fanta laranja",
+   "soda laranjinha"
+  ]
+ }
 ]

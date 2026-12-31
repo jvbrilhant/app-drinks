@@ -30,6 +30,7 @@ conversa de 16/11/2026, depois que a pasta original no Mac se perdeu.
 - `index.html` dividido em HTML, CSS, JS e imagem (seção 3). Conferido: o app
   renderiza idêntico, pixel a pixel, à versão de arquivo único.
 - Catálogo, lote 1: 20 drinks da IBA em `catalogo/`, com página de revisão.
+  Lote 2: mais 65 (ver abaixo).
 - Teste de usabilidade (20/12/2026), quatro correções:
   - "Salvar drink" trava enquanto grava ("Salvando…"): toque duplo não duplica mais.
   - Fechar o cadastro preenchido (X, Cancelar ou voltar) pergunta antes de descartar.
@@ -71,13 +72,35 @@ conversa de 16/11/2026, depois que a pasta original no Mac se perdeu.
     lista funciona com as 20 do arquivo e salvar avisa que falta a tabela.
   - O `boot()` agora roda no `DOMContentLoaded`, depois de todos os scripts.
 
+- **Lote 2: mais 65 receitas** (31/12/2026, pedido do João: "pelo menos uns
+  50", principalmente clássicos e brasileiros). Total no app: 85.
+  - 49 clássicos da IBA, do `ahcombs/iba-cocktails` (versão do site da IBA,
+    licença MIT). Ficaram de fora o Zombie (pede um xarope caseiro de toranja e
+    canela) e Yellow Bird, Golden Dream e Barracuda (saíram da lista da IBA).
+  - 5 variações, ligadas ao drink de origem: White Russian e Kir Royal
+    (registradas pela IBA), Negroni Sbagliato, Caipiroska e Caipiríssima.
+  - 11 brasileiros e populares, com a fonte de cada um na ficha: Batida de
+    coco, Batida de maracujá, Leite de onça, Bombeirinho, Caju Amigo,
+    Macunaíma, Meia de seda, Jorge Amado, Quentão, Gin tônica e Hi-Fi. Não
+    existe medida oficial para a maioria: escolhi a versão de bar mais citada,
+    em dose individual. Nenhum texto copiado; preparo reescrito.
+  - Sabor ficou em branco onde nenhuma das seis opções serve (Bloody Mary,
+    Champagne Cocktail, Dark 'n' Stormy, Horse's Neck), como o João autorizou.
+    Esses só somem do filtro de sabor; editar a receita pede o sabor.
+  - 52 ingredientes novos na lista controlada. Teor da cachaça Gabriela (30%)
+    é estimativa: o rótulo não apareceu em nenhuma fonte.
+  - Ainda sem revisão do João; a classificação seguiu os critérios da skill.
+  - Gerado por script; os dados ficam em `catalogo/drinks-lote-02.json`, e o
+    app lê a lista `LOTES` em `js/receitas.js`.
+
 **Esperando o João:**
 0. **Rodar `docs/catalogo.sql` no Supabase** (SQL Editor → New query → colar
    → Run). Sem isso, criar e editar receita não salva.
 1. **Revisar o lote 1** (`catalogo/revisao-lote-01.html`, também publicado como
    artefato "Catálogo · Lote 1"): cinco decisões que valem para o catálogo
    inteiro e doze drinks com dúvida marcada. As correções viram a régua para
-   os outros 82.
+   os outros 82. O lote 2 (65 drinks) já entrou no app sem essa revisão, a
+   pedido do João; vale revisar os dois juntos.
 2. ~~Design system~~ — decidido em 10/12/2026: vale a proposta de 03/12/2026,
    só no tema Claro. A skill de design foi reescrita com ela.
 3. As reações (🔥 😍 👏 🤤 😬) continuam emoji. Falta dizer se viram ilustração.
@@ -131,6 +154,7 @@ três apps colados.
 | `img/negroni-margarita.webp` | A ilustração do João (home e tela "Anotado"). |
 | `catalogo/ingredientes.json` | Lista controlada de ingredientes, com apelidos e teor alcoólico. |
 | `catalogo/drinks-lote-01.json` | Lote 1: 20 drinks da IBA, traduzidos e classificados. |
+| `catalogo/drinks-lote-02.json` | Lote 2: 49 da IBA, 5 variações e 11 brasileiros e populares. |
 | `catalogo/alcool.py` | Cálculo do teor alcoólico e da faixa. `python3 catalogo/alcool.py catalogo/drinks-lote-01.json` |
 | `catalogo/revisao-lote-01.html` | Página de revisão do lote 1. |
 | `docs/como-publicar.md` | Guia de publicação (Supabase + GitHub Pages), escrito para leigo. |

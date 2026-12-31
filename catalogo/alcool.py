@@ -11,7 +11,7 @@ AQUI = pathlib.Path(__file__).parent
 # volume aproximado, em ml, de cada unidade que aparece nas receitas
 UNIDADE_ML = {
     "ml": 1, "dash": 0.8, "gotas": 0.05, "colher de bar": 5, "colher de chá": 5,
-    "cubo": 2, "ramos": 0, "folhas": 0,
+    "cubo": 2, "ramos": 0, "folhas": 0, "pitada": 0, "fatia": 0,
     "completar": 90,   # completar um copo alto com gelo
     "splash": 20,      # "um pouco de"
 }

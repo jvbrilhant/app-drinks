@@ -7,7 +7,7 @@
    openWizard, STAR, NAMES.
 
    De onde vêm as receitas:
-   - catalogo/drinks-lote-01.json e catalogo/ingredientes.json, no próprio site;
+   - catalogo/drinks-lote-0N.json (LOTES) e catalogo/ingredientes.json, no próprio site;
    - a tabela "catalogo" do Supabase, com o que o grupo criou ou corrigiu.
      Uma linha do banco com o mesmo id de uma receita do arquivo vale por cima
      dela. Não existe excluir: arquivar tira da lista e guarda o histórico.
@@ -20,7 +20,7 @@ const DOCURAS=['seco','equilibrado','doce'];
 const ALCOOIS=['sem álcool','leve','médio','forte'];
 const DESTILADOS=['gin','vodka','rum','whisky','tequila','cachaça','outro','nenhum'];
 const TECNICAS=[['batido','Batido'],['mexido','Mexido'],['montado','Montado no copo'],['macerado','Macerado']];
-const UNIDADES=['ml','dash','gotas','colher de bar','colher de chá','cubo','unidade','ramos','folhas','splash','completar'];
+const UNIDADES=['ml','dash','gotas','colher de bar','colher de chá','cubo','unidade','fatia','ramos','folhas','pitada','splash','completar'];
 const UNID_SEM_QTD=['splash','completar'];
 const CATEGORIAS_ING=['destilado','licor','aperitivo','vinho','bitter','fruta','erva','adoçante','misturador','laticínio e ovo','aromatizante','outro'];
 const CX_HINT={
@@ -43,6 +43,7 @@ function isFounder(){return NAMES.indexOf(user)>=0;}
 function tableMissing(e){return !!e&&(e.code==='PGRST205'||e.code==='42P01'||/does not exist|schema cache/i.test(e.message||''));}
 
 /* ---------- carregar ---------- */
+const LOTES=['catalogo/drinks-lote-01.json','catalogo/drinks-lote-02.json'];
 async function fetchJSON(url){
   const r=await fetch(url); if(!r.ok) throw new Error(url+' '+r.status);
   return r.json();
@@ -53,8 +54,8 @@ function loadCatalog(force){
     if(catState!=='ok') catState='loading';
     try{
       if(!baseDrinks){
-        const res=await Promise.all([fetchJSON('catalogo/drinks-lote-01.json'),fetchJSON('catalogo/ingredientes.json')]);
-        baseDrinks=res[0]; baseIngs=res[1];
+        const res=await Promise.all(LOTES.map(fetchJSON).concat(fetchJSON('catalogo/ingredientes.json')));
+        baseIngs=res.pop(); baseDrinks=[].concat.apply([],res);
       }
     }catch(e){ console.error(e); catState='error'; catPromise=null; return; }
     let rows=[];
@@ -103,7 +104,7 @@ function putRecipe(r){
 }
 
 /* ---------- cálculo do álcool (mesma regra de catalogo/alcool.py) ---------- */
-const UNID_ML={'ml':1,'dash':0.8,'gotas':0.05,'colher de bar':5,'colher de chá':5,'cubo':2,'ramos':0,'folhas':0,'completar':90,'splash':20};
+const UNID_ML={'ml':1,'dash':0.8,'gotas':0.05,'colher de bar':5,'colher de chá':5,'cubo':2,'ramos':0,'folhas':0,'pitada':0,'fatia':0,'completar':90,'splash':20};
 const UNID_POR_ING={'limao':30,'limao-siciliano':40,'ovo':30};
 const DILUICAO={'liquidificador':1.6,'batido':1.5,'mexido':1.3,'macerado':1.2,'montado':1.15};
 function faixaAlcool(t){ if(t===0) return 'sem álcool'; if(t<11) return 'leve'; if(t<=22) return 'médio'; return 'forte'; }
@@ -147,9 +148,10 @@ function metaLine(r){
 function qtdTxt(l){
   if(l.unid==='completar') return 'Completar';
   if(l.unid==='splash') return 'Um pouco';
+  if(l.qtd==null&&l.unid==='gotas') return 'Algumas gotas';
   const n=l.qtd, um=n===1, q=n!=null?fmtNum(n):'';
   const u={'ml':'ml','dash':um?'dash':'dashes','gotas':um?'gota':'gotas','colher de bar':um?'colher de bar':'colheres de bar',
-    'colher de chá':um?'colher de chá':'colheres de chá','cubo':um?'cubo':'cubos','unidade':'','ramos':um?'ramo':'ramos','folhas':um?'folha':'folhas'}[l.unid];
+    'colher de chá':um?'colher de chá':'colheres de chá','cubo':um?'cubo':'cubos','unidade':'','fatia':um?'fatia':'fatias','ramos':um?'ramo':'ramos','folhas':um?'folha':'folhas','pitada':um?'pitada':'pitadas'}[l.unid];
   return (q+' '+(u==null?l.unid:u)).trim();
 }
 function ingLine(l){
@@ -275,7 +277,7 @@ function renderRecipeSheet(r){
   if(r.arquivado) tags.push('<span class="selo arq">Arquivada</span>');
   const credito=[];
   if(r.origem==='app'&&r.criado_por) credito.push('Criada por '+esc(r.criado_por)+(r.criado_em?', '+esc(quando(r.criado_em)):''));
-  else if(r.fonte) credito.push('Receita da IBA, <a href="'+esc(r.fonte)+'" target="_blank" rel="noopener">fonte</a>');
+  else if(r.fonte) credito.push((r.iba?'Receita da IBA':'Receita de referência')+', <a href="'+esc(r.fonte)+'" target="_blank" rel="noopener">fonte</a>');
   if(r.editado_por) credito.push('Editada por '+esc(r.editado_por)+(r.editado_em?', '+esc(quando(r.editado_em)):''));
   if(r.arquivado&&r.arquivado_por) credito.push('Arquivada por '+esc(r.arquivado_por));
   const kv=[['Copo',r.copo],['Guarnição',r.guarnicao],['Técnica',cap(tecLabel(r))],['Tempo',r.tempo?r.tempo+' min':'']].filter(x=>x[1]);
@@ -295,7 +297,7 @@ function renderRecipeSheet(r){
       meter('Complexidade',r.complexidade,COMPLEX)+meter('Doçura',r.docura,DOCURAS)+meter('Álcool',r.alcool,['leve','médio','forte'])+
     '</section>'+
     (r.observacoes?'<div class="quote r-obs">'+esc(r.observacoes)+'</div>':'')+
-    (variacoes.length?'<section class="r-sec"><h3>'+(variacoes.length===1?'1 variação feita pelo grupo':variacoes.length+' variações feitas pelo grupo')+'</h3><div class="rlist">'+variacoes.map(recipeCard).join('')+'</div></section>':'')+
+    (variacoes.length?'<section class="r-sec"><h3>'+(variacoes.length===1?'1 variação':variacoes.length+' variações')+'</h3><div class="rlist">'+variacoes.map(recipeCard).join('')+'</div></section>':'')+
     (credito.length?'<p class="r-credit">'+credito.join(' · ')+'</p>':'')+
     '<div class="r-actions">'+
       (r.arquivado?'':'<button class="btn btn-primary btn-block" onclick="rateFromRecipe()">Avaliar este drink</button>')+

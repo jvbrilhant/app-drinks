@@ -181,6 +181,13 @@ completo. O recurso pago é o filtro por vários ingredientes, que não será us
 **Começar só com os 102 da IBA.** Fora dos clássicos a qualidade cai muito.
 Acervo menor e confiável, crescendo com o uso, é melhor que acervo inchado.
 
+**Atualização de 31/12/2026:** o João pediu clássicos *e* drinks brasileiros
+já no app. O lote 2 trouxe 49 da IBA e 11 brasileiros e populares (Batida,
+Leite de onça, Macunaíma, Jorge Amado…). Para os de fora da IBA: escolher a
+versão de bar mais citada, em dose individual, guardar a fonte na ficha e
+reescrever o preparo. Sabor pode ficar em branco quando nenhuma das seis
+opções serve.
+
 ### Não usar
 
 **Difford's Guide e Liquor.com: autorização pedida e negada.** Não raspar, não

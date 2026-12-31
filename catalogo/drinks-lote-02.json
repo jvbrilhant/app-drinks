@@ -1,0 +1,2863 @@
+[
+ {
+  "id": "alexander",
+  "nome": "Alexander",
+  "iba": "The Unforgettables",
+  "fonte": "https://iba-world.com/iba-cocktail/alexander/",
+  "ingredientes": [
+   {
+    "ing": "cognac",
+    "unid": "ml",
+    "qtd": 30
+   },
+   {
+    "ing": "licor-cacau",
+    "unid": "ml",
+    "qtd": 30,
+    "nota": "escuro"
+   },
+   {
+    "ing": "creme-de-leite",
+    "unid": "ml",
+    "qtd": 30
+   }
+  ],
+  "preparo": "Na coqueteleira com gelo, coloque o conhaque, o licor de cacau e o creme de leite. Bata bem e coe para uma taça coupé gelada.",
+  "guarnicao": "Noz-moscada ralada por cima.",
+  "copo": "Taça coupé",
+  "sabor": {
+   "principal": "cremoso",
+   "secundario": "doce"
+  },
+  "complexidade": "média",
+  "docura": "doce",
+  "destilado": "outro",
+  "tecnica": [
+   "batido"
+  ],
+  "tempo": 3,
+  "alcool_calc": 14.4,
+  "alcool": "médio"
+ },
+ {
+  "id": "aviation",
+  "nome": "Aviation",
+  "iba": "The Unforgettables",
+  "fonte": "https://iba-world.com/iba-cocktail/aviation/",
+  "ingredientes": [
+   {
+    "ing": "gin",
+    "unid": "ml",
+    "qtd": 45
+   },
+   {
+    "ing": "maraschino",
+    "unid": "ml",
+    "qtd": 15
+   },
+   {
+    "ing": "limao-siciliano",
+    "unid": "ml",
+    "qtd": 15,
+    "como": "suco"
+   },
+   {
+    "ing": "licor-violeta",
+    "unid": "colher de bar",
+    "qtd": 1
+   }
+  ],
+  "preparo": "Na coqueteleira com gelo, coloque o gin, o maraschino, o suco de limão siciliano e o licor de violeta. Bata bem e coe para uma taça coupé gelada.",
+  "guarnicao": "Cereja ao maraschino (opcional).",
+  "copo": "Taça coupé",
+  "observacoes": "O licor de violeta dá a cor azulada; sem ele o drink fica mais seco e amarelado.",
+  "sabor": {
+   "principal": "cítrico",
+   "secundario": "herbal"
+  },
+  "complexidade": "média",
+  "docura": "equilibrado",
+  "destilado": "gin",
+  "tecnica": [
+   "batido"
+  ],
+  "tempo": 3,
+  "alcool_calc": 19.7,
+  "alcool": "médio"
+ },
+ {
+  "id": "bees-knees",
+  "nome": "Bee's Knees",
+  "iba": "New Era Drinks",
+  "fonte": "https://iba-world.com/iba-cocktail/bees-knees/",
+  "ingredientes": [
+   {
+    "ing": "gin",
+    "unid": "ml",
+    "qtd": 52.5
+   },
+   {
+    "ing": "mel",
+    "unid": "ml",
+    "qtd": 10,
+    "como": "xarope (mel e água em partes iguais)"
+   },
+   {
+    "ing": "limao-siciliano",
+    "unid": "ml",
+    "qtd": 22.5,
+    "como": "suco"
+   },
+   {
+    "ing": "laranja",
+    "unid": "ml",
+    "qtd": 22.5,
+    "como": "suco"
+   }
+  ],
+  "preparo": "Misture o xarope de mel com os sucos de limão siciliano e de laranja até dissolver. Junte o gin e bata na coqueteleira com gelo. Coe para uma taça coupé gelada.",
+  "guarnicao": "Casca de limão siciliano ou de laranja (opcional).",
+  "copo": "Taça coupé",
+  "sabor": {
+   "principal": "cítrico",
+   "secundario": "doce"
+  },
+  "complexidade": "média",
+  "docura": "equilibrado",
+  "destilado": "gin",
+  "tecnica": [
+   "batido"
+  ],
+  "tempo": 4,
+  "alcool_calc": 13.0,
+  "alcool": "médio"
+ },
+ {
+  "id": "bellini",
+  "nome": "Bellini",
+  "iba": "Contemporary Classics",
+  "fonte": "https://iba-world.com/iba-cocktail/bellini/",
+  "ingredientes": [
+   {
+    "ing": "espumante",
+    "unid": "ml",
+    "qtd": 100,
+    "nota": "prosecco"
+   },
+   {
+    "ing": "pessego",
+    "unid": "ml",
+    "qtd": 50,
+    "como": "purê de pêssego branco"
+   }
+  ],
+  "preparo": "Coloque o purê de pêssego na taça flute gelada e complete aos poucos com o prosecco, mexendo devagar para misturar sem perder o gás.",
+  "guarnicao": null,
+  "copo": "Taça flute",
+  "observacoes": "Variações: Puccini (suco de tangerina), Rossini (purê de morango) e Tintoretto (suco de romã).",
+  "sabor": {
+   "principal": "frutado",
+   "secundario": null
+  },
+  "complexidade": "fácil",
+  "docura": "equilibrado",
+  "destilado": "nenhum",
+  "tecnica": [
+   "montado"
+  ],
+  "tempo": 2,
+  "alcool_calc": 7.0,
+  "alcool": "leve"
+ },
+ {
+  "id": "between-the-sheets",
+  "nome": "Between the Sheets",
+  "iba": "The Unforgettables",
+  "fonte": "https://iba-world.com/iba-cocktail/between-the-sheets/",
+  "ingredientes": [
+   {
+    "ing": "rum-branco",
+    "unid": "ml",
+    "qtd": 30
+   },
+   {
+    "ing": "cognac",
+    "unid": "ml",
+    "qtd": 30
+   },
+   {
+    "ing": "triple-sec",
+    "unid": "ml",
+    "qtd": 30
+   },
+   {
+    "ing": "limao-siciliano",
+    "unid": "ml",
+    "qtd": 20,
+    "como": "suco"
+   }
+  ],
+  "preparo": "Na coqueteleira com gelo, coloque o rum, o conhaque, o triple sec e o suco de limão siciliano. Bata bem e coe para uma taça coupé gelada.",
+  "guarnicao": null,
+  "copo": "Taça coupé",
+  "sabor": {
+   "principal": "cítrico",
+   "secundario": null
+  },
+  "complexidade": "média",
+  "docura": "equilibrado",
+  "destilado": "outro",
+  "tecnica": [
+   "batido"
+  ],
+  "tempo": 3,
+  "alcool_calc": 21.8,
+  "alcool": "médio"
+ },
+ {
+  "id": "black-russian",
+  "nome": "Black Russian",
+  "iba": "Contemporary Classics",
+  "fonte": "https://iba-world.com/iba-cocktail/black-russian/",
+  "ingredientes": [
+   {
+    "ing": "vodka",
+    "unid": "ml",
+    "qtd": 50
+   },
+   {
+    "ing": "licor-cafe",
+    "unid": "ml",
+    "qtd": 20
+   }
+  ],
+  "preparo": "Encha um copo baixo de gelo, coloque a vodka e o licor de café e mexa de leve.",
+  "guarnicao": null,
+  "copo": "Copo baixo (old fashioned)",
+  "observacoes": "Com creme de leite por cima vira White Russian.",
+  "sabor": {
+   "principal": "doce",
+   "secundario": "amargo"
+  },
+  "complexidade": "fácil",
+  "docura": "doce",
+  "destilado": "vodka",
+  "tecnica": [
+   "montado"
+  ],
+  "tempo": 2,
+  "alcool_calc": 29.8,
+  "alcool": "forte"
+ },
+ {
+  "id": "bloody-mary",
+  "nome": "Bloody Mary",
+  "iba": "Contemporary Classics",
+  "fonte": "https://iba-world.com/iba-cocktail/bloody-mary/",
+  "ingredientes": [
+   {
+    "ing": "vodka",
+    "unid": "ml",
+    "qtd": 45
+   },
+   {
+    "ing": "tomate",
+    "unid": "ml",
+    "qtd": 90
+   },
+   {
+    "ing": "limao-siciliano",
+    "unid": "ml",
+    "qtd": 15,
+    "como": "suco"
+   },
+   {
+    "ing": "molho-ingles",
+    "unid": "dash",
+    "qtd": 2
+   },
+   {
+    "ing": "molho-pimenta",
+    "unid": "gotas",
+    "nota": "a gosto"
+   },
+   {
+    "ing": "sal",
+    "unid": "pitada",
+    "qtd": 1,
+    "nota": "sal de aipo no original"
+   },
+   {
+    "ing": "pimenta-do-reino",
+    "unid": "pitada",
+    "qtd": 1
+   }
+  ],
+  "preparo": "No mixing glass com gelo, coloque a vodka, o suco de tomate, o suco de limão siciliano, o molho inglês, o molho de pimenta, o sal e a pimenta. Mexa com calma e sirva num copo baixo. Se preferir com gelo, use um copo alto.",
+  "guarnicao": "Talo de salsão e gomo de limão siciliano (opcional).",
+  "copo": "Copo baixo (old fashioned)",
+  "complexidade": "média",
+  "docura": "seco",
+  "destilado": "vodka",
+  "tecnica": [
+   "mexido"
+  ],
+  "tempo": 4,
+  "alcool_calc": 9.1,
+  "alcool": "leve"
+ },
+ {
+  "id": "boulevardier",
+  "nome": "Boulevardier",
+  "iba": "The Unforgettables",
+  "fonte": "https://iba-world.com/iba-cocktail/boulevardier/",
+  "ingredientes": [
+   {
+    "ing": "bourbon",
+    "unid": "ml",
+    "qtd": 45,
+    "alt": [
+     "whiskey-rye"
+    ]
+   },
+   {
+    "ing": "campari",
+    "unid": "ml",
+    "qtd": 30
+   },
+   {
+    "ing": "vermute-rosso",
+    "unid": "ml",
+    "qtd": 30
+   }
+  ],
+  "preparo": "No mixing glass com gelo, coloque o bourbon, o Campari e o vermute. Mexa bem e coe para uma taça coupé gelada.",
+  "guarnicao": "Casca de laranja.",
+  "copo": "Taça coupé",
+  "observacoes": "É o Negroni com whisky no lugar do gin.",
+  "sabor": {
+   "principal": "amargo",
+   "secundario": "doce"
+  },
+  "complexidade": "média",
+  "docura": "equilibrado",
+  "destilado": "whisky",
+  "tecnica": [
+   "mexido"
+  ],
+  "tempo": 3,
+  "alcool_calc": 23.2,
+  "alcool": "forte"
+ },
+ {
+  "id": "bramble",
+  "nome": "Bramble",
+  "iba": "New Era Drinks",
+  "fonte": "https://iba-world.com/iba-cocktail/bramble/",
+  "ingredientes": [
+   {
+    "ing": "gin",
+    "unid": "ml",
+    "qtd": 50
+   },
+   {
+    "ing": "limao-siciliano",
+    "unid": "ml",
+    "qtd": 25,
+    "como": "suco"
+   },
+   {
+    "ing": "xarope-simples",
+    "unid": "ml",
+    "qtd": 12.5
+   },
+   {
+    "ing": "licor-amora",
+    "unid": "ml",
+    "qtd": 15
+   }
+  ],
+  "preparo": "Na coqueteleira com gelo, bata o gin, o suco de limão siciliano e o xarope. Coe para um copo baixo cheio de gelo picado e, por último, despeje o licor de amora por cima, em círculos, para ele escorrer pelo gelo.",
+  "guarnicao": "Rodela de limão siciliano e amoras.",
+  "copo": "Copo baixo (old fashioned)",
+  "sabor": {
+   "principal": "frutado",
+   "secundario": "cítrico"
+  },
+  "complexidade": "média",
+  "docura": "equilibrado",
+  "destilado": "gin",
+  "tecnica": [
+   "batido"
+  ],
+  "tempo": 4,
+  "alcool_calc": 14.6,
+  "alcool": "médio"
+ },
+ {
+  "id": "champagne-cocktail",
+  "nome": "Champagne Cocktail",
+  "iba": "Contemporary Classics",
+  "fonte": "https://iba-world.com/iba-cocktail/champagne-cocktail/",
+  "ingredientes": [
+   {
+    "ing": "espumante",
+    "unid": "ml",
+    "qtd": 90,
+    "completa": true,
+    "nota": "champagne no original"
+   },
+   {
+    "ing": "cognac",
+    "unid": "ml",
+    "qtd": 10
+   },
+   {
+    "ing": "angostura",
+    "unid": "dash",
+    "qtd": 2
+   },
+   {
+    "ing": "acucar",
+    "unid": "cubo",
+    "qtd": 1
+   },
+   {
+    "ing": "triple-sec",
+    "unid": "gotas",
+    "opcional": true,
+    "nota": "Grand Marnier"
+   }
+  ],
+  "preparo": "Coloque o cubo de açúcar numa taça de espumante e pingue a angostura sobre ele. Junte o conhaque e complete devagar com o espumante bem gelado.",
+  "guarnicao": "Casca de laranja e cereja de coquetel.",
+  "copo": "Taça flute",
+  "complexidade": "fácil",
+  "docura": "equilibrado",
+  "destilado": "nenhum",
+  "tecnica": [
+   "montado"
+  ],
+  "tempo": 2,
+  "alcool_calc": 14.7,
+  "alcool": "médio"
+ },
+ {
+  "id": "clover-club",
+  "nome": "Clover Club",
+  "iba": "The Unforgettables",
+  "fonte": "https://iba-world.com/iba-cocktail/clover-club/",
+  "ingredientes": [
+   {
+    "ing": "gin",
+    "unid": "ml",
+    "qtd": 45
+   },
+   {
+    "ing": "xarope-framboesa",
+    "unid": "ml",
+    "qtd": 15
+   },
+   {
+    "ing": "limao-siciliano",
+    "unid": "ml",
+    "qtd": 15,
+    "como": "suco"
+   },
+   {
+    "ing": "ovo",
+    "unid": "gotas",
+    "como": "clara"
+   }
+  ],
+  "preparo": "Na coqueteleira, coloque o gin, o xarope de framboesa, o suco de limão siciliano e a clara. Bata primeiro sem gelo, para a clara espumar, depois de novo com gelo. Coe para uma taça coupé gelada.",
+  "guarnicao": "Framboesas frescas.",
+  "copo": "Taça coupé",
+  "sabor": {
+   "principal": "frutado",
+   "secundario": "cremoso"
+  },
+  "complexidade": "difícil",
+  "docura": "equilibrado",
+  "destilado": "gin",
+  "tecnica": [
+   "batido"
+  ],
+  "tempo": 5,
+  "alcool_calc": 16.0,
+  "alcool": "médio"
+ },
+ {
+  "id": "corpse-reviver-2",
+  "nome": "Corpse Reviver #2",
+  "iba": "Contemporary Classics",
+  "fonte": "https://iba-world.com/iba-cocktail/corpse-reviver-2/",
+  "ingredientes": [
+   {
+    "ing": "gin",
+    "unid": "ml",
+    "qtd": 30
+   },
+   {
+    "ing": "triple-sec",
+    "unid": "ml",
+    "qtd": 30,
+    "nota": "Cointreau"
+   },
+   {
+    "ing": "lillet",
+    "unid": "ml",
+    "qtd": 30
+   },
+   {
+    "ing": "limao-siciliano",
+    "unid": "ml",
+    "qtd": 30,
+    "como": "suco"
+   },
+   {
+    "ing": "absinto",
+    "unid": "dash",
+    "qtd": 1
+   }
+  ],
+  "preparo": "Na coqueteleira com gelo, coloque o gin, o Cointreau, o Lillet, o suco de limão siciliano e o absinto. Bata bem e coe para uma taça coupé gelada.",
+  "guarnicao": "Casca de laranja.",
+  "copo": "Taça coupé",
+  "sabor": {
+   "principal": "cítrico",
+   "secundario": "herbal"
+  },
+  "complexidade": "média",
+  "docura": "equilibrado",
+  "destilado": "gin",
+  "tecnica": [
+   "batido"
+  ],
+  "tempo": 3,
+  "alcool_calc": 16.3,
+  "alcool": "médio"
+ },
+ {
+  "id": "cosmopolitan",
+  "nome": "Cosmopolitan",
+  "iba": "Contemporary Classics",
+  "fonte": "https://iba-world.com/iba-cocktail/cosmopolitan/",
+  "ingredientes": [
+   {
+    "ing": "vodka",
+    "unid": "ml",
+    "qtd": 40,
+    "nota": "aromatizada com limão no original"
+   },
+   {
+    "ing": "triple-sec",
+    "unid": "ml",
+    "qtd": 15,
+    "nota": "Cointreau"
+   },
+   {
+    "ing": "limao",
+    "unid": "ml",
+    "qtd": 15,
+    "como": "suco"
+   },
+   {
+    "ing": "cranberry",
+    "unid": "ml",
+    "qtd": 30,
+    "como": "suco"
+   }
+  ],
+  "preparo": "Na coqueteleira com gelo, coloque a vodka, o Cointreau, o suco de limão e o suco de cranberry. Bata bem e coe para uma taça de martini grande.",
+  "guarnicao": "Casca ou rodela de limão.",
+  "copo": "Taça de martini",
+  "sabor": {
+   "principal": "frutado",
+   "secundario": "cítrico"
+  },
+  "complexidade": "média",
+  "docura": "equilibrado",
+  "destilado": "vodka",
+  "tecnica": [
+   "batido"
+  ],
+  "tempo": 3,
+  "alcool_calc": 14.7,
+  "alcool": "médio"
+ },
+ {
+  "id": "dark-n-stormy",
+  "nome": "Dark 'n' Stormy",
+  "iba": "New Era Drinks",
+  "fonte": "https://iba-world.com/iba-cocktail/dark-n-stormy/",
+  "ingredientes": [
+   {
+    "ing": "rum-escuro",
+    "unid": "ml",
+    "qtd": 60
+   },
+   {
+    "ing": "ginger-beer",
+    "unid": "ml",
+    "qtd": 100
+   }
+  ],
+  "preparo": "Encha um copo alto de gelo e coloque a ginger beer. Despeje o rum por último, devagar, para ele ficar por cima.",
+  "guarnicao": "Gomo de limão (opcional).",
+  "copo": "Copo alto (highball)",
+  "complexidade": "fácil",
+  "docura": "equilibrado",
+  "destilado": "rum",
+  "tecnica": [
+   "montado"
+  ],
+  "tempo": 2,
+  "alcool_calc": 13.0,
+  "alcool": "médio"
+ },
+ {
+  "id": "french-martini",
+  "nome": "French Martini",
+  "iba": "New Era Drinks",
+  "fonte": "https://iba-world.com/iba-cocktail/french-martini/",
+  "ingredientes": [
+   {
+    "ing": "vodka",
+    "unid": "ml",
+    "qtd": 45
+   },
+   {
+    "ing": "licor-framboesa",
+    "unid": "ml",
+    "qtd": 15
+   },
+   {
+    "ing": "abacaxi",
+    "unid": "ml",
+    "qtd": 15,
+    "como": "suco"
+   }
+  ],
+  "preparo": "Na coqueteleira com gelo, coloque a vodka, o licor de framboesa e o suco de abacaxi. Bata bem e coe para uma taça coupé gelada.",
+  "guarnicao": "Casca de limão siciliano.",
+  "copo": "Taça coupé",
+  "sabor": {
+   "principal": "frutado",
+   "secundario": null
+  },
+  "complexidade": "média",
+  "docura": "doce",
+  "destilado": "vodka",
+  "tecnica": [
+   "batido"
+  ],
+  "tempo": 3,
+  "alcool_calc": 18.1,
+  "alcool": "médio"
+ },
+ {
+  "id": "gin-fizz",
+  "nome": "Gin Fizz",
+  "iba": "The Unforgettables",
+  "fonte": "https://iba-world.com/iba-cocktail/gin-fizz/",
+  "ingredientes": [
+   {
+    "ing": "gin",
+    "unid": "ml",
+    "qtd": 45
+   },
+   {
+    "ing": "limao-siciliano",
+    "unid": "ml",
+    "qtd": 30,
+    "como": "suco"
+   },
+   {
+    "ing": "xarope-simples",
+    "unid": "ml",
+    "qtd": 10
+   },
+   {
+    "ing": "agua-com-gas",
+    "unid": "splash",
+    "completa": true
+   }
+  ],
+  "preparo": "Na coqueteleira com gelo, bata o gin, o suco de limão siciliano e o xarope. Coe para um copo alto e fino, sem gelo, e complete com um pouco de água com gás.",
+  "guarnicao": "Rodela de limão siciliano.",
+  "copo": "Copo alto (collins)",
+  "sabor": {
+   "principal": "cítrico",
+   "secundario": null
+  },
+  "complexidade": "média",
+  "docura": "equilibrado",
+  "destilado": "gin",
+  "tecnica": [
+   "batido",
+   "montado"
+  ],
+  "tempo": 3,
+  "alcool_calc": 12.2,
+  "alcool": "médio"
+ },
+ {
+  "id": "grasshopper",
+  "nome": "Grasshopper",
+  "iba": "Contemporary Classics",
+  "fonte": "https://iba-world.com/iba-cocktail/grasshopper/",
+  "ingredientes": [
+   {
+    "ing": "licor-cacau",
+    "unid": "ml",
+    "qtd": 20,
+    "nota": "claro"
+   },
+   {
+    "ing": "licor-menta",
+    "unid": "ml",
+    "qtd": 20,
+    "nota": "verde"
+   },
+   {
+    "ing": "creme-de-leite",
+    "unid": "ml",
+    "qtd": 20
+   }
+  ],
+  "preparo": "Na coqueteleira com gelo, coloque o licor de cacau, o licor de menta e o creme de leite. Bata rápido, só alguns segundos, e coe para uma taça coupé gelada.",
+  "guarnicao": "Folha de hortelã.",
+  "copo": "Taça coupé",
+  "sabor": {
+   "principal": "cremoso",
+   "secundario": "herbal"
+  },
+  "complexidade": "média",
+  "docura": "doce",
+  "destilado": "nenhum",
+  "tecnica": [
+   "batido"
+  ],
+  "tempo": 3,
+  "alcool_calc": 10.9,
+  "alcool": "leve"
+ },
+ {
+  "id": "hemingway-special",
+  "nome": "Hemingway Special",
+  "iba": "Contemporary Classics",
+  "fonte": "https://iba-world.com/iba-cocktail/hemingway-special/",
+  "ingredientes": [
+   {
+    "ing": "rum-branco",
+    "unid": "ml",
+    "qtd": 60
+   },
+   {
+    "ing": "toranja",
+    "unid": "ml",
+    "qtd": 40,
+    "como": "suco"
+   },
+   {
+    "ing": "maraschino",
+    "unid": "ml",
+    "qtd": 15
+   },
+   {
+    "ing": "limao",
+    "unid": "ml",
+    "qtd": 15,
+    "como": "suco"
+   }
+  ],
+  "preparo": "Na coqueteleira com gelo, coloque o rum, o suco de toranja, o maraschino e o suco de limão. Bata bem e coe para uma taça coupé grande.",
+  "guarnicao": null,
+  "copo": "Taça coupé",
+  "sabor": {
+   "principal": "cítrico",
+   "secundario": "frutado"
+  },
+  "complexidade": "média",
+  "docura": "seco",
+  "destilado": "rum",
+  "tecnica": [
+   "batido"
+  ],
+  "tempo": 3,
+  "alcool_calc": 14.8,
+  "alcool": "médio"
+ },
+ {
+  "id": "irish-coffee",
+  "nome": "Irish Coffee",
+  "iba": "Contemporary Classics",
+  "fonte": "https://iba-world.com/iba-cocktail/irish-coffee/",
+  "ingredientes": [
+   {
+    "ing": "whisky-irlandes",
+    "unid": "ml",
+    "qtd": 50
+   },
+   {
+    "ing": "cafe",
+    "unid": "ml",
+    "qtd": 120,
+    "nota": "coado, quente"
+   },
+   {
+    "ing": "creme-de-leite",
+    "unid": "ml",
+    "qtd": 50,
+    "nota": "gelado e levemente batido"
+   },
+   {
+    "ing": "acucar",
+    "unid": "colher de chá",
+    "qtd": 1
+   }
+  ],
+  "preparo": "Aqueça a taça com água quente e descarte. Coloque o café quente, o whisky e o açúcar e mexa até dissolver. Despeje o creme de leite gelado sobre as costas de uma colher, logo acima do café, para ele boiar numa camada sem misturar.",
+  "guarnicao": null,
+  "copo": "Taça de Irish coffee ou caneca de vidro",
+  "observacoes": "Bebe-se pela camada de creme, sem mexer.",
+  "sabor": {
+   "principal": "amargo",
+   "secundario": "cremoso"
+  },
+  "complexidade": "difícil",
+  "docura": "equilibrado",
+  "destilado": "whisky",
+  "tecnica": [
+   "montado"
+  ],
+  "tempo": 6,
+  "alcool_calc": 7.7,
+  "alcool": "leve"
+ },
+ {
+  "id": "john-collins",
+  "nome": "John Collins",
+  "iba": "The Unforgettables",
+  "fonte": "https://iba-world.com/iba-cocktail/john-collins/",
+  "ingredientes": [
+   {
+    "ing": "gin",
+    "unid": "ml",
+    "qtd": 45
+   },
+   {
+    "ing": "limao-siciliano",
+    "unid": "ml",
+    "qtd": 30,
+    "como": "suco"
+   },
+   {
+    "ing": "xarope-simples",
+    "unid": "ml",
+    "qtd": 15
+   },
+   {
+    "ing": "agua-com-gas",
+    "unid": "ml",
+    "qtd": 60
+   }
+  ],
+  "preparo": "Encha um copo alto de gelo e coloque o gin, o suco de limão siciliano, o xarope e a água com gás. Mexa de leve.",
+  "guarnicao": "Rodela de limão siciliano e cereja de coquetel.",
+  "copo": "Copo alto (collins)",
+  "observacoes": "Com gin Old Tom, vira Tom Collins.",
+  "sabor": {
+   "principal": "cítrico",
+   "secundario": null
+  },
+  "complexidade": "fácil",
+  "docura": "equilibrado",
+  "destilado": "gin",
+  "tecnica": [
+   "montado"
+  ],
+  "tempo": 2,
+  "alcool_calc": 10.4,
+  "alcool": "leve"
+ },
+ {
+  "id": "kir",
+  "nome": "Kir",
+  "iba": "Contemporary Classics",
+  "fonte": "https://iba-world.com/iba-cocktail/kir/",
+  "ingredientes": [
+   {
+    "ing": "vinho-branco",
+    "unid": "ml",
+    "qtd": 90
+   },
+   {
+    "ing": "licor-cassis",
+    "unid": "ml",
+    "qtd": 10
+   }
+  ],
+  "preparo": "Coloque o licor de cassis na taça e complete com o vinho branco gelado.",
+  "guarnicao": null,
+  "copo": "Taça de vinho",
+  "observacoes": "Com espumante no lugar do vinho vira Kir Royal.",
+  "sabor": {
+   "principal": "frutado",
+   "secundario": null
+  },
+  "complexidade": "fácil",
+  "docura": "equilibrado",
+  "destilado": "nenhum",
+  "tecnica": [
+   "montado"
+  ],
+  "tempo": 1,
+  "alcool_calc": 10.8,
+  "alcool": "leve"
+ },
+ {
+  "id": "last-word",
+  "nome": "Last Word",
+  "iba": "The Unforgettables",
+  "fonte": "https://iba-world.com/iba-cocktail/last-word/",
+  "ingredientes": [
+   {
+    "ing": "gin",
+    "unid": "ml",
+    "qtd": 22.5
+   },
+   {
+    "ing": "chartreuse-verde",
+    "unid": "ml",
+    "qtd": 22.5
+   },
+   {
+    "ing": "maraschino",
+    "unid": "ml",
+    "qtd": 22.5
+   },
+   {
+    "ing": "limao",
+    "unid": "ml",
+    "qtd": 22.5,
+    "como": "suco"
+   }
+  ],
+  "preparo": "Na coqueteleira com gelo, coloque o gin, a Chartreuse, o maraschino e o suco de limão, em partes iguais. Bata bem e coe para uma taça coupé gelada.",
+  "guarnicao": null,
+  "copo": "Taça coupé",
+  "sabor": {
+   "principal": "herbal",
+   "secundario": "cítrico"
+  },
+  "complexidade": "média",
+  "docura": "equilibrado",
+  "destilado": "gin",
+  "tecnica": [
+   "batido"
+  ],
+  "tempo": 3,
+  "alcool_calc": 21.2,
+  "alcool": "médio"
+ },
+ {
+  "id": "lemon-drop-martini",
+  "nome": "Lemon Drop Martini",
+  "iba": "New Era Drinks",
+  "fonte": "https://iba-world.com/iba-cocktail/lemon-drop-martini/",
+  "ingredientes": [
+   {
+    "ing": "vodka",
+    "unid": "ml",
+    "qtd": 30,
+    "nota": "aromatizada com limão no original"
+   },
+   {
+    "ing": "triple-sec",
+    "unid": "ml",
+    "qtd": 20
+   },
+   {
+    "ing": "limao-siciliano",
+    "unid": "ml",
+    "qtd": 15,
+    "como": "suco"
+   }
+  ],
+  "preparo": "Na coqueteleira com gelo, coloque a vodka, o triple sec e o suco de limão siciliano. Bata bem e coe para uma taça de martini gelada.",
+  "guarnicao": "Borda de açúcar e rodela de limão siciliano.",
+  "copo": "Taça de martini",
+  "sabor": {
+   "principal": "cítrico",
+   "secundario": null
+  },
+  "complexidade": "média",
+  "docura": "equilibrado",
+  "destilado": "vodka",
+  "tecnica": [
+   "batido"
+  ],
+  "tempo": 3,
+  "alcool_calc": 20.5,
+  "alcool": "médio"
+ },
+ {
+  "id": "long-island-iced-tea",
+  "nome": "Long Island Iced Tea",
+  "iba": "Contemporary Classics",
+  "fonte": "https://iba-world.com/iba-cocktail/long-island-iced-tea/",
+  "ingredientes": [
+   {
+    "ing": "vodka",
+    "unid": "ml",
+    "qtd": 15
+   },
+   {
+    "ing": "tequila",
+    "unid": "ml",
+    "qtd": 15
+   },
+   {
+    "ing": "rum-branco",
+    "unid": "ml",
+    "qtd": 15
+   },
+   {
+    "ing": "gin",
+    "unid": "ml",
+    "qtd": 15
+   },
+   {
+    "ing": "triple-sec",
+    "unid": "ml",
+    "qtd": 15,
+    "nota": "Cointreau"
+   },
+   {
+    "ing": "limao-siciliano",
+    "unid": "ml",
+    "qtd": 30,
+    "como": "suco"
+   },
+   {
+    "ing": "xarope-simples",
+    "unid": "ml",
+    "qtd": 20
+   },
+   {
+    "ing": "refrigerante-cola",
+    "unid": "completar",
+    "completa": true
+   }
+  ],
+  "preparo": "Encha um copo alto de gelo e coloque a vodka, a tequila, o rum, o gin, o Cointreau, o suco de limão siciliano e o xarope. Complete com refrigerante de cola e mexa de leve.",
+  "guarnicao": "Rodela de limão siciliano.",
+  "copo": "Copo alto (highball)",
+  "observacoes": "Não leva chá: o nome vem da cor.",
+  "sabor": {
+   "principal": "doce",
+   "secundario": "cítrico"
+  },
+  "complexidade": "fácil",
+  "docura": "doce",
+  "destilado": "outro",
+  "tecnica": [
+   "montado"
+  ],
+  "tempo": 3,
+  "alcool_calc": 12.8,
+  "alcool": "médio"
+ },
+ {
+  "id": "mai-tai",
+  "nome": "Mai Tai",
+  "iba": "Contemporary Classics",
+  "fonte": "https://iba-world.com/iba-cocktail/mai-tai/",
+  "ingredientes": [
+   {
+    "ing": "rum-envelhecido",
+    "unid": "ml",
+    "qtd": 30,
+    "nota": "jamaicano"
+   },
+   {
+    "ing": "rum-escuro",
+    "unid": "ml",
+    "qtd": 30,
+    "nota": "da Martinica no original"
+   },
+   {
+    "ing": "triple-sec",
+    "unid": "ml",
+    "qtd": 15,
+    "nota": "curaçao de laranja"
+   },
+   {
+    "ing": "xarope-orgeat",
+    "unid": "ml",
+    "qtd": 15
+   },
+   {
+    "ing": "limao",
+    "unid": "ml",
+    "qtd": 30,
+    "como": "suco"
+   },
+   {
+    "ing": "xarope-simples",
+    "unid": "ml",
+    "qtd": 7.5
+   }
+  ],
+  "preparo": "Na coqueteleira com gelo, coloque os dois runs, o curaçao, o orgeat, o suco de limão e o xarope. Bata e despeje, sem coar, num copo baixo duplo ou num copo alto.",
+  "guarnicao": "Casca do limão espremido e ramo de hortelã.",
+  "copo": "Copo baixo duplo",
+  "sabor": {
+   "principal": "cítrico",
+   "secundario": "frutado"
+  },
+  "complexidade": "média",
+  "docura": "equilibrado",
+  "destilado": "rum",
+  "tecnica": [
+   "batido"
+  ],
+  "tempo": 4,
+  "alcool_calc": 15.7,
+  "alcool": "médio"
+ },
+ {
+  "id": "martinez",
+  "nome": "Martinez",
+  "iba": "The Unforgettables",
+  "fonte": "https://iba-world.com/iba-cocktail/martinez/",
+  "ingredientes": [
+   {
+    "ing": "gin",
+    "unid": "ml",
+    "qtd": 45
+   },
+   {
+    "ing": "vermute-rosso",
+    "unid": "ml",
+    "qtd": 45
+   },
+   {
+    "ing": "maraschino",
+    "unid": "colher de bar",
+    "qtd": 1
+   },
+   {
+    "ing": "angostura",
+    "unid": "dash",
+    "qtd": 2,
+    "nota": "bitter de laranja no original"
+   }
+  ],
+  "preparo": "No mixing glass com gelo, coloque o gin, o vermute, o maraschino e o bitter. Mexa bem e coe para uma taça coupé gelada.",
+  "guarnicao": "Casca de limão siciliano.",
+  "copo": "Taça coupé",
+  "sabor": {
+   "principal": "herbal",
+   "secundario": "doce"
+  },
+  "complexidade": "média",
+  "docura": "equilibrado",
+  "destilado": "gin",
+  "tecnica": [
+   "mexido"
+  ],
+  "tempo": 3,
+  "alcool_calc": 21.9,
+  "alcool": "médio"
+ },
+ {
+  "id": "mimosa",
+  "nome": "Mimosa",
+  "iba": "Contemporary Classics",
+  "fonte": "https://iba-world.com/iba-cocktail/mimosa/",
+  "ingredientes": [
+   {
+    "ing": "laranja",
+    "unid": "ml",
+    "qtd": 75,
+    "como": "suco"
+   },
+   {
+    "ing": "espumante",
+    "unid": "ml",
+    "qtd": 75,
+    "nota": "prosecco"
+   }
+  ],
+  "preparo": "Coloque o suco de laranja na taça flute e complete devagar com o espumante gelado. Mexa de leve.",
+  "guarnicao": "Casca de laranja (opcional).",
+  "copo": "Taça flute",
+  "observacoes": "Também conhecido como Buck's Fizz.",
+  "sabor": {
+   "principal": "frutado",
+   "secundario": "cítrico"
+  },
+  "complexidade": "fácil",
+  "docura": "equilibrado",
+  "destilado": "nenhum",
+  "tecnica": [
+   "montado"
+  ],
+  "tempo": 1,
+  "alcool_calc": 5.2,
+  "alcool": "leve"
+ },
+ {
+  "id": "mint-julep",
+  "nome": "Mint Julep",
+  "iba": "Contemporary Classics",
+  "fonte": "https://iba-world.com/iba-cocktail/mint-julep/",
+  "ingredientes": [
+   {
+    "ing": "bourbon",
+    "unid": "ml",
+    "qtd": 60
+   },
+   {
+    "ing": "hortela",
+    "unid": "ramos",
+    "qtd": 4
+   },
+   {
+    "ing": "acucar",
+    "unid": "colher de chá",
+    "qtd": 1
+   },
+   {
+    "ing": "agua",
+    "unid": "colher de chá",
+    "qtd": 2
+   }
+  ],
+  "preparo": "No copo de julep (ou num copo baixo), macere a hortelã com o açúcar e a água, com delicadeza. Encha de gelo quebrado, junte o bourbon e mexa até o copo suar gelado por fora.",
+  "guarnicao": "Ramo de hortelã.",
+  "copo": "Copo de julep ou copo baixo",
+  "sabor": {
+   "principal": "herbal",
+   "secundario": null
+  },
+  "complexidade": "fácil",
+  "docura": "equilibrado",
+  "destilado": "whisky",
+  "tecnica": [
+   "macerado",
+   "montado"
+  ],
+  "tempo": 4,
+  "alcool_calc": 28.7,
+  "alcool": "forte"
+ },
+ {
+  "id": "naked-and-famous",
+  "nome": "Naked and Famous",
+  "iba": "New Era Drinks",
+  "fonte": "https://iba-world.com/iba-cocktail/naked-and-famous/",
+  "ingredientes": [
+   {
+    "ing": "mezcal",
+    "unid": "ml",
+    "qtd": 22.5
+   },
+   {
+    "ing": "chartreuse-amarela",
+    "unid": "ml",
+    "qtd": 22.5
+   },
+   {
+    "ing": "aperol",
+    "unid": "ml",
+    "qtd": 22.5
+   },
+   {
+    "ing": "limao",
+    "unid": "ml",
+    "qtd": 22.5,
+    "como": "suco"
+   }
+  ],
+  "preparo": "Na coqueteleira com gelo, coloque o mezcal, a Chartreuse amarela, o Aperol e o suco de limão, em partes iguais. Bata bem e coe para uma taça coupé gelada.",
+  "guarnicao": null,
+  "copo": "Taça coupé",
+  "sabor": {
+   "principal": "cítrico",
+   "secundario": "amargo"
+  },
+  "complexidade": "média",
+  "docura": "equilibrado",
+  "destilado": "outro",
+  "tecnica": [
+   "batido"
+  ],
+  "tempo": 3,
+  "alcool_calc": 15.2,
+  "alcool": "médio"
+ },
+ {
+  "id": "paloma",
+  "nome": "Paloma",
+  "iba": "New Era Drinks",
+  "fonte": "https://iba-world.com/iba-cocktail/paloma/",
+  "ingredientes": [
+   {
+    "ing": "tequila",
+    "unid": "ml",
+    "qtd": 50
+   },
+   {
+    "ing": "limao",
+    "unid": "ml",
+    "qtd": 5,
+    "como": "suco"
+   },
+   {
+    "ing": "sal",
+    "unid": "pitada",
+    "qtd": 1
+   },
+   {
+    "ing": "refrigerante-toranja",
+    "unid": "ml",
+    "qtd": 100
+   }
+  ],
+  "preparo": "Coloque a tequila num copo alto e esprema o limão por cima. Encha de gelo, junte a pitada de sal e complete com o refrigerante de toranja. Mexa de leve.",
+  "guarnicao": "Rodela de limão.",
+  "copo": "Copo alto (highball)",
+  "sabor": {
+   "principal": "cítrico",
+   "secundario": "frutado"
+  },
+  "complexidade": "fácil",
+  "docura": "equilibrado",
+  "destilado": "tequila",
+  "tecnica": [
+   "montado"
+  ],
+  "tempo": 2,
+  "alcool_calc": 11.2,
+  "alcool": "médio"
+ },
+ {
+  "id": "paper-plane",
+  "nome": "Paper Plane",
+  "iba": "New Era Drinks",
+  "fonte": "https://iba-world.com/iba-cocktail/paper-plane/",
+  "ingredientes": [
+   {
+    "ing": "bourbon",
+    "unid": "ml",
+    "qtd": 30
+   },
+   {
+    "ing": "amaro-nonino",
+    "unid": "ml",
+    "qtd": 30
+   },
+   {
+    "ing": "aperol",
+    "unid": "ml",
+    "qtd": 30
+   },
+   {
+    "ing": "limao-siciliano",
+    "unid": "ml",
+    "qtd": 30,
+    "como": "suco"
+   }
+  ],
+  "preparo": "Na coqueteleira com gelo, coloque o bourbon, o Amaro Nonino, o Aperol e o suco de limão siciliano, em partes iguais. Bata bem e coe para uma taça coupé gelada.",
+  "guarnicao": null,
+  "copo": "Taça coupé",
+  "sabor": {
+   "principal": "amargo",
+   "secundario": "cítrico"
+  },
+  "complexidade": "média",
+  "docura": "equilibrado",
+  "destilado": "whisky",
+  "tecnica": [
+   "batido"
+  ],
+  "tempo": 3,
+  "alcool_calc": 14.8,
+  "alcool": "médio"
+ },
+ {
+  "id": "penicillin",
+  "nome": "Penicillin",
+  "iba": "New Era Drinks",
+  "fonte": "https://iba-world.com/iba-cocktail/penicillin/",
+  "ingredientes": [
+   {
+    "ing": "whisky-escoces",
+    "unid": "ml",
+    "qtd": 60
+   },
+   {
+    "ing": "whisky-escoces",
+    "unid": "ml",
+    "qtd": 7.5,
+    "nota": "turfado, de Islay (Lagavulin no original)"
+   },
+   {
+    "ing": "limao-siciliano",
+    "unid": "ml",
+    "qtd": 22.5,
+    "como": "suco"
+   },
+   {
+    "ing": "mel",
+    "unid": "ml",
+    "qtd": 22.5,
+    "como": "xarope (mel e água em partes iguais)"
+   },
+   {
+    "ing": "gengibre",
+    "unid": "fatia",
+    "qtd": 3
+   }
+  ],
+  "preparo": "Macere o gengibre no fundo da coqueteleira. Junte o whisky escocês, o suco de limão siciliano e o xarope de mel, encha de gelo e bata. Coe duas vezes para um copo baixo com gelo e, por último, despeje o whisky turfado por cima, devagar, para ele ficar na superfície.",
+  "guarnicao": "Gengibre cristalizado.",
+  "copo": "Copo baixo (old fashioned)",
+  "sabor": {
+   "principal": "cítrico",
+   "secundario": "doce"
+  },
+  "complexidade": "difícil",
+  "docura": "equilibrado",
+  "destilado": "whisky",
+  "tecnica": [
+   "macerado",
+   "batido"
+  ],
+  "tempo": 5,
+  "alcool_calc": 16.0,
+  "alcool": "médio"
+ },
+ {
+  "id": "sea-breeze",
+  "nome": "Sea Breeze",
+  "iba": "Contemporary Classics",
+  "fonte": "https://iba-world.com/iba-cocktail/sea-breeze/",
+  "ingredientes": [
+   {
+    "ing": "vodka",
+    "unid": "ml",
+    "qtd": 40
+   },
+   {
+    "ing": "cranberry",
+    "unid": "ml",
+    "qtd": 120,
+    "como": "suco"
+   },
+   {
+    "ing": "toranja",
+    "unid": "ml",
+    "qtd": 30,
+    "como": "suco"
+   }
+  ],
+  "preparo": "Encha um copo alto de gelo e coloque a vodka, o suco de cranberry e o suco de toranja. Mexa de leve.",
+  "guarnicao": "Gomo de limão.",
+  "copo": "Copo alto (highball)",
+  "sabor": {
+   "principal": "frutado",
+   "secundario": "cítrico"
+  },
+  "complexidade": "fácil",
+  "docura": "equilibrado",
+  "destilado": "vodka",
+  "tecnica": [
+   "montado"
+  ],
+  "tempo": 2,
+  "alcool_calc": 7.3,
+  "alcool": "leve"
+ },
+ {
+  "id": "sex-on-the-beach",
+  "nome": "Sex on the Beach",
+  "iba": "Contemporary Classics",
+  "fonte": "https://iba-world.com/iba-cocktail/sex-on-the-beach/",
+  "ingredientes": [
+   {
+    "ing": "vodka",
+    "unid": "ml",
+    "qtd": 40
+   },
+   {
+    "ing": "licor-pessego",
+    "unid": "ml",
+    "qtd": 20
+   },
+   {
+    "ing": "laranja",
+    "unid": "ml",
+    "qtd": 40,
+    "como": "suco"
+   },
+   {
+    "ing": "cranberry",
+    "unid": "ml",
+    "qtd": 40,
+    "como": "suco"
+   }
+  ],
+  "preparo": "Encha um copo alto de gelo e coloque a vodka, o licor de pêssego, o suco de laranja e o suco de cranberry. Mexa de leve.",
+  "guarnicao": "Meia rodela de laranja.",
+  "copo": "Copo alto (highball)",
+  "sabor": {
+   "principal": "frutado",
+   "secundario": null
+  },
+  "complexidade": "fácil",
+  "docura": "doce",
+  "destilado": "vodka",
+  "tecnica": [
+   "montado"
+  ],
+  "tempo": 2,
+  "alcool_calc": 12.4,
+  "alcool": "médio"
+ },
+ {
+  "id": "sidecar",
+  "nome": "Sidecar",
+  "iba": "The Unforgettables",
+  "fonte": "https://iba-world.com/iba-cocktail/sidecar/",
+  "ingredientes": [
+   {
+    "ing": "cognac",
+    "unid": "ml",
+    "qtd": 50
+   },
+   {
+    "ing": "triple-sec",
+    "unid": "ml",
+    "qtd": 20
+   },
+   {
+    "ing": "limao-siciliano",
+    "unid": "ml",
+    "qtd": 20,
+    "como": "suco"
+   }
+  ],
+  "preparo": "Na coqueteleira com gelo, coloque o conhaque, o triple sec e o suco de limão siciliano. Bata bem e coe para uma taça coupé gelada.",
+  "guarnicao": "Borda de açúcar (opcional).",
+  "copo": "Taça coupé",
+  "sabor": {
+   "principal": "cítrico",
+   "secundario": null
+  },
+  "complexidade": "média",
+  "docura": "equilibrado",
+  "destilado": "outro",
+  "tecnica": [
+   "batido"
+  ],
+  "tempo": 3,
+  "alcool_calc": 20.7,
+  "alcool": "médio"
+ },
+ {
+  "id": "singapore-sling",
+  "nome": "Singapore Sling",
+  "iba": "Contemporary Classics",
+  "fonte": "https://iba-world.com/iba-cocktail/singapore-sling/",
+  "ingredientes": [
+   {
+    "ing": "gin",
+    "unid": "ml",
+    "qtd": 30
+   },
+   {
+    "ing": "licor-cereja",
+    "unid": "ml",
+    "qtd": 15
+   },
+   {
+    "ing": "triple-sec",
+    "unid": "ml",
+    "qtd": 7.5,
+    "nota": "Cointreau"
+   },
+   {
+    "ing": "benedictine",
+    "unid": "ml",
+    "qtd": 7.5
+   },
+   {
+    "ing": "abacaxi",
+    "unid": "ml",
+    "qtd": 120,
+    "como": "suco"
+   },
+   {
+    "ing": "limao",
+    "unid": "ml",
+    "qtd": 15,
+    "como": "suco"
+   },
+   {
+    "ing": "granadina",
+    "unid": "ml",
+    "qtd": 10
+   },
+   {
+    "ing": "angostura",
+    "unid": "dash",
+    "qtd": 1
+   }
+  ],
+  "preparo": "Na coqueteleira com gelo, coloque o gin, o licor de cereja, o Cointreau, o Bénédictine, os sucos de abacaxi e de limão, a granadina e a angostura. Bata bem e coe para um copo alto (hurricane) com gelo.",
+  "guarnicao": "Fatia de abacaxi e cereja de coquetel.",
+  "copo": "Copo hurricane ou copo alto",
+  "sabor": {
+   "principal": "frutado",
+   "secundario": null
+  },
+  "complexidade": "média",
+  "docura": "doce",
+  "destilado": "gin",
+  "tecnica": [
+   "batido"
+  ],
+  "tempo": 4,
+  "alcool_calc": 7.1,
+  "alcool": "leve"
+ },
+ {
+  "id": "southside",
+  "nome": "Southside",
+  "iba": "New Era Drinks",
+  "fonte": "https://iba-world.com/iba-cocktail/southside/",
+  "ingredientes": [
+   {
+    "ing": "gin",
+    "unid": "ml",
+    "qtd": 60
+   },
+   {
+    "ing": "limao-siciliano",
+    "unid": "ml",
+    "qtd": 30,
+    "como": "suco"
+   },
+   {
+    "ing": "xarope-simples",
+    "unid": "ml",
+    "qtd": 15
+   },
+   {
+    "ing": "hortela",
+    "unid": "folhas",
+    "qtd": 6
+   },
+   {
+    "ing": "ovo",
+    "unid": "gotas",
+    "como": "clara",
+    "opcional": true
+   }
+  ],
+  "preparo": "Na coqueteleira com gelo, coloque o gin, o suco de limão siciliano, o xarope e as folhas de hortelã. Bata bem e coe duas vezes, para não passar pedaço de folha, para uma taça coupé gelada. Se usar a clara, bata com mais força.",
+  "guarnicao": "Ramo de hortelã.",
+  "copo": "Taça coupé",
+  "sabor": {
+   "principal": "cítrico",
+   "secundario": "herbal"
+  },
+  "complexidade": "média",
+  "docura": "equilibrado",
+  "destilado": "gin",
+  "tecnica": [
+   "batido"
+  ],
+  "tempo": 3,
+  "alcool_calc": 15.2,
+  "alcool": "médio"
+ },
+ {
+  "id": "stinger",
+  "nome": "Stinger",
+  "iba": "The Unforgettables",
+  "fonte": "https://iba-world.com/iba-cocktail/stinger/",
+  "ingredientes": [
+   {
+    "ing": "cognac",
+    "unid": "ml",
+    "qtd": 50
+   },
+   {
+    "ing": "licor-menta",
+    "unid": "ml",
+    "qtd": 20,
+    "nota": "branco"
+   }
+  ],
+  "preparo": "No mixing glass com gelo, coloque o conhaque e o licor de menta. Mexa bem e coe para uma taça de martini gelada.",
+  "guarnicao": null,
+  "copo": "Taça de martini",
+  "sabor": {
+   "principal": "herbal",
+   "secundario": "doce"
+  },
+  "complexidade": "média",
+  "docura": "doce",
+  "destilado": "outro",
+  "tecnica": [
+   "mexido"
+  ],
+  "tempo": 3,
+  "alcool_calc": 27.3,
+  "alcool": "forte"
+ },
+ {
+  "id": "tequila-sunrise",
+  "nome": "Tequila Sunrise",
+  "iba": "Contemporary Classics",
+  "fonte": "https://iba-world.com/iba-cocktail/tequila-sunrise/",
+  "ingredientes": [
+   {
+    "ing": "tequila",
+    "unid": "ml",
+    "qtd": 45
+   },
+   {
+    "ing": "laranja",
+    "unid": "ml",
+    "qtd": 90,
+    "como": "suco"
+   },
+   {
+    "ing": "granadina",
+    "unid": "ml",
+    "qtd": 15
+   }
+  ],
+  "preparo": "Encha um copo alto de gelo e coloque a tequila e o suco de laranja. Despeje a granadina por último, sem mexer: ela desce e faz o degradê do nascer do sol.",
+  "guarnicao": "Meia rodela de laranja e cereja de coquetel.",
+  "copo": "Copo alto (highball)",
+  "sabor": {
+   "principal": "frutado",
+   "secundario": "doce"
+  },
+  "complexidade": "fácil",
+  "docura": "doce",
+  "destilado": "tequila",
+  "tecnica": [
+   "montado"
+  ],
+  "tempo": 2,
+  "alcool_calc": 10.4,
+  "alcool": "leve"
+ },
+ {
+  "id": "tommys-margarita",
+  "nome": "Tommy's Margarita",
+  "iba": "New Era Drinks",
+  "fonte": "https://iba-world.com/iba-cocktail/tommys-margarita/",
+  "ingredientes": [
+   {
+    "ing": "tequila",
+    "unid": "ml",
+    "qtd": 60,
+    "nota": "reposado, 100% agave"
+   },
+   {
+    "ing": "limao",
+    "unid": "ml",
+    "qtd": 30,
+    "como": "suco"
+   },
+   {
+    "ing": "xarope-agave",
+    "unid": "ml",
+    "qtd": 30,
+    "nota": "metade néctar de agave, metade água"
+   }
+  ],
+  "preparo": "Na coqueteleira com gelo, coloque a tequila, o suco de limão e o xarope de agave. Bata bem e coe para um copo baixo com gelo.",
+  "guarnicao": "Gomo de limão.",
+  "copo": "Copo baixo (old fashioned)",
+  "variacao_de": "margarita",
+  "sabor": {
+   "principal": "cítrico",
+   "secundario": null
+  },
+  "complexidade": "média",
+  "docura": "equilibrado",
+  "destilado": "tequila",
+  "tecnica": [
+   "batido"
+  ],
+  "tempo": 3,
+  "alcool_calc": 13.3,
+  "alcool": "médio"
+ },
+ {
+  "id": "vesper",
+  "nome": "Vesper",
+  "iba": "Contemporary Classics",
+  "fonte": "https://iba-world.com/iba-cocktail/vesper/",
+  "ingredientes": [
+   {
+    "ing": "gin",
+    "unid": "ml",
+    "qtd": 45
+   },
+   {
+    "ing": "vodka",
+    "unid": "ml",
+    "qtd": 15
+   },
+   {
+    "ing": "lillet",
+    "unid": "ml",
+    "qtd": 7.5
+   }
+  ],
+  "preparo": "Na coqueteleira com gelo, coloque o gin, a vodka e o Lillet. Bata bem e coe para uma taça de martini gelada.",
+  "guarnicao": "Casca de limão siciliano.",
+  "copo": "Taça de martini",
+  "observacoes": "O martini do James Bond: batido, não mexido.",
+  "variacao_de": "dry-martini",
+  "sabor": {
+   "principal": "herbal",
+   "secundario": null
+  },
+  "complexidade": "média",
+  "docura": "seco",
+  "destilado": "gin",
+  "tecnica": [
+   "batido"
+  ],
+  "tempo": 3,
+  "alcool_calc": 25.0,
+  "alcool": "forte"
+ },
+ {
+  "id": "vieux-carre",
+  "nome": "Vieux Carré",
+  "iba": "The Unforgettables",
+  "fonte": "https://iba-world.com/iba-cocktail/vieux-carre/",
+  "ingredientes": [
+   {
+    "ing": "whiskey-rye",
+    "unid": "ml",
+    "qtd": 30
+   },
+   {
+    "ing": "cognac",
+    "unid": "ml",
+    "qtd": 30
+   },
+   {
+    "ing": "vermute-rosso",
+    "unid": "ml",
+    "qtd": 30
+   },
+   {
+    "ing": "benedictine",
+    "unid": "colher de bar",
+    "qtd": 1
+   },
+   {
+    "ing": "peychauds",
+    "unid": "dash",
+    "qtd": 2
+   }
+  ],
+  "preparo": "No mixing glass com gelo, coloque o whiskey de centeio, o conhaque, o vermute, o Bénédictine e o bitter. Mexa bem e coe para um copo baixo com gelo ou uma taça coupé gelada.",
+  "guarnicao": "Cereja ao maraschino e casca de limão siciliano.",
+  "copo": "Copo baixo (old fashioned)",
+  "sabor": {
+   "principal": "amargo",
+   "secundario": "herbal"
+  },
+  "complexidade": "média",
+  "docura": "equilibrado",
+  "destilado": "whisky",
+  "tecnica": [
+   "mexido"
+  ],
+  "tempo": 3,
+  "alcool_calc": 26.2,
+  "alcool": "forte"
+ },
+ {
+  "id": "white-lady",
+  "nome": "White Lady",
+  "iba": "The Unforgettables",
+  "fonte": "https://iba-world.com/iba-cocktail/white-lady/",
+  "ingredientes": [
+   {
+    "ing": "gin",
+    "unid": "ml",
+    "qtd": 40
+   },
+   {
+    "ing": "triple-sec",
+    "unid": "ml",
+    "qtd": 30
+   },
+   {
+    "ing": "limao-siciliano",
+    "unid": "ml",
+    "qtd": 20,
+    "como": "suco"
+   }
+  ],
+  "preparo": "Na coqueteleira com gelo, coloque o gin, o triple sec e o suco de limão siciliano. Bata bem e coe para uma taça coupé gelada.",
+  "guarnicao": null,
+  "copo": "Taça coupé",
+  "sabor": {
+   "principal": "cítrico",
+   "secundario": null
+  },
+  "complexidade": "média",
+  "docura": "equilibrado",
+  "destilado": "gin",
+  "tecnica": [
+   "batido"
+  ],
+  "tempo": 3,
+  "alcool_calc": 20.7,
+  "alcool": "médio"
+ },
+ {
+  "id": "old-cuban",
+  "nome": "Old Cuban",
+  "iba": "New Era Drinks",
+  "fonte": "https://iba-world.com/iba-cocktail/old-cuban/",
+  "ingredientes": [
+   {
+    "ing": "rum-envelhecido",
+    "unid": "ml",
+    "qtd": 45
+   },
+   {
+    "ing": "limao",
+    "unid": "ml",
+    "qtd": 22.5,
+    "como": "suco"
+   },
+   {
+    "ing": "xarope-simples",
+    "unid": "ml",
+    "qtd": 30
+   },
+   {
+    "ing": "hortela",
+    "unid": "folhas",
+    "qtd": 7
+   },
+   {
+    "ing": "angostura",
+    "unid": "dash",
+    "qtd": 2
+   },
+   {
+    "ing": "espumante",
+    "unid": "ml",
+    "qtd": 60,
+    "completa": true,
+    "nota": "brut"
+   }
+  ],
+  "preparo": "Na coqueteleira com gelo, coloque o rum, o suco de limão, o xarope, as folhas de hortelã e a angostura. Bata bem e coe duas vezes para uma taça coupé gelada. Complete com o espumante.",
+  "guarnicao": "Ramo de hortelã.",
+  "copo": "Taça coupé",
+  "sabor": {
+   "principal": "cítrico",
+   "secundario": "herbal"
+  },
+  "complexidade": "média",
+  "docura": "equilibrado",
+  "destilado": "rum",
+  "tecnica": [
+   "batido",
+   "montado"
+  ],
+  "tempo": 4,
+  "alcool_calc": 12.4,
+  "alcool": "médio"
+ },
+ {
+  "id": "fernandito",
+  "nome": "Fernandito",
+  "iba": "New Era Drinks",
+  "fonte": "https://iba-world.com/iba-cocktail/fernandito/",
+  "ingredientes": [
+   {
+    "ing": "fernet",
+    "unid": "ml",
+    "qtd": 50
+   },
+   {
+    "ing": "refrigerante-cola",
+    "unid": "completar",
+    "completa": true
+   }
+  ],
+  "preparo": "Encha um copo baixo duplo de gelo, coloque o Fernet e complete com refrigerante de cola. Mexa de leve.",
+  "guarnicao": null,
+  "copo": "Copo baixo duplo",
+  "observacoes": "O drink mais popular da Argentina, onde é chamado de fernet con coca.",
+  "sabor": {
+   "principal": "amargo",
+   "secundario": "doce"
+  },
+  "complexidade": "fácil",
+  "docura": "equilibrado",
+  "destilado": "outro",
+  "tecnica": [
+   "montado"
+  ],
+  "tempo": 1,
+  "alcool_calc": 13.2,
+  "alcool": "médio"
+ },
+ {
+  "id": "rusty-nail",
+  "nome": "Rusty Nail",
+  "iba": "The Unforgettables",
+  "fonte": "https://iba-world.com/iba-cocktail/rusty-nail/",
+  "ingredientes": [
+   {
+    "ing": "whisky-escoces",
+    "unid": "ml",
+    "qtd": 45
+   },
+   {
+    "ing": "drambuie",
+    "unid": "ml",
+    "qtd": 25
+   }
+  ],
+  "preparo": "Encha um copo baixo de gelo, coloque o whisky e o Drambuie e mexa de leve.",
+  "guarnicao": "Casca de limão siciliano.",
+  "copo": "Copo baixo (old fashioned)",
+  "sabor": {
+   "principal": "herbal",
+   "secundario": "doce"
+  },
+  "complexidade": "fácil",
+  "docura": "doce",
+  "destilado": "whisky",
+  "tecnica": [
+   "montado"
+  ],
+  "tempo": 2,
+  "alcool_calc": 34.8,
+  "alcool": "forte"
+ },
+ {
+  "id": "horses-neck",
+  "nome": "Horse's Neck",
+  "iba": "Contemporary Classics",
+  "fonte": "https://iba-world.com/iba-cocktail/horses-neck/",
+  "ingredientes": [
+   {
+    "ing": "cognac",
+    "unid": "ml",
+    "qtd": 40
+   },
+   {
+    "ing": "ginger-ale",
+    "unid": "ml",
+    "qtd": 120
+   },
+   {
+    "ing": "angostura",
+    "unid": "dash",
+    "qtd": 1,
+    "opcional": true
+   }
+  ],
+  "preparo": "Encha um copo alto de gelo, coloque o conhaque e o ginger ale e mexa de leve. Se quiser, junte umas gotas de angostura.",
+  "guarnicao": "Uma tira longa de casca de limão siciliano, em espiral, pendurada na borda.",
+  "copo": "Copo alto (highball)",
+  "complexidade": "fácil",
+  "docura": "equilibrado",
+  "destilado": "outro",
+  "tecnica": [
+   "montado"
+  ],
+  "tempo": 2,
+  "alcool_calc": 8.7,
+  "alcool": "leve"
+ },
+ {
+  "id": "mary-pickford",
+  "nome": "Mary Pickford",
+  "iba": "The Unforgettables",
+  "fonte": "https://iba-world.com/iba-cocktail/mary-pickford/",
+  "ingredientes": [
+   {
+    "ing": "rum-branco",
+    "unid": "ml",
+    "qtd": 45
+   },
+   {
+    "ing": "abacaxi",
+    "unid": "ml",
+    "qtd": 45,
+    "como": "suco"
+   },
+   {
+    "ing": "maraschino",
+    "unid": "ml",
+    "qtd": 7.5
+   },
+   {
+    "ing": "granadina",
+    "unid": "ml",
+    "qtd": 5
+   }
+  ],
+  "preparo": "Na coqueteleira com gelo, coloque o rum, o suco de abacaxi, o maraschino e a granadina. Bata bem e coe para uma taça coupé gelada.",
+  "guarnicao": "Cereja ao maraschino.",
+  "copo": "Taça coupé",
+  "sabor": {
+   "principal": "frutado",
+   "secundario": null
+  },
+  "complexidade": "média",
+  "docura": "doce",
+  "destilado": "rum",
+  "tecnica": [
+   "batido"
+  ],
+  "tempo": 3,
+  "alcool_calc": 13.3,
+  "alcool": "médio"
+ },
+ {
+  "id": "canchanchara",
+  "nome": "Canchanchara",
+  "iba": "New Era Drinks",
+  "fonte": "https://iba-world.com/iba-cocktail/canchanchara/",
+  "ingredientes": [
+   {
+    "ing": "rum-branco",
+    "unid": "ml",
+    "qtd": 60,
+    "nota": "aguardente cubana no original"
+   },
+   {
+    "ing": "limao",
+    "unid": "ml",
+    "qtd": 15,
+    "como": "suco"
+   },
+   {
+    "ing": "mel",
+    "unid": "ml",
+    "qtd": 15
+   },
+   {
+    "ing": "agua",
+    "unid": "ml",
+    "qtd": 50
+   }
+  ],
+  "preparo": "Misture o mel com a água e o suco de limão e espalhe pelo fundo e pelas paredes do copo. Junte gelo quebrado e o rum, e mexa com vigor de baixo para cima.",
+  "guarnicao": "Gomo de limão.",
+  "copo": "Copo baixo ou cuia de barro",
+  "sabor": {
+   "principal": "cítrico",
+   "secundario": "doce"
+  },
+  "complexidade": "fácil",
+  "docura": "equilibrado",
+  "destilado": "rum",
+  "tecnica": [
+   "montado"
+  ],
+  "tempo": 3,
+  "alcool_calc": 14.9,
+  "alcool": "médio"
+ },
+ {
+  "id": "white-russian",
+  "nome": "White Russian",
+  "ingredientes": [
+   {
+    "ing": "vodka",
+    "unid": "ml",
+    "qtd": 50
+   },
+   {
+    "ing": "licor-cafe",
+    "unid": "ml",
+    "qtd": 20
+   },
+   {
+    "ing": "creme-de-leite",
+    "unid": "ml",
+    "qtd": 30
+   }
+  ],
+  "preparo": "Encha um copo baixo de gelo, coloque a vodka e o licor de café e mexa. Despeje o creme de leite por cima e mexa devagar.",
+  "guarnicao": null,
+  "copo": "Copo baixo (old fashioned)",
+  "observacoes": "Variação do Black Russian registrada pela IBA.",
+  "variacao_de": "black-russian",
+  "sabor": {
+   "principal": "cremoso",
+   "secundario": "doce"
+  },
+  "complexidade": "fácil",
+  "docura": "doce",
+  "destilado": "vodka",
+  "tecnica": [
+   "montado"
+  ],
+  "tempo": 2,
+  "alcool_calc": 20.9,
+  "alcool": "médio"
+ },
+ {
+  "id": "kir-royal",
+  "nome": "Kir Royal",
+  "ingredientes": [
+   {
+    "ing": "espumante",
+    "unid": "ml",
+    "qtd": 90,
+    "nota": "champagne no original"
+   },
+   {
+    "ing": "licor-cassis",
+    "unid": "ml",
+    "qtd": 10
+   }
+  ],
+  "preparo": "Coloque o licor de cassis na taça flute e complete com o espumante gelado.",
+  "guarnicao": null,
+  "copo": "Taça flute",
+  "observacoes": "Variação do Kir registrada pela IBA.",
+  "variacao_de": "kir",
+  "sabor": {
+   "principal": "frutado",
+   "secundario": null
+  },
+  "complexidade": "fácil",
+  "docura": "equilibrado",
+  "destilado": "nenhum",
+  "tecnica": [
+   "montado"
+  ],
+  "tempo": 1,
+  "alcool_calc": 10.8,
+  "alcool": "leve"
+ },
+ {
+  "id": "negroni-sbagliato",
+  "nome": "Negroni Sbagliato",
+  "ingredientes": [
+   {
+    "ing": "campari",
+    "unid": "ml",
+    "qtd": 30
+   },
+   {
+    "ing": "vermute-rosso",
+    "unid": "ml",
+    "qtd": 30
+   },
+   {
+    "ing": "espumante",
+    "unid": "completar",
+    "completa": true,
+    "nota": "brut"
+   }
+  ],
+  "preparo": "Encha um copo baixo de gelo, coloque o Campari e o vermute e complete com o espumante. Mexa de leve.",
+  "guarnicao": "Meia rodela de laranja.",
+  "copo": "Copo baixo (old fashioned)",
+  "observacoes": "Sbagliato quer dizer “errado”: nasceu de um espumante servido no lugar do gin.",
+  "variacao_de": "negroni",
+  "sabor": {
+   "principal": "amargo",
+   "secundario": "frutado"
+  },
+  "complexidade": "fácil",
+  "docura": "equilibrado",
+  "destilado": "nenhum",
+  "tecnica": [
+   "montado"
+  ],
+  "tempo": 2,
+  "alcool_calc": 14.5,
+  "alcool": "médio"
+ },
+ {
+  "id": "caipiroska",
+  "nome": "Caipiroska",
+  "ingredientes": [
+   {
+    "ing": "vodka",
+    "unid": "ml",
+    "qtd": 60
+   },
+   {
+    "ing": "limao",
+    "unid": "unidade",
+    "qtd": 1,
+    "como": "em gomos"
+   },
+   {
+    "ing": "acucar",
+    "unid": "colher de chá",
+    "qtd": 4
+   }
+  ],
+  "preparo": "Corte o limão em gomos, tirando o miolo branco, e coloque no copo baixo com o açúcar. Macere com delicadeza, só para soltar o suco. Encha de gelo quebrado, junte a vodka e mexa.",
+  "guarnicao": null,
+  "copo": "Copo baixo duplo",
+  "variacao_de": "caipirinha",
+  "sabor": {
+   "principal": "cítrico",
+   "secundario": null
+  },
+  "complexidade": "fácil",
+  "docura": "equilibrado",
+  "destilado": "vodka",
+  "tecnica": [
+   "macerado",
+   "montado"
+  ],
+  "tempo": 3,
+  "alcool_calc": 18.2,
+  "alcool": "médio"
+ },
+ {
+  "id": "caipirissima",
+  "nome": "Caipiríssima",
+  "ingredientes": [
+   {
+    "ing": "rum-branco",
+    "unid": "ml",
+    "qtd": 60
+   },
+   {
+    "ing": "limao",
+    "unid": "unidade",
+    "qtd": 1,
+    "como": "em gomos"
+   },
+   {
+    "ing": "acucar",
+    "unid": "colher de chá",
+    "qtd": 4
+   }
+  ],
+  "preparo": "Corte o limão em gomos, tirando o miolo branco, e coloque no copo baixo com o açúcar. Macere com delicadeza, só para soltar o suco. Encha de gelo quebrado, junte o rum e mexa.",
+  "guarnicao": null,
+  "copo": "Copo baixo duplo",
+  "variacao_de": "caipirinha",
+  "sabor": {
+   "principal": "cítrico",
+   "secundario": null
+  },
+  "complexidade": "fácil",
+  "docura": "equilibrado",
+  "destilado": "rum",
+  "tecnica": [
+   "macerado",
+   "montado"
+  ],
+  "tempo": 3,
+  "alcool_calc": 18.2,
+  "alcool": "médio"
+ },
+ {
+  "id": "batida-de-coco",
+  "nome": "Batida de coco",
+  "fonte": "https://www.alquimiadodrink.com.br/blog/batidas-brasileiras",
+  "ingredientes": [
+   {
+    "ing": "cachaca",
+    "unid": "ml",
+    "qtd": 50
+   },
+   {
+    "ing": "leite-de-coco",
+    "unid": "ml",
+    "qtd": 50
+   },
+   {
+    "ing": "leite-condensado",
+    "unid": "ml",
+    "qtd": 30
+   }
+  ],
+  "preparo": "No liquidificador, coloque a cachaça, o leite de coco, o leite condensado e um copo de gelo. Bata bem, até ficar homogêneo: sem isso a bebida separa no copo.",
+  "guarnicao": "Coco ralado por cima (opcional).",
+  "copo": "Copo baixo (old fashioned)",
+  "liquidificador": true,
+  "sabor": {
+   "principal": "cremoso",
+   "secundario": "doce"
+  },
+  "complexidade": "média",
+  "docura": "doce",
+  "destilado": "cachaça",
+  "tecnica": [
+   "batido"
+  ],
+  "tempo": 3,
+  "alcool_calc": 9.6,
+  "alcool": "leve"
+ },
+ {
+  "id": "batida-de-maracuja",
+  "nome": "Batida de maracujá",
+  "fonte": "https://www.alquimiadodrink.com.br/blog/batidas-brasileiras",
+  "ingredientes": [
+   {
+    "ing": "cachaca",
+    "unid": "ml",
+    "qtd": 50
+   },
+   {
+    "ing": "maracuja",
+    "unid": "ml",
+    "qtd": 60,
+    "como": "polpa, com sementes"
+   },
+   {
+    "ing": "leite-condensado",
+    "unid": "ml",
+    "qtd": 30
+   }
+  ],
+  "preparo": "No liquidificador, bata a polpa do maracujá com a cachaça e o leite condensado. Junte um copo de gelo, bata mais um pouco e sirva. Se não gostar das sementes, coe antes de pôr o gelo.",
+  "guarnicao": null,
+  "copo": "Copo alto (collins)",
+  "liquidificador": true,
+  "sabor": {
+   "principal": "frutado",
+   "secundario": "cremoso"
+  },
+  "complexidade": "média",
+  "docura": "doce",
+  "destilado": "cachaça",
+  "tecnica": [
+   "batido"
+  ],
+  "tempo": 4,
+  "alcool_calc": 8.9,
+  "alcool": "leve"
+ },
+ {
+  "id": "leite-de-onca",
+  "nome": "Leite de onça",
+  "fonte": "https://www.mixologyatlas.com/pt/recipes/leite-de-onca-receita",
+  "ingredientes": [
+   {
+    "ing": "cachaca",
+    "unid": "ml",
+    "qtd": 60
+   },
+   {
+    "ing": "leite-condensado",
+    "unid": "ml",
+    "qtd": 40
+   },
+   {
+    "ing": "leite",
+    "unid": "ml",
+    "qtd": 30
+   },
+   {
+    "ing": "canela",
+    "unid": "pitada",
+    "qtd": 1,
+    "como": "em pó"
+   }
+  ],
+  "preparo": "Na coqueteleira com gelo, coloque a cachaça, o leite condensado e o leite. Bata por uns 15 segundos e coe para um copo baixo com gelo novo. Polvilhe canela por cima.",
+  "guarnicao": "Canela em pó.",
+  "copo": "Copo baixo (old fashioned)",
+  "observacoes": "Clássico de festa junina, onde costuma ser feito no liquidificador, em jarra, com uma lata de leite condensado para uma lata de cachaça.",
+  "sabor": {
+   "principal": "cremoso",
+   "secundario": "doce"
+  },
+  "complexidade": "média",
+  "docura": "doce",
+  "destilado": "cachaça",
+  "tecnica": [
+   "batido"
+  ],
+  "tempo": 3,
+  "alcool_calc": 12.3,
+  "alcool": "médio"
+ },
+ {
+  "id": "bombeirinho",
+  "nome": "Bombeirinho",
+  "fonte": "https://elle.com.br/elle-a-table/como-fazer-rabo-de-galo-e-outros-drinks-classicos",
+  "ingredientes": [
+   {
+    "ing": "cachaca",
+    "unid": "ml",
+    "qtd": 50
+   },
+   {
+    "ing": "limao",
+    "unid": "ml",
+    "qtd": 25,
+    "como": "suco"
+   },
+   {
+    "ing": "groselha",
+    "unid": "ml",
+    "qtd": 20
+   }
+  ],
+  "preparo": "Na coqueteleira com gelo, coloque a cachaça, o suco de limão e a groselha. Bata e coe para um copo com gelo novo.",
+  "guarnicao": "Gomo de limão.",
+  "copo": "Copo baixo (old fashioned)",
+  "observacoes": "Clássico de boteco dos anos 80; o nome vem da cor vermelha. Também é servido como shot, com 30 ml de cachaça, 10 de limão e 10 de groselha.",
+  "sabor": {
+   "principal": "frutado",
+   "secundario": "cítrico"
+  },
+  "complexidade": "média",
+  "docura": "doce",
+  "destilado": "cachaça",
+  "tecnica": [
+   "batido"
+  ],
+  "tempo": 3,
+  "alcool_calc": 14.0,
+  "alcool": "médio"
+ },
+ {
+  "id": "caju-amigo",
+  "nome": "Caju Amigo",
+  "fonte": "https://www.itatiaia.com.br/gastronomia/2024/04/10/flores-do-cajueiro-eram-utilizadas-de-forma-inusitada-pelos-indigenas-confira-receita-de-drinque-com-o-caju",
+  "ingredientes": [
+   {
+    "ing": "cachaca",
+    "unid": "ml",
+    "qtd": 50,
+    "alt": [
+     "vodka"
+    ]
+   },
+   {
+    "ing": "caju",
+    "unid": "ml",
+    "qtd": 50,
+    "como": "suco concentrado"
+   },
+   {
+    "ing": "caju",
+    "unid": "ml",
+    "qtd": 20,
+    "como": "calda da compota"
+   },
+   {
+    "ing": "limao",
+    "unid": "ml",
+    "qtd": 20,
+    "como": "suco"
+   }
+  ],
+  "preparo": "Coloque um pedaço de caju em compota no fundo de um copo alto e encha de gelo. Junte o suco de caju, a calda da compota e o suco de limão, e por último a cachaça. Mexa.",
+  "guarnicao": "Pedaço de caju em compota.",
+  "copo": "Copo alto (collins)",
+  "observacoes": "Criado no Pandoro, em São Paulo. A versão original usa vodka.",
+  "sabor": {
+   "principal": "frutado",
+   "secundario": "cítrico"
+  },
+  "complexidade": "fácil",
+  "docura": "doce",
+  "destilado": "cachaça",
+  "tecnica": [
+   "montado"
+  ],
+  "tempo": 3,
+  "alcool_calc": 12.4,
+  "alcool": "médio"
+ },
+ {
+  "id": "macunaima",
+  "nome": "Macunaíma",
+  "fonte": "https://mixologynews.com.br/receitas/macunaima-boca-de-ouro/",
+  "ingredientes": [
+   {
+    "ing": "cachaca",
+    "unid": "ml",
+    "qtd": 45
+   },
+   {
+    "ing": "limao",
+    "unid": "ml",
+    "qtd": 20,
+    "como": "suco"
+   },
+   {
+    "ing": "xarope-simples",
+    "unid": "ml",
+    "qtd": 25
+   },
+   {
+    "ing": "fernet",
+    "unid": "ml",
+    "qtd": 7
+   }
+  ],
+  "preparo": "Na coqueteleira com gelo, coloque a cachaça, o suco de limão, o xarope e o Fernet. Bata com força e coe duas vezes para um copo baixo, sem gelo.",
+  "guarnicao": "Casca de limão (opcional).",
+  "copo": "Copo baixo (old fashioned)",
+  "observacoes": "Criado no bar Boca de Ouro, em São Paulo. Meça o Fernet com cuidado: um pouco a mais e o amargor toma conta.",
+  "sabor": {
+   "principal": "cítrico",
+   "secundario": "amargo"
+  },
+  "complexidade": "média",
+  "docura": "equilibrado",
+  "destilado": "cachaça",
+  "tecnica": [
+   "batido"
+  ],
+  "tempo": 3,
+  "alcool_calc": 14.2,
+  "alcool": "médio"
+ },
+ {
+  "id": "meia-de-seda",
+  "nome": "Meia de seda",
+  "fonte": "https://anamariabrogui.com.br/receita/meia-de-seda-e15674",
+  "ingredientes": [
+   {
+    "ing": "gin",
+    "unid": "ml",
+    "qtd": 50
+   },
+   {
+    "ing": "licor-cacau",
+    "unid": "ml",
+    "qtd": 20
+   },
+   {
+    "ing": "leite-condensado",
+    "unid": "ml",
+    "qtd": 30
+   },
+   {
+    "ing": "canela",
+    "unid": "pitada",
+    "qtd": 1,
+    "como": "em pó"
+   }
+  ],
+  "preparo": "Na coqueteleira com gelo, coloque o gin, o licor de cacau e o leite condensado. Bata bem e coe para uma taça baixa e pequena. Polvilhe canela por cima.",
+  "guarnicao": "Canela em pó.",
+  "copo": "Taça coupé",
+  "sabor": {
+   "principal": "cremoso",
+   "secundario": "doce"
+  },
+  "complexidade": "média",
+  "docura": "doce",
+  "destilado": "gin",
+  "tecnica": [
+   "batido"
+  ],
+  "tempo": 3,
+  "alcool_calc": 16.7,
+  "alcool": "médio"
+ },
+ {
+  "id": "jorge-amado",
+  "nome": "Jorge Amado",
+  "fonte": "https://www.tudogostoso.com.br/noticias/drink-jorge-amado-aprenda-como-fazer-o-coquetel-que-e-sensacao-no-festival-da-cachaca-de-paraty-a9348.htm",
+  "ingredientes": [
+   {
+    "ing": "gabriela",
+    "unid": "ml",
+    "qtd": 50
+   },
+   {
+    "ing": "maracuja",
+    "unid": "ml",
+    "qtd": 30,
+    "como": "polpa (cerca de meia fruta)"
+   },
+   {
+    "ing": "limao",
+    "unid": "unidade",
+    "qtd": 1,
+    "como": "em cubos"
+   },
+   {
+    "ing": "acucar",
+    "unid": "colher de chá",
+    "qtd": 1
+   }
+  ],
+  "preparo": "No copo da coqueteleira, macere o limão com o açúcar e a polpa do maracujá. Junte a Gabriela e gelo, bata e sirva sem coar num copo baixo.",
+  "guarnicao": null,
+  "copo": "Copo baixo duplo",
+  "observacoes": "O drink mais famoso de Paraty, criado pela bartender Camila Paiva com a cachaça Gabriela, aromatizada com cravo e canela.",
+  "sabor": {
+   "principal": "cítrico",
+   "secundario": "frutado"
+  },
+  "complexidade": "média",
+  "docura": "equilibrado",
+  "destilado": "cachaça",
+  "tecnica": [
+   "macerado",
+   "batido"
+  ],
+  "tempo": 4,
+  "alcool_calc": 8.7,
+  "alcool": "leve"
+ },
+ {
+  "id": "quentao",
+  "nome": "Quentão",
+  "fonte": "https://www.saborbrasil.it/pt-br/quentao/",
+  "ingredientes": [
+   {
+    "ing": "cachaca",
+    "unid": "ml",
+    "qtd": 50
+   },
+   {
+    "ing": "agua",
+    "unid": "ml",
+    "qtd": 50
+   },
+   {
+    "ing": "acucar",
+    "unid": "colher de chá",
+    "qtd": 4
+   },
+   {
+    "ing": "gengibre",
+    "unid": "fatia",
+    "qtd": 2
+   },
+   {
+    "ing": "cravo",
+    "unid": "unidade",
+    "qtd": 2
+   },
+   {
+    "ing": "canela",
+    "unid": "unidade",
+    "qtd": 1,
+    "como": "em pau, um pedaço"
+   },
+   {
+    "ing": "limao",
+    "unid": "fatia",
+    "qtd": 1,
+    "como": "casca"
+   }
+  ],
+  "preparo": "Numa panela, derreta o açúcar até virar caramelo claro. Junte a água, o gengibre, o cravo, a canela e a casca de limão e deixe ferver por uns 10 minutos. Acrescente a cachaça, deixe aquecer mais 2 minutos sem ferver e sirva quente, numa caneca.",
+  "guarnicao": null,
+  "copo": "Caneca",
+  "observacoes": "Bebida de festa junina. Medidas para uma caneca; para servir mais gente, multiplique e faça numa panela grande. Se ficar forte, junte um pouco de água fervendo.",
+  "sabor": {
+   "principal": "herbal",
+   "secundario": "doce"
+  },
+  "complexidade": "difícil",
+  "docura": "doce",
+  "destilado": "cachaça",
+  "tecnica": [
+   "montado"
+  ],
+  "tempo": 20,
+  "alcool_calc": 14.5,
+  "alcool": "médio"
+ },
+ {
+  "id": "gin-tonica",
+  "nome": "Gin tônica",
+  "ingredientes": [
+   {
+    "ing": "gin",
+    "unid": "ml",
+    "qtd": 50
+   },
+   {
+    "ing": "agua-tonica",
+    "unid": "completar",
+    "completa": true
+   }
+  ],
+  "preparo": "Encha uma taça grande ou um copo alto de gelo. Coloque o gin e complete com a água tônica bem gelada, despejando devagar para não perder o gás. Mexa uma vez só.",
+  "guarnicao": "Rodela de limão ou casca de limão siciliano.",
+  "copo": "Taça balão ou copo alto",
+  "sabor": {
+   "principal": "amargo",
+   "secundario": "herbal"
+  },
+  "complexidade": "fácil",
+  "docura": "seco",
+  "destilado": "gin",
+  "tecnica": [
+   "montado"
+  ],
+  "tempo": 2,
+  "alcool_calc": 13.6,
+  "alcool": "médio"
+ },
+ {
+  "id": "hi-fi",
+  "nome": "Hi-Fi",
+  "ingredientes": [
+   {
+    "ing": "vodka",
+    "unid": "ml",
+    "qtd": 50
+   },
+   {
+    "ing": "refrigerante-laranja",
+    "unid": "completar",
+    "completa": true
+   }
+  ],
+  "preparo": "Encha um copo alto de gelo, coloque a vodka e complete com refrigerante de laranja. Mexa de leve.",
+  "guarnicao": "Rodela de laranja (opcional).",
+  "copo": "Copo alto (highball)",
+  "observacoes": "Clássico de festa no Brasil.",
+  "sabor": {
+   "principal": "frutado",
+   "secundario": "doce"
+  },
+  "complexidade": "fácil",
+  "docura": "doce",
+  "destilado": "vodka",
+  "tecnica": [
+   "montado"
+  ],
+  "tempo": 1,
+  "alcool_calc": 13.6,
+  "alcool": "médio"
+ }
+]
